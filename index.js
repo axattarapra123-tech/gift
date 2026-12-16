@@ -18,6 +18,13 @@ try {
   princessHtml = indexHtml;
 }
 
+let tuchahiyeHtml = indexHtml;
+try {
+  tuchahiyeHtml = fs.readFileSync(path.join(__dirname, 'tuchahiye.html'));
+} catch (e) {
+  tuchahiyeHtml = indexHtml;
+}
+
 function handler(req, res) {
   const url = (req.url || '/').split('?')[0].toLowerCase();
 
@@ -25,7 +32,9 @@ function handler(req, res) {
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
   res.setHeader('Cache-Control', 'public, max-age=3600');
 
-  if (url.includes('princess')) {
+  if (url.includes('tuchahiye') || url.includes('want') || url.includes('foryou')) {
+    res.end(tuchahiyeHtml);
+  } else if (url.includes('princess')) {
     res.end(princessHtml);
   } else if (url.includes('pamper')) {
     res.end(pamperHtml);
