@@ -25,6 +25,13 @@ try {
   tuchahiyeHtml = indexHtml;
 }
 
+let sorryHtml = indexHtml;
+try {
+  sorryHtml = fs.readFileSync(path.join(__dirname, 'sorry.html'));
+} catch (e) {
+  sorryHtml = indexHtml;
+}
+
 function handler(req, res) {
   const url = (req.url || '/').split('?')[0].toLowerCase();
 
@@ -32,7 +39,9 @@ function handler(req, res) {
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
   res.setHeader('Cache-Control', 'public, max-age=3600');
 
-  if (url.includes('tuchahiye') || url.includes('want') || url.includes('foryou')) {
+  if (url.includes('sorry') || url.includes('apology') || url.includes('maafi')) {
+    res.end(sorryHtml);
+  } else if (url.includes('tuchahiye') || url.includes('want') || url.includes('foryou')) {
     res.end(tuchahiyeHtml);
   } else if (url.includes('princess')) {
     res.end(princessHtml);

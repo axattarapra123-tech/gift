@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes" />
+  <title>🥺 Sorry Meri Pyari Wifiji! Ek Smile Toh De Do 💖 | Axat</title>
+  <meta name="description" content="Kaan pakad ke dil se sorry meri sabse pyari Prinsuji 🥺💖" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,800;1,600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(135deg, #fff0f5 0%, #ffe0ea 45%, #ffd1e3 100%);
+      --card-bg: rgba(255, 255, 255, 0.9);
+      --primary: #ff4b72;
+      --primary-dark: #e11d48;
+      --accent-purple: #7c3aed;
+      --text-dark: #4a0e2e;
+      --text-muted: #83385a;
+      --whatsapp: #25D366;
+      --font-main: 'Outfit', sans-serif;
+      --font-display: 'Playfair Display', serif;
+      --font-hand: 'Caveat', cursive;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-main);
+      background: var(--bg-gradient);
+      background-attachment: fixed;
+      color: var(--text-dark);
+      min-height: 100dvh;
+      overflow-x: hidden;
+      position: relative;
+      padding: 20px 16px 80px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Floating Background Hearts & Cute Emojis */
+    #floatBg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .bg-floater {
+      position: absolute;
+      bottom: -50px;
+      font-size: 1.5rem;
+      opacity: 0.45;
+      animation: floatUp var(--dur, 9s) linear infinite;
+      animation-delay: var(--delay, 0s);
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) rotate(0deg) scale(0.9); opacity: 0; }
+      15% { opacity: 0.55; }
+      85% { opacity: 0.45; }
+      100% { transform: translateY(-115vh) rotate(25deg) scale(1.15); opacity: 0; }
+    }
+
+    /* Top Music Pill */
+    .top-bar {
+      position: fixed;
+      top: 14px;
+      left: 0;
+      width: 100%;
+      padding: 0 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 50;
+      pointer-events: none;
+    }
+
+    .pill-badge {
+      pointer-events: auto;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      padding: 8px 16px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--primary-dark);
+      box-shadow: 0 6px 20px rgba(255, 75, 114, 0.18);
+      border: 1px solid rgba(255, 75, 114, 0.2);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .pill-badge:hover {
+      transform: translateY(-2px);
+    }
+
+    /* Main Card */
+    .sorry-wrapper {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 620px;
+      margin-top: 48px;
+    }
+
+    .glass-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(16px);
+      border: 2px solid #ffffff;
+      border-radius: 30px;
+      padding: 34px 24px;
+      box-shadow: 0 20px 50px rgba(225, 29, 72, 0.14), 0 0 30px rgba(255, 140, 167, 0.2);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Cute Animated Teddy / Puppy Eyes SVG */
+    .cute-mascot-wrap {
+      margin: 0 auto 14px;
+      width: 135px;
+      height: 135px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: wobbleCute 3s ease-in-out infinite;
+    }
+
+    @keyframes wobbleCute {
+      0%, 100% { transform: rotate(-3deg) translateY(0); }
+      50% { transform: rotate(3deg) translateY(-6px); }
+    }
+
+    .mascot-bubble {
+      position: absolute;
+      top: -4px;
+      right: -12px;
+      background: #ff4b72;
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 20px;
+      box-shadow: 0 6px 14px rgba(255, 75, 114, 0.35);
+      animation: popBubble 1.8s ease-in-out infinite;
+    }
+
+    @keyframes popBubble {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+
+    .tag-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #ffe4ec;
+      color: #be123c;
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 6px 15px;
+      border-radius: 50px;
+      margin-bottom: 14px;
+      letter-spacing: 0.5px;
+    }
+
+    h1.main-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.85rem, 5vw, 2.55rem);
+      color: #881337;
+      line-height: 1.25;
+      margin-bottom: 14px;
+    }
+
+    .hand-accent {
+      font-family: var(--font-hand);
+      font-size: 1.35em;
+      color: var(--primary);
+    }
+
+    .apology-intro {
+      font-size: 1.05rem;
+      line-height: 1.75;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .apology-intro b {
+      color: #9f1239;
+    }
+
+    /* Interactive Question Arena */
+    .forgiveness-box {
+      background: linear-gradient(135deg, #fff5f8 0%, #ffe8f0 100%);
+      border: 2px dashed #fda4af;
+      border-radius: 22px;
+      padding: 24px 18px;
+      margin-bottom: 10px;
+      position: relative;
+      min-height: 210px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .q-title {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      color: #881337;
+      margin-bottom: 8px;
+    }
+
+    .q-sub {
+      font-size: 0.92rem;
+      color: #be123c;
+      margin-bottom: 20px;
+      min-height: 24px;
+      font-weight: 500;
+    }
+
+    .btn-arena {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      width: 100%;
+      position: relative;
+    }
+
+    .btn-yes {
+      background: linear-gradient(135deg, #ff4b72 0%, #e11d48 100%);
+      color: white;
+      border: none;
+      padding: 14px 28px;
+      border-radius: 50px;
+      font-family: var(--font-main);
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(225, 29, 72, 0.35);
+      transition: transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.25s ease;
+      z-index: 5;
+    }
+
+    .btn-yes:hover {
+      transform: scale(1.06);
+      box-shadow: 0 14px 32px rgba(225, 29, 72, 0.5);
+    }
+
+    .btn-no {
+      background: #fff;
+      color: #881337;
+      border: 2px solid #fda4af;
+      padding: 12px 22px;
+      border-radius: 50px;
+      font-family: var(--font-main);
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      position: relative;
+      z-index: 4;
+    }
+
+    /* ======================================================================
+       FORGIVEN / REWARD & PUNISHMENT SECTION (REVEALED ON YES)
+       ====================================================================== */
+    .forgiven-section {
+      display: none;
+      animation: fadeScaleIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    }
+
+    .forgiven-section.active {
+      display: block;
+    }
+
+    @keyframes fadeScaleIn {
+      from { opacity: 0; transform: scale(0.92) translateY(15px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .heartfelt-letter {
+      background: #fff9fb;
+      border-left: 5px solid var(--primary);
+      border-radius: 18px;
+      padding: 22px 20px;
+      text-align: left;
+      margin: 20px 0 28px;
+      box-shadow: 0 8px 24px rgba(255, 75, 114, 0.08);
+      line-height: 1.8;
+      font-size: 1.02rem;
+      color: #4a0e2e;
+    }
+
+    .heartfelt-letter p {
+      margin-bottom: 12px;
+    }
+
+    .heartfelt-letter p:last-child {
+      margin-bottom: 0;
+    }
+
+    .section-subtitle {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      color: #881337;
+      margin-bottom: 8px;
+    }
+
+    .section-desc {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    /* Punishment / Saza Cards */
+    .punish-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .punish-card {
+      background: #fff;
+      border: 1.5px solid #fecdd3;
+      border-radius: 20px;
+      padding: 18px 16px;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(255, 75, 114, 0.08);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .punish-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--primary);
+    }
+
+    .punish-emoji {
+      font-size: 2.3rem;
+      margin-bottom: 8px;
+    }
+
+    .punish-title {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: #881337;
+      margin-bottom: 6px;
+    }
+
+    .punish-text {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+      margin-bottom: 14px;
+    }
+
+    .wa-claim-btn {
+      background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+      color: white;
+      text-decoration: none;
+      padding: 10px 14px;
+      border-radius: 50px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: 0 6px 15px rgba(37, 211, 102, 0.28);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .wa-claim-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(37, 211, 102, 0.45);
+    }
+
+    /* Smile-O-Meter Heart Button */
+    .smile-box {
+      background: linear-gradient(135deg, #ffe4ec 0%, #fff0f5 100%);
+      border-radius: 22px;
+      padding: 22px 18px;
+      border: 1.5px solid #fda4af;
+      margin-bottom: 20px;
+    }
+
+    .big-heart-btn {
+      background: none;
+      border: none;
+      font-size: 3.6rem;
+      cursor: pointer;
+      transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      display: inline-block;
+      margin: 6px 0;
+      animation: heartBeat 1.4s infinite;
+    }
+
+    @keyframes heartBeat {
+      0%, 100% { transform: scale(1); }
+      25% { transform: scale(1.14); }
+      45% { transform: scale(1); }
+      65% { transform: scale(1.18); }
+    }
+
+    .smile-counter-text {
+      font-family: var(--font-hand);
+      font-size: 1.55rem;
+      color: #be123c;
+      font-weight: 700;
+      min-height: 36px;
+    }
+
+    /* Floating Sticky WhatsApp Button */
+    .sticky-wa {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      z-index: 90;
+      background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+      color: #fff;
+      text-decoration: none;
+      padding: 12px 20px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 10px 25px rgba(37, 211, 102, 0.4);
+      border: 2px solid #fff;
+      transition: transform 0.25s ease;
+    }
+
+    .sticky-wa:hover {
+      transform: scale(1.06) translateY(-3px);
+    }
+
+    @media (max-width: 520px) {
+      .glass-card {
+        padding: 26px 16px;
+      }
+      .btn-yes, .btn-no {
+        width: 100%;
+        max-width: 280px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Background Hearts -->
+  <div id="floatBg" aria-hidden="true"></div>
+
+  <!-- Top Controls -->
+  <div class="top-bar">
+    <div class="pill-badge" onclick="window.location.href='/'">
+      <span>💖</span>
+      <span>Axat &hearts; Prinsuji</span>
+    </div>
+    <button class="pill-badge" id="musicBtn">
+      <span id="musicIcon">🎵</span>
+      <span id="musicText">Cute Tune</span>
+    </button>
+  </div>
+
+  <main class="sorry-wrapper">
+    <div class="glass-card">
+
+      <!-- PHASE 1: APOLOGY & INTERACTIVE FORGIVENESS -->
+      <div id="apologyPhase">
+        <div class="cute-mascot-wrap">
+          <div class="mascot-bubble" id="mascotBubble">Sorry 🥺</div>
+          <!-- Cute Blush Bear Holding Ears SVG -->
+          <svg viewBox="0 0 120 120" width="125" height="125" fill="none">
+            <!-- Left & Right Ears -->
+            <circle cx="32" cy="34" r="15" fill="#d99b66" />
+            <circle cx="32" cy="34" r="8" fill="#ffb3c6" />
+            <circle cx="88" cy="34" r="15" fill="#d99b66" />
+            <circle cx="88" cy="34" r="8" fill="#ffb3c6" />
+            <!-- Head -->
+            <ellipse cx="60" cy="64" rx="38" ry="34" fill="#e5ab76" />
+            <!-- Cute Rosy Cheeks -->
+            <ellipse cx="36" cy="70" rx="8" ry="5" fill="#ff758f" opacity="0.55" />
+            <ellipse cx="84" cy="70" rx="8" ry="5" fill="#ff758f" opacity="0.55" />
+            <!-- Big Puppy Eyes -->
+            <circle cx="44" cy="58" r="6" fill="#2d132c" />
+            <circle cx="42" cy="56" r="2.2" fill="#ffffff" />
+            <circle cx="46" cy="60" r="1" fill="#ffffff" />
+            <circle cx="76" cy="58" r="6" fill="#2d132c" />
+            <circle cx="74" cy="56" r="2.2" fill="#ffffff" />
+            <circle cx="78" cy="60" r="1" fill="#ffffff" />
+            <!-- Cute Sad Eyebrows -->
+            <path d="M36 47 Q44 43 50 48" stroke="#5c2d16" stroke-width="2.5" stroke-linecap="round" />
+            <path d="M84 47 Q76 43 70 48" stroke="#5c2d16" stroke-width="2.5" stroke-linecap="round" />
+            <!-- Snout & Cute Mouth -->
+            <ellipse cx="60" cy="72" rx="13" ry="10" fill="#fff0f3" />
+            <ellipse cx="60" cy="68" rx="4.5" ry="3" fill="#4a0e2e" />
+            <path d="M55 75 Q60 71 65 75" stroke="#4a0e2e" stroke-width="2.2" stroke-linecap="round" />
+            <!-- Paws Holding Ears (Kaan Pakadna) -->
+            <ellipse cx="22" cy="48" rx="9" ry="11" transform="rotate(-25 22 48)" fill="#d99b66" stroke="#b07544" stroke-width="1.5" />
+            <ellipse cx="98" cy="48" rx="9" ry="11" transform="rotate(25 98 48)" fill="#d99b66" stroke="#b07544" stroke-width="1.5" />
+            <!-- Tiny Floating Heart -->
+            <path d="M60 22 C60 22 52 16 52 11 C52 8 55 6 58 8 C59 9 60 10 60 10 C60 10 61 9 62 8 C65 6 68 8 68 11 C68 16 60 22 60 22 Z" fill="#ff4b72" />
+          </svg>
+        </div>
+
+        <div class="tag-pill">🩹 Kaan Pakad Ke Official Sorry 🙇‍♂️💖</div>
+
+        <h1 class="main-title">
+          I'm Sooo Sorry,<br />
+          <span class="hand-accent">Meri Pyari Wifiji!</span> 🥺🌹
+        </h1>
+
+        <p class="apology-intro">
+          Haan ji, main maanta hoon ki maine pehle bhi <b>bhot saari galtiyan</b> ki hain... aur <b>aaj bhi ek galti kar baitha</b>! 😔<br />
+          Par kasam se meri jaan <b>Prinsuji</b>, aapka dil dukhane ka irada kabhi nahi tha. Aap udaas hoti hain toh mera poora din kharab ho jata hai! 💔👉👈
+        </p>
+
+        <!-- Interactive Forgive Me Game -->
+        <div class="forgiveness-box" id="forgivenessBox">
+          <h2 class="q-title">Kya aap apne is buddhu ko maaf karengi? 🥺💖</h2>
+          <p class="q-sub" id="teaseSub">Sacchi wala sorry bol raha hoon, ek pyaari si smile de do na! 🌸</p>
+
+          <div class="btn-arena" id="btnArena">
+            <button class="btn-yes" id="btnYes">
+              Haan, Maaf Kiya! 🫂💖
+            </button>
+            <button class="btn-no" id="btnNo">
+              Nahi, Gussa Hoon! 😤
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- PHASE 2: FORGIVEN CELEBRATION, HEARTFELT LETTER & PUNISHMENTS -->
+      <div class="forgiven-section" id="forgivenSection">
+        <div style="font-size: 3.6rem; margin-bottom: 6px; animation: heartBeat 1.4s infinite;">🥰🫂💖</div>
+
+        <div class="tag-pill">🎉 Yayyy! Meri Cutiepie Maan Gayi! 🥳✨</div>
+
+        <h1 class="main-title">
+          Thank Youuu Meri Jaan!<br />
+          <span class="hand-accent">Ab Smile Control Mat Karna!</span> 😊🌹
+        </h1>
+
+        <div class="heartfelt-letter">
+          <p><b>Meri Sabse Pyari Prinsuji (Cutiepie, Gulabjamun & Kajukatli),</b></p>
+          <p>
+            Main jaanta hoon ki main kabhi-kabhi buddhu ban kar galtiyan kar deta hoon, aur aaj bhi meri wajah se aapko bura laga... Uske liye <b>dil ki gehraiyon se sorry</b>. 🥺❤️‍🩹
+          </p>
+          <p>
+            Par ek baat hamesha yaad rakhiyega — aap meri zindigi ki sabse keemti cheez hain. Aapki har ek galti maaf karne ki aadat aur aapka pyaar hi mujhe roz behtar banne ki himmat deta hai. Aage se koshish karunga ki aapki aankhon me kabhi udaasi na aaye, sirf khushi aur pyaar chamke! ♾️💍
+          </p>
+          <p style="text-align: right; font-family: var(--font-hand); font-size: 1.5rem; color: #e11d48; font-weight: 700;">
+            Hamesha sirf aapka, Axat 💖
+          </p>
+        </div>
+
+        <h2 class="section-subtitle">⚖️ Apne Buddhu Ko Saza (Punishment) Dijiye! 😂🎁</h2>
+        <p class="section-desc">Aaj ki galti ke badle aap niche me se koi bhi saza (ya sab!) claim kar sakti hain:</p>
+
+        <div class="punish-grid">
+          <div class="punish-card">
+            <div>
+              <div class="punish-emoji">🍫🍦</div>
+              <h3 class="punish-title">Chocolate & Ice Cream Tax</h3>
+              <p class="punish-text">Galti ki pehli saza: aapki favorite chocolates + ice cream bina kisi bahane ke turant!</p>
+            </div>
+            <a class="wa-claim-btn" target="_blank"
+               href="https://api.whatsapp.com/send?phone=919723690712&text=Axat!%20%F0%9F%98%A4%F0%9F%8D%AB%20Maaf%20toh%20kar%20diya%2C%20par%20Saza%20%231%20chahiye%3A%20meri%20favorite%20chocolates%20aur%20ice%20cream%20ready%20rakho!%20%F0%9F%8D%A6%F0%9F%A5%B0">
+              <span>💬 Claim Chocolate Tax</span>
+            </a>
+          </div>
+
+          <div class="punish-card">
+            <div>
+              <div class="punish-emoji">🙇‍♂️📹</div>
+              <h3 class="punish-title">Kaan Pakad Cute Sorry</h3>
+              <p class="punish-text">Video call ya voice note par kaan pakad kar 10 baar pyara sa "Sorry Cutiepie" sunna!</p>
+            </div>
+            <a class="wa-claim-btn" target="_blank"
+               href="https://api.whatsapp.com/send?phone=919723690712&text=Axat!%20%F0%9F%98%82%F0%9F%99%87%E2%80%8D%E2%99%82%EF%B8%8F%20Saza%20%232%20lagu%20ho%20gayi%20hai!%20Abhi%20kaan%20pakad%20ke%20cute%20sa%20sorry%20bolo!%20%F0%9F%A5%BA%F0%9F%92%96">
+              <span>💬 Claim Live Sorry</span>
+            </a>
+          </div>
+
+          <div class="punish-card">
+            <div>
+              <div class="punish-emoji">💆‍♀️✨</div>
+              <h3 class="punish-title">30-Min Royal Head Massage</h3>
+              <p class="punish-text">Bina ek shabd bole full pampering, head massage aur aapki har baat maanna!</p>
+            </div>
+            <a class="wa-claim-btn" target="_blank"
+               href="https://api.whatsapp.com/send?phone=919723690712&text=Axat!%20%F0%9F%92%86%E2%80%8D%E2%99%80%EF%B8%8F%E2%9C%A8%20Saza%20%233%20select%20ki%20hai%3A%2030-min%20head%20massage%20aur%20full%20pampering%20chahiye%20mujhe!%20%F0%9F%A5%B0%F0%9F%92%9D">
+              <span>💬 Claim Pampering</span>
+            </a>
+          </div>
+
+          <div class="punish-card">
+            <div>
+              <div class="punish-emoji">🫂💋</div>
+              <h3 class="punish-title">1000 Hugs & Kisses Fine</h3>
+              <p class="punish-text">Jab tak aap khul ke hans na dein, tab tak unlimited tight hugs aur forehead kisses!</p>
+            </div>
+            <a class="wa-claim-btn" target="_blank"
+               href="https://api.whatsapp.com/send?phone=919723690712&text=Axat%20ji%2C%20Saza%20%234%20de%20rahi%20hoon!%20%F0%9F%AB%82%F0%9F%92%8B%201000%20tight%20hugs%20aur%20forehead%20kisses%20chahiye%20abhi%20ke%20abhi!%20%E2%9D%A4%EF%B8%8F%E2%80%8D%F0%9F%A9%B9%F0%9F%A5%B0">
+              <span>💬 Claim Hugs & Kisses</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Smile-O-Meter -->
+        <div class="smile-box">
+          <p style="font-weight: 700; color: #881337; margin-bottom: 4px;">
+            Ab is Dil par tap karke bataiye, aapki pyari smile wapas aayi? 😊👇
+          </p>
+          <button class="big-heart-btn" id="smileHeartBtn" title="Tap to send kisses & smile!">💖</button>
+          <div class="smile-counter-text" id="smileStatus">Tap karein meri jaan! ✨</div>
+        </div>
+
+        <a class="wa-claim-btn" style="padding: 14px 28px; font-size: 1rem; width: 100%; max-width: 380px;"
+           target="_blank"
+           href="https://api.whatsapp.com/send?phone=919723690712&text=Axat!%20%F0%9F%98%8A%F0%9F%92%96%20Aapka%20sorry%20website%20dekh%20kar%20meri%20smile%20control%20nahi%20ho%20rahi%20hai!%20Maaf%20kiya%20mere%20buddhu%20ko%2C%20love%20youuu%20sooooo%20muchhhhh!%20%F0%9F%AB%82%F0%9F%92%8B%F0%9F%8C%B9">
+          <span>💬 Axat Ko "Smile Aa Gayi 😊💖" Bhejein</span>
+        </a>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Sticky WhatsApp Button -->
+  <a class="sticky-wa" target="_blank"
+     href="https://api.whatsapp.com/send?phone=919723690712&text=Axat%20ji!%20%F0%9F%A5%BA%F0%9F%92%96%20Main%20aapki%20sorry%20website%20dekh%20rahi%20hoon...%20%F0%9F%98%8A%F0%9F%8C%B9">
+    <span>💬</span>
+    <span>Message Axat</span>
+  </a>
+
+  <script>
+    (function () {
+      // 1. Populate Floating Hearts & Cute Stickers
+      const floatBg = document.getElementById('floatBg');
+      const emojis = ['💖', '🥺', '🩹', '🌹', '✨', '🧸', '💕', '🫂', '🍫'];
+      for (let i = 0; i < 18; i++) {
+        const el = document.createElement('span');
+        el.className = 'bg-floater';
+        el.textContent = emojis[i % emojis.length];
+        el.style.left = (Math.random() * 94 + 2) + '%';
+        el.style.setProperty('--dur', (Math.random() * 5 + 7) + 's');
+        el.style.setProperty('--delay', (Math.random() * 6) + 's');
+        el.style.fontSize = (Math.random() * 0.8 + 1.1) + 'rem';
+        floatBg.appendChild(el);
+      }
+
+      // 2. Cute Music Box Web Audio Synth
+      let audioCtx = null;
+      let isPlaying = false;
+      let musicTimer = null;
+      const musicBtn = document.getElementById('musicBtn');
+      const musicIcon = document.getElementById('musicIcon');
+      const musicText = document.getElementById('musicText');
+
+      function initAudio() {
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          audioCtx = new AC();
+        }
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+      }
+
+      function playNote(freq, dur = 0.55) {
+        if (!audioCtx) return;
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.14, now + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + dur);
+      }
+
+      const sweetNotes = [523.25, 659.25, 783.99, 659.25, 880.00, 783.99, 659.25, 587.33];
+      let noteIdx = 0;
+
+      musicBtn.addEventListener('click', () => {
+        initAudio();
+        if (isPlaying) {
+          isPlaying = false;
+          clearInterval(musicTimer);
+          musicIcon.textContent = '🎵';
+          musicText.textContent = 'Cute Tune';
+        } else {
+          isPlaying = true;
+          musicIcon.textContent = '🔊';
+          musicText.textContent = 'Playing 💖';
+          playNote(sweetNotes[noteIdx]);
+          noteIdx = (noteIdx + 1) % sweetNotes.length;
+          musicTimer = setInterval(() => {
+            if (!isPlaying) return;
+            playNote(sweetNotes[noteIdx]);
+            noteIdx = (noteIdx + 1) % sweetNotes.length;
+          }, 520);
+        }
+      });
+
+      // 3. Runaway "No" Button Logic (Guaranteed Smile!)
+      const btnYes = document.getElementById('btnYes');
+      const btnNo = document.getElementById('btnNo');
+      const teaseSub = document.getElementById('teaseSub');
+      const mascotBubble = document.getElementById('mascotBubble');
+      const forgivenessBox = document.getElementById('forgivenessBox');
+
+      const noMessages = [
+        { btn: "Arre please na cutiepie 🥺", sub: "Dekhiye kitne cute tarike se kaan pakad ke sorry bol raha hoon! 🙇‍♂️", bubble: "Please 🥺" },
+        { btn: "Ek chocolate dunga pakka! 🍫", sub: "Achha 2 chocolates aur favorite ice cream bhi! Ab toh maan jao! 🍦", bubble: "2 Choco! 🍫" },
+        { btn: "Itna gussa? Nose red ho jayegi! 😤", sub: "Meri gulabjamun gussa karte hue bhi cute lagti hain, par smile zyada pyari hai! 😊", bubble: "Smile pls! 🌸" },
+        { btn: "Sach me nahi manogi? 😭💔", sub: "Dil toot raha hai bechare Axat ka... ek chhoti si haan bol do na! 🥹", bubble: "Dil toot gaya 💔" },
+        { btn: "Achha Baba, Maaf Kiya! 💖😂", sub: "Haha! 'Nahi' button ne bhi haar maan li... ab sirf pyar aur hugs! 🫂✨", bubble: "Yayyy! 💖" }
+      ];
+
+      let noClicks = 0;
+      let yesScale = 1;
+
+      function handleNoAttempt(e) {
+        initAudio();
+        playNote(440, 0.25);
+
+        if (noClicks >= noMessages.length - 1) {
+          // Turn into Yes!
+          acceptForgiveness();
+          return;
+        }
+
+        const msg = noMessages[noClicks];
+        btnNo.textContent = msg.btn;
+        teaseSub.textContent = msg.sub;
+        mascotBubble.textContent = msg.bubble;
+
+        // Grow Yes Button
+        yesScale += 0.14;
+        btnYes.style.transform = `scale(${Math.min(yesScale, 1.45)})`;
+
+        // Move No Button playfully inside box
+        const maxX = Math.max(20, forgivenessBox.clientWidth / 4);
+        const maxY = 26;
+        const randX = (Math.random() - 0.5) * 2 * maxX;
+        const randY = (Math.random() - 0.5) * 2 * maxY;
+        btnNo.style.transform = `translate(${randX}px, ${randY}px) scale(${Math.max(0.82, 1 - noClicks * 0.05)})`;
+
+        noClicks++;
+      }
+
+      btnNo.addEventListener('click', handleNoAttempt);
+      btnNo.addEventListener('mouseover', () => {
+        if (window.innerWidth > 650 && noClicks > 0 && noClicks < noMessages.length - 1) {
+          const randX = (Math.random() - 0.5) * 140;
+          const randY = (Math.random() - 0.5) * 45;
+          btnNo.style.transform = `translate(${randX}px, ${randY}px)`;
+        }
+      });
+
+      // 4. Forgiveness Accepted Celebration
+      const apologyPhase = document.getElementById('apologyPhase');
+      const forgivenSection = document.getElementById('forgivenSection');
+
+      function acceptForgiveness() {
+        initAudio();
+        playNote(523.25, 0.3);
+        setTimeout(() => playNote(659.25, 0.3), 120);
+        setTimeout(() => playNote(783.99, 0.5), 240);
+        setTimeout(() => playNote(1046.5, 0.7), 380);
+
+        if (typeof confetti === 'function') {
+          confetti({
+            particleCount: 130,
+            spread: 85,
+            origin: { y: 0.6 },
+            colors: ['#ff4b72', '#ffd700', '#ff80ab', '#ffffff', '#25D366']
+          });
+        }
+
+        apologyPhase.style.display = 'none';
+        forgivenSection.classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      btnYes.addEventListener('click', acceptForgiveness);
+
+      // 5. Smile-O-Meter Heart Tap
+      const smileHeartBtn = document.getElementById('smileHeartBtn');
+      const smileStatus = document.getElementById('smileStatus');
+      let taps = 0;
+      const smileMsgs = [
+        "Ek cute si smile aa gayi! 🥰 (+100 Love)",
+        "Aur badi smile! Hayeee main mar jaaun! 😍🌹",
+        "Hansi control nahi ho rahi na? 😂💖",
+        "1000x I Love Youuuu Meri Pyari Prinsuji! 🫂💋❤️‍🩹"
+      ];
+
+      smileHeartBtn.addEventListener('click', () => {
+        initAudio();
+        playNote(880 + taps * 40, 0.35);
+        taps++;
+        smileStatus.textContent = smileMsgs[Math.min(taps - 1, smileMsgs.length - 1)];
+        if (typeof confetti === 'function') {
+          confetti({
+            particleCount: 35,
+            spread: 60,
+            origin: { y: 0.75 },
+            colors: ['#ff4b72', '#ff80ab', '#ffd700']
+          });
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
