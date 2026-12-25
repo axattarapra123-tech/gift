@@ -44,7 +44,7 @@ function handler(req, res) {
 
   res.statusCode = 200;
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
-  res.setHeader('Cache-Control', 'public, max-age=3600');
+  res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
 
   if (url.includes('mosaic') || url.includes('smile') || url.includes('narazgi') || url.includes('2026')) {
     res.end(mosaicHtml);
