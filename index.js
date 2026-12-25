@@ -32,6 +32,13 @@ try {
   sorryHtml = indexHtml;
 }
 
+let mosaicHtml = indexHtml;
+try {
+  mosaicHtml = fs.readFileSync(path.join(__dirname, 'mosaic.html'));
+} catch (e) {
+  mosaicHtml = indexHtml;
+}
+
 function handler(req, res) {
   const url = (req.url || '/').split('?')[0].toLowerCase();
 
@@ -39,7 +46,9 @@ function handler(req, res) {
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
   res.setHeader('Cache-Control', 'public, max-age=3600');
 
-  if (url.includes('sorry') || url.includes('apology') || url.includes('maafi')) {
+  if (url.includes('mosaic') || url.includes('smile') || url.includes('narazgi') || url.includes('2026')) {
+    res.end(mosaicHtml);
+  } else if (url.includes('sorry') || url.includes('apology') || url.includes('maafi')) {
     res.end(sorryHtml);
   } else if (url.includes('tuchahiye') || url.includes('want') || url.includes('foryou')) {
     res.end(tuchahiyeHtml);
