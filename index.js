@@ -39,6 +39,13 @@ try {
   mosaicHtml = indexHtml;
 }
 
+let playHtml = indexHtml;
+try {
+  playHtml = fs.readFileSync(path.join(__dirname, 'play.html'));
+} catch (e) {
+  playHtml = indexHtml;
+}
+
 function handler(req, res) {
   const url = (req.url || '/').split('?')[0].toLowerCase();
 
@@ -46,7 +53,9 @@ function handler(req, res) {
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
   res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
 
-  if (url.includes('mosaic') || url.includes('smile') || url.includes('narazgi') || url.includes('2026')) {
+  if (url.includes('play') || url.includes('kulfi') || url.includes('game')) {
+    res.end(playHtml);
+  } else if (url.includes('mosaic') || url.includes('smile') || url.includes('narazgi') || url.includes('2026')) {
     res.end(mosaicHtml);
   } else if (url.includes('sorry') || url.includes('apology') || url.includes('maafi')) {
     res.end(sorryHtml);

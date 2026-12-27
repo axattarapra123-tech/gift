@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes" />
+  <title>🔥 Axat ♥ Prinsuji — Secret Playroom 🌶️😈</title>
+  <meta name="description" content="Private live 2-player bold & naughty couple game for Axat & Prinsuji 💖🔥" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,800;1,600&display=swap" rel="stylesheet" />
+  <!-- MQTT over WebSocket for instant 2-phone real-time sync -->
+  <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <style>
+    :root {
+      --bg-dark: #0e040c;
+      --bg-velvet: #1e071a;
+      --card-bg: rgba(34, 10, 30, 0.86);
+      --neon-pink: #ff2e7e;
+      --neon-rose: #ff5c8d;
+      --neon-gold: #ffd166;
+      --text-main: #fff0f5;
+      --text-muted: rgba(255, 224, 236, 0.72);
+      --border-glow: rgba(255, 46, 126, 0.38);
+      --wa-green: #25D366;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      min-height: 100%;
+      background: radial-gradient(circle at 50% 18%, #2e0926 0%, var(--bg-dark) 75%);
+      background-attachment: fixed;
+      color: var(--text-main);
+      font-family: 'Outfit', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Ambient Glow Blobs */
+    .ambient-glow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.25;
+    }
+    .blob-1 { width: 320px; height: 320px; background: #ff2e7e; top: -80px; left: -80px; }
+    .blob-2 { width: 340px; height: 340px; background: #9d174d; bottom: -100px; right: -80px; }
+
+    /* Top Header */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(14, 4, 12, 0.82);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 46, 126, 0.22);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 1rem;
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 5px 12px;
+      border-radius: 9999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #f59e0b;
+      box-shadow: 0 0 8px #f59e0b;
+    }
+    .dot.online {
+      background: #22c55e;
+      box-shadow: 0 0 10px #22c55e;
+    }
+
+    /* Main App Container */
+    .app-container {
+      position: relative;
+      z-index: 10;
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 20px 16px 110px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      backdrop-filter: blur(18px);
+      border: 1.5px solid var(--border-glow);
+      border-radius: 26px;
+      padding: 26px 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), 0 0 28px rgba(255, 46, 126, 0.14);
+      margin-bottom: 18px;
+    }
+
+    h1.hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.75rem, 5vw, 2.3rem);
+      text-align: center;
+      line-height: 1.2;
+      margin-bottom: 8px;
+      background: linear-gradient(135deg, #fff 10%, #ff85b3 60%, #ffd166 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      margin-bottom: 22px;
+      line-height: 1.5;
+    }
+
+    /* Role Selector */
+    .role-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .role-btn {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1.5px solid rgba(255, 255, 255, 0.15);
+      border-radius: 18px;
+      padding: 16px 10px;
+      color: #fff;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.25s ease;
+    }
+
+    .role-btn.selected {
+      background: linear-gradient(135deg, rgba(255, 46, 126, 0.28), rgba(157, 23, 77, 0.45));
+      border-color: var(--neon-pink);
+      box-shadow: 0 0 22px rgba(255, 46, 126, 0.35);
+      transform: translateY(-2px);
+    }
+
+    .role-emoji { font-size: 2rem; display: block; margin-bottom: 4px; }
+    .role-name { font-weight: 700; font-size: 0.98rem; }
+
+    /* Room Input */
+    .input-label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .room-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .room-input {
+      flex: 1;
+      background: rgba(14, 4, 12, 0.7);
+      border: 1.5px solid rgba(255, 46, 126, 0.35);
+      border-radius: 14px;
+      padding: 12px 14px;
+      color: #fff;
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      outline: none;
+    }
+
+    .room-input:focus {
+      border-color: var(--neon-pink);
+      box-shadow: 0 0 15px rgba(255, 46, 126, 0.3);
+    }
+
+    .primary-btn {
+      width: 100%;
+      background: linear-gradient(135deg, #ff2e7e 0%, #e11d48 100%);
+      color: #fff;
+      border: none;
+      border-radius: 9999px;
+      padding: 15px 24px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 10px 28px rgba(255, 46, 126, 0.4);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .primary-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 34px rgba(255, 46, 126, 0.6);
+    }
+
+    .wa-btn {
+      width: 100%;
+      background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+      color: #fff;
+      border: none;
+      border-radius: 9999px;
+      padding: 13px 20px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 10px;
+      box-shadow: 0 8px 22px rgba(37, 211, 102, 0.32);
+    }
+
+    /* ======================================================================
+       PLAYROOM VIEW
+       ====================================================================== */
+    .playroom { display: none; }
+    .playroom.active { display: block; }
+
+    /* Players Online Banner */
+    .players-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 46, 126, 0.25);
+      border-radius: 18px;
+      padding: 10px 14px;
+      margin-bottom: 16px;
+      font-size: 0.85rem;
+    }
+
+    .player-chip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+    }
+
+    /* Mode Tabs */
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .mode-tab {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--text-muted);
+      border-radius: 14px;
+      padding: 10px 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.2s ease;
+    }
+
+    .mode-tab.active {
+      background: linear-gradient(135deg, #ff2e7e, #be185d);
+      color: #fff;
+      border-color: #ff85b3;
+      box-shadow: 0 6px 18px rgba(255, 46, 126, 0.35);
+    }
+
+    /* Heat / Spice Level Pills */
+    .spice-row {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .spice-pill {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: var(--text-muted);
+      padding: 6px 14px;
+      border-radius: 9999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .spice-pill.active {
+      background: rgba(255, 46, 126, 0.25);
+      border-color: var(--neon-pink);
+      color: #fff;
+    }
+
+    /* Game Prompt Card */
+    .turn-badge {
+      display: inline-block;
+      background: rgba(255, 209, 102, 0.18);
+      color: var(--neon-gold);
+      border: 1px solid rgba(255, 209, 102, 0.4);
+      padding: 5px 14px;
+      border-radius: 9999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .prompt-stage {
+      min-height: 170px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 16px 10px;
+      background: rgba(14, 4, 12, 0.55);
+      border-radius: 20px;
+      border: 1px dashed rgba(255, 133, 179, 0.32);
+      margin-bottom: 18px;
+    }
+
+    .prompt-type-tag {
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--neon-rose);
+      margin-bottom: 10px;
+    }
+
+    .prompt-text {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.2rem, 4vw, 1.5rem);
+      line-height: 1.45;
+      color: #fff;
+    }
+
+    .action-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .choice-btn {
+      border: none;
+      border-radius: 16px;
+      padding: 14px 12px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: #fff;
+      transition: transform 0.2s ease;
+    }
+
+    .choice-btn:active { transform: scale(0.96); }
+    .btn-truth { background: linear-gradient(135deg, #7c3aed, #5b21b6); box-shadow: 0 6px 18px rgba(124, 58, 237, 0.35); }
+    .btn-dare  { background: linear-gradient(135deg, #ff2e7e, #be123c); box-shadow: 0 6px 18px rgba(255, 46, 126, 0.35); }
+    .btn-next  { background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.2); grid-column: span 2; }
+
+    /* Answer Reveal Box (Never Have I Ever / Who's More Likely) */
+    .reveal-box {
+      display: flex;
+      justify-content: space-around;
+      width: 100%;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 0.9rem;
+    }
+
+    /* Live Naughty Buzz / Reaction Dock (Bottom) */
+    .buzz-dock {
+      position: fixed;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 94%;
+      max-width: 500px;
+      z-index: 40;
+      background: rgba(24, 6, 20, 0.92);
+      backdrop-filter: blur(16px);
+      border: 1.5px solid rgba(255, 46, 126, 0.42);
+      border-radius: 9999px;
+      padding: 8px 14px;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.7);
+    }
+
+    .buzz-btn {
+      background: none;
+      border: none;
+      font-size: 1.55rem;
+      cursor: pointer;
+      transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      padding: 4px 8px;
+    }
+    .buzz-btn:hover { transform: scale(1.25); }
+    .buzz-btn:active { transform: scale(0.9); }
+
+    /* Floating Toast Notification when Partner Sends Buzz */
+    .toast {
+      position: fixed;
+      top: 70px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-20px);
+      z-index: 60;
+      background: linear-gradient(135deg, #ff2e7e, #9d174d);
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 9999px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      box-shadow: 0 10px 30px rgba(255, 46, 126, 0.5);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.35s ease;
+      white-space: nowrap;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Floating Emojis on Buzz */
+    .fly-emoji {
+      position: fixed;
+      bottom: 70px;
+      font-size: 2.2rem;
+      z-index: 55;
+      pointer-events: none;
+      animation: flyUp 1.8s ease-out forwards;
+    }
+    @keyframes flyUp {
+      0% { transform: translateY(0) scale(0.7); opacity: 1; }
+      100% { transform: translateY(-45vh) scale(1.4); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="ambient-glow">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+  </div>
+
+  <!-- Top Navigation -->
+  <header class="top-bar">
+    <a href="/" class="brand">
+      <span>🔥</span>
+      <span>Axat ♥ Prinsuji</span>
+    </a>
+    <div class="status-pill">
+      <span class="dot" id="connDot"></span>
+      <span id="connText">Connecting...</span>
+    </div>
+  </header>
+
+  <div class="toast" id="toast">💋 Prinsuji sent you a kiss!</div>
+
+  <main class="app-container">
+
+    <!-- ==================== LOBBY SCREEN ==================== -->
+    <section id="lobbyScreen" class="card">
+      <h1 class="hero-title">Secret Naughty Playroom 🌶️🔥</h1>
+      <p class="subtitle">
+        Kulfi app ki tarah — aap wahan se aur main yahan se, dono ek saath live khel sakte hain! 😈💖
+      </p>
+
+      <span class="input-label">1. Aap Kaun Hain?</span>
+      <div class="role-grid">
+        <button class="role-btn selected" id="roleAxat" onclick="selectRole('Axat')">
+          <span class="role-emoji">👑</span>
+          <span class="role-name">Axat (Husband)</span>
+        </button>
+        <button class="role-btn" id="rolePrinsu" onclick="selectRole('Prinsuji')">
+          <span class="role-emoji">👸</span>
+          <span class="role-name">Prinsuji (Wifiji)</span>
+        </button>
+      </div>
+
+      <span class="input-label">2. Secret Room Code (Dono Same Daalein)</span>
+      <div class="room-row">
+        <input type="text" class="room-input" id="roomCodeInput" value="PRINSU69" maxlength="14" />
+        <button class="pill-btn" style="border-radius:14px; padding:0 16px;" onclick="randomizeRoom()">🎲</button>
+      </div>
+
+      <button class="primary-btn" id="enterRoomBtn">
+        <span>Enter Live Playroom 🔥</span>
+      </button>
+
+      <a class="wa-btn" id="inviteWaBtn" target="_blank" href="#">
+        <span>💬 Wifiji Ko Live Invite Link Bhejein</span>
+      </a>
+    </section>
+
+    <!-- ==================== LIVE PLAYROOM ==================== -->
+    <section id="playroomScreen" class="playroom">
+
+      <!-- Connected Players Status -->
+      <div class="players-bar">
+        <div class="player-chip">
+          <span id="p1Dot" class="dot online"></span>
+          <span id="meLabel">You: Axat</span>
+        </div>
+        <div style="font-size:0.75rem; color:var(--neon-gold); font-weight:700;" id="roomBadge">ROOM: PRINSU69</div>
+        <div class="player-chip">
+          <span id="partnerDot" class="dot"></span>
+          <span id="partnerLabel">Waiting...</span>
+        </div>
+      </div>
+
+      <!-- Mode Selector -->
+      <div class="mode-tabs">
+        <button class="mode-tab active" data-mode="tod" onclick="switchMode('tod')">🔥 Truth / Dare</button>
+        <button class="mode-tab" data-mode="nhie" onclick="switchMode('nhie')">🤫 Never Have I</button>
+        <button class="mode-tab" data-mode="wml" onclick="switchMode('wml')">⚖️ Who's Wilder</button>
+      </div>
+
+      <!-- Main Game Card -->
+      <div class="card">
+        <!-- Spice Selector (for Truth or Dare) -->
+        <div class="spice-row" id="spiceRow">
+          <button class="spice-pill active" data-spice="flirty" onclick="setSpice('flirty')">😉 Flirty</button>
+          <button class="spice-pill" data-spice="naughty" onclick="setSpice('naughty')">🌶️ Naughty</button>
+          <button class="spice-pill" data-spice="bold" onclick="setSpice('bold')">🔥 Fully Bold</button>
+        </div>
+
+        <div style="text-align:center;">
+          <span class="turn-badge" id="turnBadge">👑 Axat's Turn</span>
+        </div>
+
+        <div class="prompt-stage" id="promptStage">
+          <div class="prompt-type-tag" id="promptTypeTag">READY TO PLAY 😈</div>
+          <div class="prompt-text" id="promptText">
+            Niche Truth ya Dare dabaiye — dono ke phone par ek saath card khulega! 🔥💋
+          </div>
+          <div class="reveal-box" id="revealBox" style="display:none;"></div>
+        </div>
+
+        <!-- Dynamic Action Buttons -->
+        <div class="action-row" id="actionRow">
+          <button class="choice-btn btn-truth" onclick="pickTOD('truth')">💜 Truth</button>
+          <button class="choice-btn btn-dare" onclick="pickTOD('dare')">🔥 Dare</button>
+          <button class="choice-btn btn-next" onclick="passTurn()">🔄 Switch Turn</button>
+        </div>
+      </div>
+
+      <!-- Quick Invite / WhatsApp Claim Card -->
+      <div class="card" style="padding:16px 18px; text-align:center;">
+        <p style="font-size:0.86rem; color:var(--text-muted); margin-bottom:10px;">
+          Partner abhi room me nahi aaye? Direct link bhejkar bulaiye 👇
+        </p>
+        <a class="wa-btn" id="roomWaShare" target="_blank" href="#" style="margin-top:0;">
+          <span>💬 Send Room Link on WhatsApp</span>
+        </a>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Live Naughty Reaction Dock (Only shown in playroom) -->
+  <div class="buzz-dock" id="buzzDock" style="display:none;">
+    <button class="buzz-btn" onclick="sendBuzz('💋', 'sent a hot kiss!')" title="Send Kiss">💋</button>
+    <button class="buzz-btn" onclick="sendBuzz('🔥', 'is feeling naughty!')" title="Naughty Vibe">🔥</button>
+    <button class="buzz-btn" onclick="sendBuzz('😈', 'wants a bold dare!')" title="Bold Mood">😈</button>
+    <button class="buzz-btn" onclick="sendBuzz('🫂', 'wants a tight hug!')" title="Tight Hug">🫂</button>
+    <button class="buzz-btn" onclick="sendBuzz('❤️‍🔥', 'misses you right now!')" title="Miss You">❤️‍🔥</button>
+  </div>
+
+  <script>
+    /* ======================================================================
+       1. SPICY & BOLD COUPLE DECKS (Hinglish, Respectful & Bold!)
+       ====================================================================== */
+    const DECKS = {
+      flirty: {
+        truth: [
+          "Hamari pehli baar dekhne wali kaunsi baat aapko sabse zyada attractive lagi thi? 😉💖",
+          "Mera kaunsa body part ya smile dekh kar aapka control loose ho jata hai? 🫣🔥",
+          "Aaj subah se ab tak mere baare me sabse naughty khayal kaunsa aaya? 😏💭",
+          "Agar main abhi aapse sirf 2 feet door hota, toh sabse pehle aap kya karti? 👀💋",
+          "Meri voice sun kar kabhi aapko achanak se blush ya butterflies feel hui hain? 🦋"
+        ],
+        dare: [
+          "Abhi ke abhi mujhe ek 5-second ka whisper voice note bhejo: 'I want you right now!' 🎙️🔥",
+          "Apni ek cute pout ya wink selfie click karke WhatsApp par bhejo abhi! 😘📸",
+          "Aankhein band karke imagine karo main paas hoon, aur mujhe ek flying kiss bhejo! 💋✨",
+          "Mujhe ek aisa nickname do jo sirf raat ko akele me bula sako! 😈💖"
+        ]
+      },
+      naughty: {
+        truth: [
+          "Aapki sabse secret romantic fantasy kya hai jo aapne abhi tak mujhe nahi batayi? 🌶️🤫",
+          "Hamare sabse romantic/intense moment ke baad aapke dimaag me kya chal raha tha? 🔥😍",
+          "Aapko kiss karne ka sabse favorite spot kaunsa hai — neck, lips, cheeks ya forehead? 💋",
+          "Kya kabhi video call par baat karte hue aapka mann kiya ki call chhod kar seedha paas aa jaun? 🥺🔥",
+          "Main jab aapko peeche se hug karta hoon, toh aapko sabse pehle kaisa feel hota hai? 🫂💓"
+        ],
+        dare: [
+          "WhatsApp par mujhe bina kisi emoji ke ek line likho jo padhte hi mera mood turn on ho jaye! 😈💬",
+          "Apne neck ya collarbone par ek gentle touch karke feel karo aur batao kaisa laga! 🌶️🫣",
+          "Video call on karke 10 seconds tak bina ek shabd bole sirf meri aankhon me dekhte hue smile karo! 👀🔥",
+          "Agli baar jab hum milenge, tab pehle 5 minutes me mujhse kya karwana chahengi — detail me likh kar bhejo! 📝🔥"
+        ]
+      },
+      bold: {
+        truth: [
+          "Sach batana: Jab aap akeli hoti hain aur mera khayal aata hai, toh sabse wild thought kya hota hai? 🔥😈",
+          "Humari chemistry me aapko sabse zyada turn-on kya karta hai — meri aankhein, meri baatein ya mera touch? 🌶️",
+          "Agar aaj raat aapko poori freedom mile aur koi rules na ho, toh mere saath kya-kya karna pasand karengi? 😈🔥",
+          "Kaunsa aisa moment tha jab aap khud ko bilkul rok nahi paayi thi? 💋🫣",
+          "Lights ON me zyada maza aata hai ya dim romantic lights me? Aur kyun? 🕯️🔥"
+        ],
+        dare: [
+          "Apne favorite bold/hot outfit ka description ya photo hint bhejo jo aap sirf mere liye pehenna chahti hain! 👗🔥",
+          "Abhi call par aake apni sabse soft, seductive aawaz me bolo: 'Aaj raat aap sirf mere hain!' 🎙️😈",
+          "Mujhe ek 30-second ka private promise do ki agli mulakat par kya crazy hone wala hai! 🔥💋",
+          "Apne partner ko ek 'No-Refusal Midnight Coupon' bhejo — jo maangenge wo milega! 🎟️😈"
+        ]
+      }
+    };
+
+    const NHIE_CARDS = [
+      "Never have I ever re-read our late-night naughty chats and smiled like crazy! 😏📱",
+      "Never have I ever imagined kissing my partner while on a boring call or meeting! 💋",
+      "Never have I ever felt super jealous when someone else looked at my partner! 😤🔥",
+      "Never have I ever wanted to pull my partner close and not let go all night! 🫂🌶️",
+      "Never have I ever secretly wished we were alone in a locked room right now! 😈🔒",
+      "Never have I ever blushed just by hearing my partner's sleepy morning voice! 🥰🎙️"
+    ];
+
+    const WML_CARDS = [
+      "Who's more likely to start something naughty first? 😈🔥",
+      "Who's more likely to get jealous within 2 seconds? 😤💖",
+      "Who's secretly the wilder one behind the innocent face? 😇🌶️",
+      "Who's more likely to send a risky text at midnight? 📱💋",
+      "Who's more likely to demand cuddles and kisses non-stop? 🫂💕"
+    ];
+
+    /* ======================================================================
+       2. STATE & REAL-TIME MQTT SYNC (Works across any 2 phones!)
+       ====================================================================== */
+    let myRole = 'Axat';
+    let roomCode = 'PRINSU69';
+    let client = null;
+    let connected = false;
+    let partnerOnline = false;
+
+    let gameState = {
+      mode: 'tod',       // 'tod' | 'nhie' | 'wml'
+      spice: 'flirty',   // 'flirty' | 'naughty' | 'bold'
+      turn: 'Axat',
+      promptType: 'READY TO PLAY 😈',
+      promptText: 'Niche Truth ya Dare dabaiye — dono ke phone par ek saath card khulega! 🔥💋',
+      cardIdx: 0,
+      votes: {}          // { Axat: '...', Prinsuji: '...' }
+    };
+
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get('room')) {
+      document.getElementById('roomCodeInput').value = urlParams.get('room').toUpperCase();
+    }
+    if (urlParams.get('role') && urlParams.get('role').toLowerCase().includes('prinsu')) {
+      selectRole('Prinsuji');
+    }
+
+    function selectRole(role) {
+      myRole = role;
+      document.getElementById('roleAxat').classList.toggle('selected', role === 'Axat');
+      document.getElementById('rolePrinsu').classList.toggle('selected', role === 'Prinsuji');
+      updateInviteLinks();
+    }
+
+    function randomizeRoom() {
+      const code = 'LOVE' + Math.floor(10 + Math.random() * 89);
+      document.getElementById('roomCodeInput').value = code;
+      updateInviteLinks();
+    }
+
+    function updateInviteLinks() {
+      const code = (document.getElementById('roomCodeInput').value || 'PRINSU69').trim().toUpperCase();
+      const partnerRole = myRole === 'Axat' ? 'prinsu' : 'axat';
+      const joinUrl = `${window.location.origin}/play?room=${encodeURIComponent(code)}&role=${partnerRole}`;
+      const msg = encodeURIComponent(
+        `Suno meri pyari Prinsuji! 🔥😈💖\nHamare liye ek private Kulfi-style Naughty & Bold game banaya hai!\nAap wahan se aur main yahan se ek saath live khelenge! 🌶️💋\n\nAbhi click karke mere room (${code}) me aao:\n👉 ${joinUrl}`
+      );
+      const waHref = `https://api.whatsapp.com/send?phone=919723690712&text=${msg}`;
+      document.getElementById('inviteWaBtn').href = waHref;
+      const roomShare = document.getElementById('roomWaShare');
+      if (roomShare) roomShare.href = waHref;
+    }
+
+    document.getElementById('roomCodeInput').addEventListener('input', updateInviteLinks);
+    updateInviteLinks();
+
+    function topicBase() {
+      return `axat-prinsu-playroom/${roomCode}`;
+    }
+
+    function publishState() {
+      if (client && connected) {
+        client.publish(`${topicBase()}/state`, JSON.stringify({
+          sender: myRole,
+          state: gameState,
+          ts: Date.now()
+        }), { retain: true, qos: 1 });
+      }
+      renderGame();
+    }
+
+    function connectToRoom() {
+      roomCode = (document.getElementById('roomCodeInput').value || 'PRINSU69').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '') || 'PRINSU69';
+      document.getElementById('roomCodeInput').value = roomCode;
+      updateInviteLinks();
+
+      document.getElementById('lobbyScreen').style.display = 'none';
+      document.getElementById('playroomScreen').classList.add('active');
+      document.getElementById('buzzDock').style.display = 'flex';
+      document.getElementById('meLabel').textContent = `You: ${myRole}`;
+      document.getElementById('roomBadge').textContent = `ROOM: ${roomCode}`;
+
+      const partnerName = myRole === 'Axat' ? 'Prinsuji' : 'Axat';
+      document.getElementById('partnerLabel').textContent = `${partnerName}: Offline`;
+
+      // Connect to public secure WSS MQTT broker
+      const clientId = `play_${myRole}_${Math.random().toString(16).slice(2, 8)}`;
+      client = mqtt.connect('wss://broker.emqx.io:8084/mqtt', {
+        clientId,
+        clean: true,
+        reconnectPeriod: 3000
+      });
+
+      client.on('connect', () => {
+        connected = true;
+        document.getElementById('connDot').classList.add('online');
+        document.getElementById('connText').textContent = 'Live Sync On';
+
+        client.subscribe(`${topicBase()}/state`);
+        client.subscribe(`${topicBase()}/presence`);
+        client.subscribe(`${topicBase()}/buzz`);
+
+        // Announce presence
+        client.publish(`${topicBase()}/presence`, JSON.stringify({ role: myRole, online: true }), { retain: false });
+      });
+
+      client.on('message', (topic, message) => {
+        try {
+          const data = JSON.parse(message.toString());
+          if (topic.endsWith('/state')) {
+            if (data.state) {
+              gameState = data.state;
+              renderGame();
+            }
+          } else if (topic.endsWith('/presence')) {
+            if (data.role !== myRole) {
+              partnerOnline = true;
+              document.getElementById('partnerDot').classList.add('online');
+              document.getElementById('partnerLabel').textContent = `${data.role}: Online 💖`;
+              showToast(`${data.role} joined the playroom! 🔥`);
+              // Reply with our presence so they see us too
+              if (!data.ack) {
+                client.publish(`${topicBase()}/presence`, JSON.stringify({ role: myRole, online: true, ack: true }));
+              }
+            }
+          } else if (topic.endsWith('/buzz')) {
+            if (data.sender !== myRole) {
+              spawnEmoji(data.emoji);
+              showToast(`${data.sender} ${data.text}`);
+              if (navigator.vibrate) navigator.vibrate([120, 60, 120]);
+            }
+          }
+        } catch (e) {}
+      });
+
+      client.on('offline', () => {
+        connected = false;
+        document.getElementById('connDot').classList.remove('online');
+        document.getElementById('connText').textContent = 'Reconnecting...';
+      });
+
+      renderGame();
+    }
+
+    document.getElementById('enterRoomBtn').addEventListener('click', connectToRoom);
+
+    /* ======================================================================
+       3. GAME ACTIONS (Synced across both phones!)
+       ====================================================================== */
+    function switchMode(mode) {
+      gameState.mode = mode;
+      gameState.votes = {};
+      if (mode === 'tod') {
+        gameState.promptType = 'TRUTH OR DARE 🔥';
+        gameState.promptText = 'Truth ya Dare chuniye — dono ke screen par ek saath khulega! 😈';
+      } else if (mode === 'nhie') {
+        gameState.cardIdx = Math.floor(Math.random() * NHIE_CARDS.length);
+        gameState.promptType = 'NEVER HAVE I EVER 🤫';
+        gameState.promptText = NHIE_CARDS[gameState.cardIdx];
+      } else if (mode === 'wml') {
+        gameState.cardIdx = Math.floor(Math.random() * WML_CARDS.length);
+        gameState.promptType = "WHO'S MORE LIKELY? ⚖️";
+        gameState.promptText = WML_CARDS[gameState.cardIdx];
+      }
+      publishState();
+    }
+
+    function setSpice(level) {
+      gameState.spice = level;
+      publishState();
+    }
+
+    function pickTOD(type) {
+      const list = DECKS[gameState.spice][type];
+      const text = list[Math.floor(Math.random() * list.length)];
+      const spiceLabel = gameState.spice.toUpperCase();
+      gameState.promptType = `${spiceLabel} ${type.toUpperCase()} ${type === 'dare' ? '🔥' : '💜'}`;
+      gameState.promptText = text;
+      gameState.turn = gameState.turn === 'Axat' ? 'Prinsuji' : 'Axat';
+      publishState();
+    }
+
+    function passTurn() {
+      gameState.turn = gameState.turn === 'Axat' ? 'Prinsuji' : 'Axat';
+      publishState();
+    }
+
+    function castVote(choice) {
+      gameState.votes[myRole] = choice;
+      publishState();
+    }
+
+    function nextCard() {
+      gameState.votes = {};
+      if (gameState.mode === 'nhie') {
+        gameState.cardIdx = (gameState.cardIdx + 1) % NHIE_CARDS.length;
+        gameState.promptText = NHIE_CARDS[gameState.cardIdx];
+      } else {
+        gameState.cardIdx = (gameState.cardIdx + 1) % WML_CARDS.length;
+        gameState.promptText = WML_CARDS[gameState.cardIdx];
+      }
+      publishState();
+    }
+
+    function sendBuzz(emoji, text) {
+      spawnEmoji(emoji);
+      if (client && connected) {
+        client.publish(`${topicBase()}/buzz`, JSON.stringify({ sender: myRole, emoji, text }));
+      }
+      showToast(`Sent ${emoji} to partner!`);
+    }
+
+    function spawnEmoji(emoji) {
+      for (let i = 0; i < 6; i++) {
+        const el = document.createElement('span');
+        el.className = 'fly-emoji';
+        el.textContent = emoji;
+        el.style.left = (15 + Math.random() * 70) + '%';
+        el.style.animationDuration = (1.3 + Math.random() * 0.8) + 's';
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 2200);
+      }
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
+    }
+
+    function renderGame() {
+      // Tabs & Spice UI
+      document.querySelectorAll('.mode-tab').forEach(b => {
+        b.classList.toggle('active', b.dataset.mode === gameState.mode);
+      });
+      document.getElementById('spiceRow').style.display = gameState.mode === 'tod' ? 'flex' : 'none';
+      document.querySelectorAll('.spice-pill').forEach(b => {
+        b.classList.toggle('active', b.dataset.spice === gameState.spice);
+      });
+
+      document.getElementById('turnBadge').textContent =
+        gameState.mode === 'tod' ? `${gameState.turn === 'Axat' ? '👑' : '👸'} ${gameState.turn}'s Turn` : '💞 Both Answer Together!';
+
+      document.getElementById('promptTypeTag').textContent = gameState.promptType;
+      document.getElementById('promptText').textContent = gameState.promptText;
+
+      const actionRow = document.getElementById('actionRow');
+      const revealBox = document.getElementById('revealBox');
+
+      if (gameState.mode === 'tod') {
+        revealBox.style.display = 'none';
+        actionRow.innerHTML = `
+          <button class="choice-btn btn-truth" onclick="pickTOD('truth')">💜 Truth</button>
+          <button class="choice-btn btn-dare" onclick="pickTOD('dare')">🔥 Dare</button>
+          <button class="choice-btn btn-next" onclick="passTurn()">🔄 Switch Turn</button>
+        `;
+      } else if (gameState.mode === 'nhie') {
+        const a = gameState.votes['Axat'];
+        const p = gameState.votes['Prinsuji'];
+        const bothDone = a && p;
+        revealBox.style.display = 'flex';
+        revealBox.innerHTML = `
+          <span>👑 Axat: <b>${a ? (bothDone ? a : 'Locked 🔒') : 'Thinking...'}</b></span>
+          <span>👸 Prinsuji: <b>${p ? (bothDone ? p : 'Locked 🔒') : 'Thinking...'}</b></span>
+        `;
+        actionRow.innerHTML = `
+          <button class="choice-btn btn-dare" onclick="castVote('I Have 😈')">😈 I Have</button>
+          <button class="choice-btn btn-truth" onclick="castVote('Never 😇')">😇 Never</button>
+          <button class="choice-btn btn-next" onclick="nextCard()">➡️ Next Question</button>
+        `;
+      } else if (gameState.mode === 'wml') {
+        const a = gameState.votes['Axat'];
+        const p = gameState.votes['Prinsuji'];
+        const bothDone = a && p;
+        revealBox.style.display = 'flex';
+        revealBox.innerHTML = `
+          <span>👑 Axat voted: <b>${a ? (bothDone ? a : 'Locked 🔒') : '...'}</b></span>
+          <span>👸 Prinsuji voted: <b>${p ? (bothDone ? p : 'Locked 🔒') : '...'}</b></span>
+        `;
+        actionRow.innerHTML = `
+          <button class="choice-btn btn-truth" onclick="castVote('Axat 👑')">👑 Axat</button>
+          <button class="choice-btn btn-dare" onclick="castVote('Prinsuji 👸')">👸 Prinsuji</button>
+          <button class="choice-btn btn-next" onclick="nextCard()">➡️ Next Card</button>
+        `;
+      }
+    }
+  </script>
+</body>
+</html>
