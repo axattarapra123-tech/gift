@@ -3,12 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>🎆 GTA-Style HDR 3D New Year 2027 World | Axat ♥ Prinsuji</title>
+  <title>🎆 Ultra-HD 3D New Year 2027 World | Axat ♥ Prinsuji</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,800;1,600&display=swap" rel="stylesheet" />
 
-  <!-- Three.js r128 + HDR Post-Processing (UnrealBloomPass) -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
@@ -19,159 +18,111 @@
   <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
 
   <style>
-    :root {
-      --pink: #ff4b8b;
-      --gold: #ffd166;
-      --glass: rgba(12, 6, 24, 0.8);
-      --border: rgba(255, 130, 180, 0.42);
-    }
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-    html, body { width: 100%; height: 100%; overflow: hidden; background: #05020d; color: #fff; font-family: 'Outfit', sans-serif; user-select: none; }
-    #worldCanvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; touch-action: none; }
+    :root { --pink:#ff4b8b; --gold:#ffd166; --glass:rgba(12,6,24,0.78); --border:rgba(255,130,180,0.42); }
+    *,*::before,*::after { box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }
+    html,body { width:100%; height:100%; overflow:hidden; background:#05020d; color:#fff; font-family:'Outfit',sans-serif; user-select:none; }
+    #worldCanvas { position:fixed; inset:0; width:100%; height:100%; z-index:1; touch-action:none; }
 
-    /* Lobby */
     .lobby-overlay {
-      position: fixed; inset: 0; z-index: 50;
-      background: radial-gradient(circle at 50% 35%, rgba(48, 14, 70, 0.94) 0%, rgba(6, 2, 16, 0.99) 100%);
-      display: flex; align-items: center; justify-content: center; padding: 18px;
-      transition: opacity 0.5s ease, visibility 0.5s ease;
+      position:fixed; inset:0; z-index:50;
+      background:radial-gradient(circle at 50% 35%, rgba(56,16,78,0.94) 0%, rgba(6,2,16,0.99) 100%);
+      display:flex; align-items:center; justify-content:center; padding:18px; transition:opacity .5s, visibility .5s;
     }
-    .lobby-overlay.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+    .lobby-overlay.hidden { opacity:0; visibility:hidden; pointer-events:none; }
     .lobby-card {
-      width: 100%; max-width: 440px; background: rgba(20, 8, 34, 0.94);
-      border: 1.5px solid var(--border); border-radius: 26px; padding: 24px 20px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8), 0 0 40px rgba(255, 75, 139, 0.28);
-      text-align: center;
+      width:100%; max-width:440px; background:rgba(20,8,34,0.94); border:1.5px solid var(--border);
+      border-radius:26px; padding:24px 20px; box-shadow:0 24px 60px rgba(0,0,0,0.85), 0 0 40px rgba(255,75,139,0.28); text-align:center;
     }
     .lobby-title {
-      font-family: 'Playfair Display', serif; font-size: 1.8rem; margin-bottom: 6px;
-      background: linear-gradient(135deg, #fff, #ff85b3, #ffd166);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      font-family:'Playfair Display',serif; font-size:1.8rem; margin-bottom:6px;
+      background:linear-gradient(135deg,#fff,#ff85b3,#ffd166); -webkit-background-clip:text; -webkit-text-fill-color:transparent;
     }
-    .lobby-sub { font-size: 0.88rem; color: rgba(255, 230, 242, 0.82); margin-bottom: 16px; line-height: 1.45; }
-    .role-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+    .lobby-sub { font-size:0.88rem; color:rgba(255,230,242,0.82); margin-bottom:16px; line-height:1.45; }
+    .role-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:12px; }
     .role-btn {
-      background: rgba(255, 255, 255, 0.06); border: 1.5px solid rgba(255, 255, 255, 0.16);
-      border-radius: 16px; padding: 12px 8px; color: #fff; cursor: pointer; font-weight: 700; transition: all 0.2s;
+      background:rgba(255,255,255,0.06); border:1.5px solid rgba(255,255,255,0.16);
+      border-radius:16px; padding:12px 8px; color:#fff; cursor:pointer; font-weight:700; transition:all .2s;
     }
-    .role-btn.selected {
-      background: linear-gradient(135deg, rgba(255, 75, 139, 0.38), rgba(140, 25, 90, 0.5));
-      border-color: var(--pink); box-shadow: 0 0 22px rgba(255, 75, 139, 0.42);
-    }
+    .role-btn.selected { background:linear-gradient(135deg,rgba(255,75,139,0.38),rgba(140,25,90,0.5)); border-color:var(--pink); box-shadow:0 0 22px rgba(255,75,139,0.42); }
     .room-input {
-      width: 100%; background: rgba(10, 4, 18, 0.85); border: 1.5px solid var(--border);
-      border-radius: 14px; padding: 10px 14px; color: #fff; font-size: 1rem; font-weight: 700;
-      text-align: center; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 12px; outline: none;
+      width:100%; background:rgba(10,4,18,0.85); border:1.5px solid var(--border); border-radius:14px;
+      padding:10px 14px; color:#fff; font-size:1rem; font-weight:700; text-align:center; letter-spacing:2px; text-transform:uppercase; margin-bottom:12px; outline:none;
     }
     .enter-btn {
-      width: 100%; background: linear-gradient(135deg, #ff4b8b, #e11d48); color: #fff; border: none;
-      border-radius: 9999px; padding: 14px; font-size: 1.02rem; font-weight: 800; cursor: pointer;
-      box-shadow: 0 10px 30px rgba(255, 75, 139, 0.5);
+      width:100%; background:linear-gradient(135deg,#ff4b8b,#e11d48); color:#fff; border:none; border-radius:9999px;
+      padding:14px; font-size:1.02rem; font-weight:800; cursor:pointer; box-shadow:0 10px 30px rgba(255,75,139,0.5);
     }
     .wa-invite {
-      display: inline-flex; align-items: center; justify-content: center; gap: 7px; width: 100%;
-      margin-top: 10px; padding: 11px; border-radius: 9999px; text-decoration: none; font-weight: 700; font-size: 0.9rem;
-      background: linear-gradient(135deg, #25D366, #128C7E); color: #fff;
+      display:inline-flex; align-items:center; justify-content:center; gap:7px; width:100%; margin-top:10px; padding:11px;
+      border-radius:9999px; text-decoration:none; font-weight:700; font-size:0.9rem; background:linear-gradient(135deg,#25D366,#128C7E); color:#fff;
     }
 
-    /* HUD */
-    .hud-top {
-      position: fixed; top: 10px; left: 10px; right: 10px; z-index: 20;
-      display: flex; justify-content: space-between; align-items: center; gap: 6px; pointer-events: none;
-    }
+    .hud-top { position:fixed; top:10px; left:10px; right:10px; z-index:20; display:flex; justify-content:space-between; align-items:center; gap:6px; pointer-events:none; }
     .hud-pill {
-      pointer-events: auto; background: var(--glass); backdrop-filter: blur(12px);
-      border: 1px solid var(--border); border-radius: 9999px; padding: 6px 11px;
-      font-size: 0.74rem; font-weight: 700; color: #fff; display: inline-flex; align-items: center; gap: 5px;
-      cursor: pointer; text-decoration: none;
+      pointer-events:auto; background:var(--glass); backdrop-filter:blur(12px); border:1px solid var(--border);
+      border-radius:9999px; padding:6px 11px; font-size:0.74rem; font-weight:700; color:#fff;
+      display:inline-flex; align-items:center; gap:5px; cursor:pointer; text-decoration:none;
     }
-    .dot { width: 8px; height: 8px; border-radius: 50%; background: #f59e0b; }
-    .dot.on { background: #22c55e; box-shadow: 0 0 8px #22c55e; }
+    .dot { width:8px; height:8px; border-radius:50%; background:#f59e0b; }
+    .dot.on { background:#22c55e; box-shadow:0 0 8px #22c55e; }
 
-    /* Zone Strip */
     .zone-strip {
-      position: fixed; top: 46px; left: 50%; transform: translateX(-50%); z-index: 20;
-      display: flex; gap: 6px; overflow-x: auto; max-width: 96vw; padding: 4px; scrollbar-width: none;
+      position:fixed; top:46px; left:50%; transform:translateX(-50%); z-index:20;
+      display:flex; gap:6px; overflow-x:auto; max-width:96vw; padding:4px; scrollbar-width:none;
     }
-    .zone-strip::-webkit-scrollbar { display: none; }
+    .zone-strip::-webkit-scrollbar { display:none; }
     .zone-chip {
-      flex-shrink: 0; background: var(--glass); backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.16); color: #ffe4f0; border-radius: 9999px;
-      padding: 5px 11px; font-size: 0.72rem; font-weight: 600; cursor: pointer;
+      flex-shrink:0; background:var(--glass); backdrop-filter:blur(10px); border:1px solid rgba(255,255,255,0.16);
+      color:#ffe4f0; border-radius:9999px; padding:5px 11px; font-size:0.72rem; font-weight:600; cursor:pointer;
     }
-    .zone-chip:hover { border-color: var(--pink); background: rgba(255, 75, 139, 0.28); }
+    .zone-chip:hover { border-color:var(--pink); background:rgba(255,75,139,0.28); }
 
-    /* GTA-Style Circular Minimap Radar */
     #minimapCanvas {
-      position: fixed; top: 86px; left: 12px; z-index: 20;
-      width: 92px; height: 92px; border-radius: 50%;
-      border: 2px solid rgba(255, 209, 102, 0.65);
-      background: rgba(8, 12, 24, 0.75);
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
-      pointer-events: none;
+      position:fixed; top:86px; left:12px; z-index:20; width:90px; height:90px; border-radius:50%;
+      border:2px solid rgba(255,209,102,0.7); background:rgba(8,12,24,0.78); box-shadow:0 6px 20px rgba(0,0,0,0.65); pointer-events:none;
     }
 
-    /* Context Action Pill */
-    .action-pill-wrap {
-      position: fixed; bottom: 86px; left: 50%; transform: translateX(-50%); z-index: 22;
-      display: flex; gap: 8px; align-items: center; pointer-events: none;
-    }
+    .action-pill-wrap { position:fixed; bottom:86px; left:50%; transform:translateX(-50%); z-index:22; display:flex; gap:8px; align-items:center; pointer-events:none; }
     .pink-action-pill {
-      pointer-events: auto; background: linear-gradient(135deg, #ff7eb3, #ff4b8b);
-      color: #fff; border: 1.5px solid rgba(255, 255, 255, 0.75); border-radius: 9999px;
-      padding: 10px 18px; font-size: 0.86rem; font-weight: 800; cursor: pointer;
-      box-shadow: 0 8px 25px rgba(255, 75, 139, 0.65); transition: transform 0.2s; white-space: nowrap;
+      pointer-events:auto; background:linear-gradient(135deg,#ff7eb3,#ff4b8b); color:#fff;
+      border:1.5px solid rgba(255,255,255,0.78); border-radius:9999px; padding:10px 18px;
+      font-size:0.86rem; font-weight:800; cursor:pointer; box-shadow:0 8px 25px rgba(255,75,139,0.65); white-space:nowrap;
     }
-    .pink-action-pill:active { transform: scale(0.95); }
+    .pink-action-pill:active { transform:scale(0.95); }
 
-    /* Virtual Joystick */
     .joystick-zone {
-      position: fixed; bottom: 18px; left: 16px; width: 104px; height: 104px; z-index: 25;
-      border-radius: 50%; background: rgba(255, 255, 255, 0.08);
-      border: 1.5px solid rgba(255, 130, 180, 0.42); backdrop-filter: blur(6px);
-      touch-action: none; display: flex; align-items: center; justify-content: center;
+      position:fixed; bottom:18px; left:16px; width:104px; height:104px; z-index:25; border-radius:50%;
+      background:rgba(255,255,255,0.08); border:1.5px solid rgba(255,130,180,0.42); backdrop-filter:blur(6px);
+      touch-action:none; display:flex; align-items:center; justify-content:center;
     }
-    .joystick-knob {
-      width: 44px; height: 44px; border-radius: 50%;
-      background: linear-gradient(135deg, #ff85b3, #ff4b8b);
-      box-shadow: 0 4px 16px rgba(255, 75, 139, 0.55); pointer-events: none;
-    }
+    .joystick-knob { width:44px; height:44px; border-radius:50%; background:linear-gradient(135deg,#ff85b3,#ff4b8b); box-shadow:0 4px 16px rgba(255,75,139,0.55); pointer-events:none; }
 
-    /* Right Dock */
-    .right-dock {
-      position: fixed; bottom: 18px; right: 14px; z-index: 25;
-      display: flex; flex-direction: column; align-items: flex-end; gap: 7px;
-    }
-    .emote-row { display: flex; gap: 5px; }
+    .right-dock { position:fixed; bottom:18px; right:14px; z-index:25; display:flex; flex-direction:column; align-items:flex-end; gap:7px; }
+    .emote-row { display:flex; gap:5px; }
     .emote-btn {
-      width: 39px; height: 39px; border-radius: 50%; background: var(--glass);
-      border: 1px solid var(--border); font-size: 1.15rem; cursor: pointer;
-      display: flex; align-items: center; justify-content: center;
+      width:39px; height:39px; border-radius:50%; background:var(--glass); border:1px solid var(--border);
+      font-size:1.15rem; cursor:pointer; display:flex; align-items:center; justify-content:center;
     }
-    .emote-btn:active { transform: scale(0.9); }
 
     .toast {
-      position: fixed; top: 88px; left: 50%; transform: translateX(-50%); z-index: 40;
-      background: linear-gradient(135deg, #ff4b8b, #9d174d); color: #fff;
-      padding: 8px 18px; border-radius: 9999px; font-weight: 700; font-size: 0.84rem;
-      opacity: 0; pointer-events: none; transition: opacity 0.3s; white-space: nowrap;
-      box-shadow: 0 8px 24px rgba(255, 75, 139, 0.55);
+      position:fixed; top:88px; left:50%; transform:translateX(-50%); z-index:40;
+      background:linear-gradient(135deg,#ff4b8b,#9d174d); color:#fff; padding:8px 18px; border-radius:9999px;
+      font-weight:700; font-size:0.84rem; opacity:0; pointer-events:none; transition:opacity .3s; white-space:nowrap;
+      box-shadow:0 8px 24px rgba(255,75,139,0.55);
     }
-    .toast.show { opacity: 1; }
+    .toast.show { opacity:1; }
 
-    /* Modal */
     .modal-overlay {
-      position: fixed; inset: 0; z-index: 60; background: rgba(6, 2, 14, 0.86);
-      backdrop-filter: blur(12px); display: none; align-items: center; justify-content: center; padding: 20px;
+      position:fixed; inset:0; z-index:60; background:rgba(6,2,14,0.86); backdrop-filter:blur(12px);
+      display:none; align-items:center; justify-content:center; padding:20px;
     }
-    .modal-overlay.active { display: flex; }
+    .modal-overlay.active { display:flex; }
     .modal-card {
-      max-width: 460px; width: 100%; background: linear-gradient(135deg, #270c38, #140520);
-      border: 2px solid var(--gold); border-radius: 26px; padding: 26px 22px; text-align: center;
-      box-shadow: 0 20px 60px rgba(255, 209, 102, 0.35);
+      max-width:460px; width:100%; background:linear-gradient(135deg,#270c38,#140520); border:2px solid var(--gold);
+      border-radius:26px; padding:26px 22px; text-align:center; box-shadow:0 20px 60px rgba(255,209,102,0.35);
     }
-    .modal-card h2 { font-family: 'Playfair Display', serif; color: var(--gold); font-size: 1.6rem; margin-bottom: 12px; }
-    .modal-card p { font-size: 0.96rem; line-height: 1.7; color: #ffeaf3; margin-bottom: 18px; }
+    .modal-card h2 { font-family:'Playfair Display',serif; color:var(--gold); font-size:1.6rem; margin-bottom:12px; }
+    .modal-card p { font-size:0.96rem; line-height:1.7; color:#ffeaf3; margin-bottom:18px; }
   </style>
 </head>
 <body>
@@ -179,29 +130,24 @@
   <canvas id="worldCanvas"></canvas>
   <canvas id="minimapCanvas" width="184" height="184"></canvas>
 
-  <!-- Lobby -->
   <div class="lobby-overlay" id="lobbyOverlay">
     <div class="lobby-card">
-      <h1 class="lobby-title">🎆 GTA-Style HDR 2027 World</h1>
+      <h1 class="lobby-title">🎆 Ultra-HD 3D New Year 2027</h1>
       <p class="lobby-sub">
-        Twilight HDR Lighting, Real Shadows, Steerable Yacht Boat Ride to Secret Heart Island, Real 3D Cake Cutting &amp; Feeding, Sky Rockets &amp; Live 2-Phone Multiplayer! 💖🥂
+        Real-Time Sky Reflections, Animated GLSL Ocean Waves, Sculpted 3D Avatars, Steerable Luxury Yacht to Secret Heart Island, Real Cake Cutting &amp; Live 2-Phone Sync! 💖🥂
       </p>
       <div class="role-grid">
         <button class="role-btn selected" id="btnAxat" onclick="pickRole('Axat')">👑 Main Axat Hoon</button>
         <button class="role-btn" id="btnPrinsu" onclick="pickRole('Prinsuji')">👸 Main Prinsuji Hoon</button>
       </div>
       <input type="text" class="room-input" id="roomInput" value="NEWYEAR2027" maxlength="14" />
-      <button class="enter-btn" id="enterWorldBtn">Enter HDR Open World 🎆</button>
+      <button class="enter-btn" id="enterWorldBtn">Enter Ultra-HD 3D World 🎆</button>
       <a class="wa-invite" id="lobbyWaInvite" target="_blank" href="#">💬 Wifiji Ko 2027 Party Invite Bhejein</a>
     </div>
   </div>
 
-  <!-- HUD -->
   <div class="hud-top">
-    <div class="hud-pill">
-      <span class="dot" id="netDot"></span>
-      <span id="netText">Connecting...</span>
-    </div>
+    <div class="hud-pill"><span class="dot" id="netDot"></span><span id="netText">Connecting...</span></div>
     <div style="display:flex; gap:5px; flex-wrap:wrap; justify-content:flex-end;">
       <button class="hud-pill" id="holdHandsBtn" onclick="toggleHoldHands()">🤝 Together: ON</button>
       <button class="hud-pill" id="sprintBtn" onclick="toggleSprint()">🏃 Walk</button>
@@ -211,9 +157,9 @@
 
   <div class="zone-strip">
     <button class="zone-chip" onclick="teleportTo(0, 28)">🌉 Pier</button>
-    <button class="zone-chip" onclick="teleportTo(6, 40)">⛵ Luxury Yacht</button>
+    <button class="zone-chip" onclick="teleportTo(6.5, 40)">🛥️ Luxury Yacht</button>
     <button class="zone-chip" onclick="teleportTo(0, 92)">💖 Secret Heart Island</button>
-    <button class="zone-chip" onclick="teleportTo(0, 1)">🎂 Cut &amp; Feed Cake</button>
+    <button class="zone-chip" onclick="teleportTo(0, 1.5)">🎂 Cut &amp; Feed Cake</button>
     <button class="zone-chip" onclick="teleportTo(-18, 8)">🎬 Cinema</button>
     <button class="zone-chip" onclick="teleportTo(18, 10)">🪑 Swing</button>
     <button class="zone-chip" onclick="teleportTo(-18, -14)">🖼️ Gallery</button>
@@ -224,29 +170,22 @@
   <div class="toast" id="toast">🎆 Happy New Year 2027!</div>
 
   <div class="action-pill-wrap">
-    <button class="pink-action-pill" id="contextActionBtn" onclick="triggerContextAction()">
-      🧨 Firecracker Show!
-    </button>
-    <button class="pink-action-pill" style="background:linear-gradient(135deg,#ffb703,#fb8500); padding:10px 14px;" onclick="releaseSkyLantern(true)" title="Wish Lantern">
-      🏮 Lantern
-    </button>
+    <button class="pink-action-pill" id="contextActionBtn" onclick="triggerContextAction()">🧨 Firecracker Show!</button>
+    <button class="pink-action-pill" style="background:linear-gradient(135deg,#ffb703,#fb8500); padding:10px 14px;" onclick="releaseSkyLantern(true)">🏮 Lantern</button>
   </div>
 
-  <div class="joystick-zone" id="joystickZone">
-    <div class="joystick-knob" id="joystickKnob"></div>
-  </div>
+  <div class="joystick-zone" id="joystickZone"><div class="joystick-knob" id="joystickKnob"></div></div>
 
   <div class="right-dock">
     <div class="emote-row">
-      <button class="emote-btn" onclick="sendEmote('💋', 'sent a New Year kiss!')" title="Kiss">💋</button>
-      <button class="emote-btn" onclick="sendEmote('🫂', 'gave a tight hug!')" title="Hug">🫂</button>
-      <button class="emote-btn" onclick="sendEmote('🧨', 'lit mega firecrackers!')" title="Crackers">🧨</button>
-      <button class="emote-btn" onclick="snapSelfie()" title="3D Selfie">📸</button>
+      <button class="emote-btn" onclick="sendEmote('💋', 'sent a New Year kiss!')">💋</button>
+      <button class="emote-btn" onclick="sendEmote('🫂', 'gave a tight hug!')">🫂</button>
+      <button class="emote-btn" onclick="sendEmote('🧨', 'lit mega firecrackers!')">🧨</button>
+      <button class="emote-btn" onclick="snapSelfie()">📸</button>
     </div>
     <button class="hud-pill" onclick="openLetterModal()">💌 2027 Love Letter</button>
   </div>
 
-  <!-- Letter Modal -->
   <div class="modal-overlay" id="letterModal">
     <div class="modal-card">
       <h2>🥂 Happy New Year 2027, Prinsuji! 💖</h2>
@@ -275,9 +214,7 @@
       "data:image/jpeg;base64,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"
     ];
 
-    /* ======================================================================
-       1. WEB AUDIO SFX (Firecracker Boom + Crackle + Knife Chime)
-       ====================================================================== */
+    /* 1. SFX */
     let sfxCtx = null;
     function playFirecrackerBoom() {
       try {
@@ -286,21 +223,12 @@
         const now = sfxCtx.currentTime;
         const osc = sfxCtx.createOscillator(), og = sfxCtx.createGain();
         osc.type = 'sine'; osc.frequency.setValueAtTime(145, now); osc.frequency.exponentialRampToValueAtTime(30, now + 0.36);
-        og.gain.setValueAtTime(0.32, now); og.gain.exponentialRampToValueAtTime(0.001, now + 0.4);
+        og.gain.setValueAtTime(0.3, now); og.gain.exponentialRampToValueAtTime(0.001, now + 0.4);
         osc.connect(og); og.connect(sfxCtx.destination); osc.start(now); osc.stop(now + 0.4);
-
-        const bufSize = sfxCtx.sampleRate * 0.45, buf = sfxCtx.createBuffer(1, bufSize, sfxCtx.sampleRate);
-        const data = buf.getChannelData(0);
-        for (let i = 0; i < bufSize; i++) data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufSize * 0.25));
-        const noise = sfxCtx.createBufferSource(); noise.buffer = buf;
-        const ng = sfxCtx.createGain(); ng.gain.setValueAtTime(0.18, now);
-        noise.connect(ng); ng.connect(sfxCtx.destination); noise.start(now);
       } catch (e) {}
     }
 
-    /* ======================================================================
-       2. PROCEDURAL PBR TEXTURES (Color + Bump/Roughness)
-       ====================================================================== */
+    /* 2. PROCEDURAL PBR TEXTURES */
     function makeCanvasTex(size, drawFn, rx = 1, ry = 1) {
       const c = document.createElement('canvas'); c.width = c.height = size;
       drawFn(c.getContext('2d'), size);
@@ -316,17 +244,12 @@
       ctx.fillStyle = bgCol; ctx.fillRect(0, 0, 1024, 384);
       ctx.strokeStyle = accent; ctx.lineWidth = 10; ctx.strokeRect(14, 14, 996, 356);
       ctx.fillStyle = '#ffffff'; ctx.font = 'bold 82px Outfit, sans-serif'; ctx.textAlign = 'center';
-      ctx.shadowColor = accent; ctx.shadowBlur = 24;
-      ctx.fillText(title, 512, 175);
-      ctx.fillStyle = accent; ctx.font = 'bold 50px Outfit, sans-serif';
-      ctx.fillText(subtitle, 512, 275);
-      const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding;
-      return t;
+      ctx.shadowColor = accent; ctx.shadowBlur = 24; ctx.fillText(title, 512, 175);
+      ctx.fillStyle = accent; ctx.font = 'bold 48px Outfit, sans-serif'; ctx.fillText(subtitle, 512, 275);
+      const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding; return t;
     }
 
-    /* ======================================================================
-       3. GTA-5 INSPIRED HDR RENDERER + TWILIGHT SKY DOME + SHADOWS
-       ====================================================================== */
+    /* 3. RENDERER + PMREM SKY ENVIRONMENT REFLECTIONS + BLOOM */
     const canvas = document.getElementById('worldCanvas');
     const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: true });
     renderer.setSize(window.innerWidth, window.innerHeight);
@@ -334,94 +257,135 @@
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.32;
+    renderer.toneMappingExposure = 1.25;
     renderer.outputEncoding = THREE.sRGBEncoding;
 
     const scene = new THREE.Scene();
-    scene.fog = new THREE.FogExp2(0x160a2e, 0.0042);
+    scene.fog = new THREE.FogExp2(0x1a0c30, 0.0036);
 
-    const camera = new THREE.PerspectiveCamera(56, window.innerWidth / window.innerHeight, 0.2, 420);
+    const camera = new THREE.PerspectiveCamera(54, window.innerWidth / window.innerHeight, 0.2, 460);
 
-    // HDR UnrealBloomPostProcessing
+    // Twilight-to-Midnight Gradient Sky Dome
+    const skyGeo = new THREE.SphereGeometry(280, 32, 24);
+    const skyMat = new THREE.ShaderMaterial({
+      side: THREE.BackSide,
+      uniforms: {
+        topColor: { value: new THREE.Color(0x060418) },
+        midColor: { value: new THREE.Color(0x2e1252) },
+        horizonColor: { value: new THREE.Color(0xa63366) }
+      },
+      vertexShader: `varying vec3 vWP; void main(){ vec4 wp=modelMatrix*vec4(position,1.0); vWP=wp.xyz; gl_Position=projectionMatrix*viewMatrix*wp; }`,
+      fragmentShader: `uniform vec3 topColor,midColor,horizonColor; varying vec3 vWP;
+        void main(){ float h=normalize(vWP).y; vec3 col=mix(horizonColor,midColor,smoothstep(-0.02,0.22,h)); col=mix(col,topColor,smoothstep(0.22,0.75,h)); gl_FragColor=vec4(col,1.0); }`
+    });
+    const skyDome = new THREE.Mesh(skyGeo, skyMat);
+    scene.add(skyDome);
+
+    // Generate Real-Time Environment Reflection Map from Sky Dome!
+    try {
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      const envScene = new THREE.Scene();
+      envScene.add(new THREE.Mesh(new THREE.SphereGeometry(50, 16, 12), skyMat));
+      scene.environment = pmrem.fromScene(envScene, 0.04).texture;
+      pmrem.dispose();
+    } catch (e) {}
+
     let composer = null;
     if (typeof THREE.EffectComposer === 'function' && typeof THREE.UnrealBloomPass === 'function') {
       composer = new THREE.EffectComposer(renderer);
       composer.addPass(new THREE.RenderPass(scene, camera));
-      composer.addPass(new THREE.UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), 0.52, 0.45, 0.74));
+      composer.addPass(new THREE.UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), 0.42, 0.4, 0.78));
     }
 
-    // GTA-5 Twilight-to-Midnight Gradient Sky Dome
-    const skyGeo = new THREE.SphereGeometry(260, 32, 24);
-    const skyMat = new THREE.ShaderMaterial({
-      side: THREE.BackSide,
-      uniforms: {
-        topColor: { value: new THREE.Color(0x050314) },
-        midColor: { value: new THREE.Color(0x281048) },
-        horizonColor: { value: new THREE.Color(0x832853) }
-      },
-      vertexShader: `varying vec3 vWorldPos; void main() { vec4 wp = modelMatrix * vec4(position, 1.0); vWorldPos = wp.xyz; gl_Position = projectionMatrix * viewMatrix * wp; }`,
-      fragmentShader: `uniform vec3 topColor; uniform vec3 midColor; uniform vec3 horizonColor; varying vec3 vWorldPos;
-        void main() {
-          float h = normalize(vWorldPos).y;
-          vec3 col = mix(horizonColor, midColor, smoothstep(-0.02, 0.22, h));
-          col = mix(col, topColor, smoothstep(0.22, 0.75, h));
-          gl_FragColor = vec4(col, 1.0);
-        }`
-    });
-    scene.add(new THREE.Mesh(skyGeo, skyMat));
-
-    // Three-Point HDR Lighting + Crisp Shadow Rig
-    scene.add(new THREE.HemisphereLight(0xb8c8ff, 0x452236, 1.05));
-    const moonLight = new THREE.DirectionalLight(0xeef4ff, 1.85);
-    moonLight.position.set(40, 58, -35);
+    // 3-Point Atmospheric Lighting
+    scene.add(new THREE.HemisphereLight(0xc4d4ff, 0x4d263e, 1.15));
+    const moonLight = new THREE.DirectionalLight(0xf0f6ff, 1.9);
+    moonLight.position.set(42, 62, -38);
     moonLight.castShadow = true;
-    moonLight.shadow.mapSize.width = 2048; moonLight.shadow.mapSize.height = 2048;
-    moonLight.shadow.camera.near = 5; moonLight.shadow.camera.far = 220;
-    const d = 115; // Wide enough to cast shadows across BOTH Island 1 & Secret Island 2!
+    moonLight.shadow.mapSize.set(2048, 2048);
+    moonLight.shadow.camera.near = 5; moonLight.shadow.camera.far = 240;
+    const d = 120;
     moonLight.shadow.camera.left = -d; moonLight.shadow.camera.right = d;
     moonLight.shadow.camera.top = d; moonLight.shadow.camera.bottom = -d;
-    moonLight.shadow.bias = -0.0004;
+    moonLight.shadow.bias = -0.0003;
     scene.add(moonLight);
 
-    // Warm rim sunlight/sunset bounce from horizon
-    const rimLight = new THREE.DirectionalLight(0xff758f, 0.65);
-    rimLight.position.set(-45, 18, 60);
-    scene.add(rimLight);
+    const sunsetRim = new THREE.DirectionalLight(0xff7597, 0.85);
+    sunsetRim.position.set(-50, 22, 70);
+    scene.add(sunsetRim);
 
-    // Stars & Glowing Full Moon
-    const starGeo = new THREE.BufferGeometry();
-    const starPos = new Float32Array(2000 * 3);
-    for (let i = 0; i < 2000 * 3; i += 3) {
-      const r = 170 + Math.random() * 60, th = Math.random() * Math.PI * 2, ph = Math.random() * Math.PI * 0.45;
+    // Stars & Glowing Moon
+    const starGeo = new THREE.BufferGeometry(), starPos = new Float32Array(2200 * 3);
+    for (let i = 0; i < 2200 * 3; i += 3) {
+      const r = 180 + Math.random() * 60, th = Math.random() * Math.PI * 2, ph = Math.random() * Math.PI * 0.46;
       starPos[i] = r * Math.sin(ph) * Math.cos(th); starPos[i+1] = r * Math.cos(ph) + 14; starPos[i+2] = r * Math.sin(ph) * Math.sin(th);
     }
     starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
-    scene.add(new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0xfff8eb, size: 0.75, transparent: true, opacity: 0.92 })));
+    scene.add(new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0xfff8eb, size: 0.72, transparent: true, opacity: 0.9 })));
 
-    const moonMesh = new THREE.Mesh(new THREE.SphereGeometry(8.5, 32, 32), new THREE.MeshBasicMaterial({ color: 0xfff4d9 }));
-    moonMesh.position.set(55, 62, -135);
+    const moonMesh = new THREE.Mesh(new THREE.SphereGeometry(9, 32, 32), new THREE.MeshBasicMaterial({ color: 0xfff4d9 }));
+    moonMesh.position.set(55, 65, -140);
     scene.add(moonMesh);
 
-    // Glossy Specular Ocean Water (covers both islands)
-    const oceanGeo = new THREE.PlaneGeometry(520, 520, 80, 80);
-    oceanGeo.rotateX(-Math.PI / 2);
-    const oceanMat = new THREE.MeshStandardMaterial({ color: 0x09274f, metalness: 0.9, roughness: 0.12 });
-    const ocean = new THREE.Mesh(oceanGeo, oceanMat);
-    ocean.position.set(0, -0.85, 40); ocean.receiveShadow = true;
-    scene.add(ocean);
+    /* 4. CUSTOM GLSL ANIMATED OCEAN SHADER (Waves + Specular Moonlight + Shore Foam!) */
+    const oceanUniforms = { uTime: { value: 0 }, uMoonDir: { value: new THREE.Vector3(0.4, 0.5, -0.7).normalize() } };
+    const oceanMat = new THREE.ShaderMaterial({
+      uniforms: oceanUniforms,
+      vertexShader: `
+        uniform float uTime;
+        varying vec3 vWorldPos;
+        varying float vWave;
+        void main() {
+          vec4 wp = modelMatrix * vec4(position, 1.0);
+          float w = sin(wp.x * 0.25 + uTime * 1.6) * 0.16 + cos(wp.z * 0.22 + uTime * 1.3) * 0.14;
+          wp.y += w;
+          vWave = w;
+          vWorldPos = wp.xyz;
+          gl_Position = projectionMatrix * viewMatrix * wp;
+        }`,
+      fragmentShader: `
+        uniform float uTime;
+        uniform vec3 uMoonDir;
+        varying vec3 vWorldPos;
+        varying float vWave;
+        void main() {
+          // Procedural wave normal
+          float nx = cos(vWorldPos.x * 0.35 + uTime * 1.8) * 0.18 + sin(vWorldPos.z * 0.4 + uTime * 1.2) * 0.1;
+          float nz = sin(vWorldPos.z * 0.35 + uTime * 1.5) * 0.18 + cos(vWorldPos.x * 0.3 + uTime) * 0.1;
+          vec3 N = normalize(vec3(nx, 1.0, nz));
+          vec3 V = normalize(cameraPosition - vWorldPos);
+          float fresnel = pow(1.0 - max(dot(N, V), 0.0), 3.2);
+          vec3 deepCol = vec3(0.03, 0.11, 0.25);
+          vec3 skyRefl = vec3(0.48, 0.18, 0.42);
+          vec3 col = mix(deepCol, skyRefl, fresnel * 0.82);
+          // Specular moonlight sparkle
+          vec3 H = normalize(uMoonDir + V);
+          float spec = pow(max(dot(N, H), 0.0), 90.0);
+          col += vec3(1.0, 0.88, 0.72) * spec * 1.4;
+          // Shoreline foam around Island 1 (0,0, r=35) and Secret Island (0,98, r=20)
+          float d1 = length(vWorldPos.xz);
+          float d2 = length(vWorldPos.xz - vec2(0.0, 98.0));
+          float foam1 = smoothstep(37.2, 34.8, d1) * (0.5 + 0.5 * sin(d1 * 2.0 - uTime * 3.0));
+          float foam2 = smoothstep(22.2, 19.8, d2) * (0.5 + 0.5 * sin(d2 * 2.0 - uTime * 3.0));
+          col = mix(col, vec3(0.85, 0.94, 1.0), clamp(foam1 + foam2, 0.0, 0.65));
+          gl_FragColor = vec4(col, 1.0);
+        }`
+    });
+    const oceanGeo = new THREE.PlaneGeometry(540, 540, 128, 128); oceanGeo.rotateX(-Math.PI / 2);
+    const ocean = new THREE.Mesh(oceanGeo, oceanMat); ocean.position.set(0, -0.8, 45); scene.add(ocean);
 
-    // PBR Textures
+    /* 5. NATURAL SCULPTED ISLANDS, CURVED PALM TREES & DRAPED FAIRY LIGHTS */
     const sandTex = makeCanvasTex(512, (ctx, s) => {
-      ctx.fillStyle = '#dec09a'; ctx.fillRect(0, 0, s, s);
-      for (let i = 0; i < 16000; i++) {
-        ctx.fillStyle = Math.random() > 0.5 ? 'rgba(255,248,230,0.22)' : 'rgba(120,82,48,0.18)';
+      ctx.fillStyle = '#e2c49e'; ctx.fillRect(0, 0, s, s);
+      for (let i = 0; i < 18000; i++) {
+        ctx.fillStyle = Math.random() > 0.5 ? 'rgba(255,250,235,0.22)' : 'rgba(130,90,55,0.16)';
         ctx.fillRect(Math.random()*s, Math.random()*s, 2, 2);
       }
     }, 12, 12);
     const grassTex = makeCanvasTex(512, (ctx, s) => {
-      ctx.fillStyle = '#1b4332'; ctx.fillRect(0, 0, s, s);
-      for (let i = 0; i < 16000; i++) {
-        ctx.fillStyle = Math.random() > 0.5 ? 'rgba(72,165,118,0.25)' : 'rgba(8,28,20,0.25)';
+      ctx.fillStyle = '#1d4d38'; ctx.fillRect(0, 0, s, s);
+      for (let i = 0; i < 18000; i++) {
+        ctx.fillStyle = Math.random() > 0.5 ? 'rgba(72,175,122,0.24)' : 'rgba(8,30,20,0.24)';
         ctx.fillRect(Math.random()*s, Math.random()*s, 3, 3);
       }
     }, 10, 10);
@@ -433,97 +397,121 @@
       }
     }, 2, 8);
 
-    // MAIN PARTY ISLAND (Center 0, 0)
-    const islandBeach = new THREE.Mesh(new THREE.CylinderGeometry(35, 38, 1.5, 72), new THREE.MeshStandardMaterial({ map: sandTex, roughness: 0.88 }));
-    islandBeach.position.y = -0.5; islandBeach.receiveShadow = true; scene.add(islandBeach);
-    const islandLawn = new THREE.Mesh(new THREE.CylinderGeometry(24, 25, 0.34, 72), new THREE.MeshStandardMaterial({ map: grassTex, roughness: 0.82 }));
-    islandLawn.position.y = 0.2; islandLawn.receiveShadow = true; scene.add(islandLawn);
+    // Gently sloped Lathe Island Profile (natural beach slope instead of hard cylinder!)
+    function makeIslandMesh(rTop, rBot, mat) {
+      const pts = [new THREE.Vector2(0, 0.2), new THREE.Vector2(rTop*0.85, 0.15), new THREE.Vector2(rTop, 0.0), new THREE.Vector2(rBot, -1.2)];
+      const geo = new THREE.LatheGeometry(pts, 72);
+      const m = new THREE.Mesh(geo, mat); m.receiveShadow = true; return m;
+    }
+    scene.add(makeIslandMesh(26, 36.5, new THREE.MeshStandardMaterial({ map: sandTex, roughness: 0.85 })));
+    const lawn1 = new THREE.Mesh(new THREE.CylinderGeometry(23.5, 24.5, 0.28, 72), new THREE.MeshStandardMaterial({ map: grassTex, roughness: 0.8 }));
+    lawn1.position.y = 0.22; lawn1.receiveShadow = true; scene.add(lawn1);
 
-    // SECRET HEART SURPRISE ISLAND (Across the ocean at z = +98!)
-    const surpriseBeach = new THREE.Mesh(new THREE.CylinderGeometry(20, 23, 1.5, 64), new THREE.MeshStandardMaterial({ map: sandTex, roughness: 0.88 }));
-    surpriseBeach.position.set(0, -0.5, 98); surpriseBeach.receiveShadow = true; scene.add(surpriseBeach);
-    const surpriseLawn = new THREE.Mesh(new THREE.CylinderGeometry(14, 15, 0.34, 64), new THREE.MeshStandardMaterial({ color: 0x3b0a2a, roughness: 0.75 }));
-    surpriseLawn.position.set(0, 0.2, 98); surpriseLawn.receiveShadow = true; scene.add(surpriseLawn);
+    // Secret Island 2 at z=98
+    const isl2 = makeIslandMesh(15, 21.5, new THREE.MeshStandardMaterial({ map: sandTex, roughness: 0.85 }));
+    isl2.position.set(0, 0, 98); scene.add(isl2);
+    const lawn2 = new THREE.Mesh(new THREE.CylinderGeometry(13.5, 14.5, 0.28, 64), new THREE.MeshStandardMaterial({ color: 0x3f0d2e, roughness: 0.72 }));
+    lawn2.position.set(0, 0.22, 98); lawn2.receiveShadow = true; scene.add(lawn2);
 
-    // Secret Island Pier (z = 78..85)
-    const pier2 = new THREE.Mesh(new THREE.BoxGeometry(5.2, 0.4, 10), new THREE.MeshStandardMaterial({ map: woodTex, roughness: 0.72 }));
-    pier2.position.set(0, 0.25, 79); pier2.receiveShadow = true; pier2.castShadow = true; scene.add(pier2);
+    // Smooth Curved Palm Trees (CatmullRomCurve3 TubeGeometry + Arched Fronds!)
+    function addCurvedPalm(x, z, sc = 1) {
+      const g = new THREE.Group();
+      const curve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(0, 0, 0), new THREE.Vector3(0.4, 2.2, 0.2),
+        new THREE.Vector3(0.9, 4.5, -0.1), new THREE.Vector3(1.1, 6.6, 0.2)
+      ]);
+      const trunk = new THREE.Mesh(new THREE.TubeGeometry(curve, 16, 0.24, 10, false), new THREE.MeshStandardMaterial({ color: 0x6b4423, roughness: 0.9 }));
+      trunk.castShadow = true; g.add(trunk);
 
-    // Secret Island Giant Monument + Romantic Gazebo + Glowing Heart Treasure Chest!
-    const secretSign = new THREE.Mesh(
-      new THREE.BoxGeometry(9.0, 3.0, 0.45),
-      new THREE.MeshStandardMaterial({ map: makeSignTexture('SECRET HEART ISLAND', '7 Janmo Se Bhi Aage, Infinity Tak ♾️', '#1c0529', '#ff85b3'), emissive: 0x2d0740 })
-    );
-    secretSign.position.set(0, 3.2, 104); secretSign.castShadow = true; scene.add(secretSign);
-    const secretLight = new THREE.PointLight(0xff2e7e, 2.2, 26); secretLight.position.set(0, 5, 98); scene.add(secretLight);
+      const leafMat = new THREE.MeshStandardMaterial({ color: 0x2d6a4f, roughness: 0.6, side: THREE.DoubleSide });
+      for (let i = 0; i < 8; i++) {
+        const ang = (i / 8) * Math.PI * 2;
+        const frond = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 3.6, 4, 8), leafMat);
+        const pos = frond.geometry.attributes.position;
+        for (let k = 0; k < pos.count; k++) {
+          const py = pos.getY(k);
+          pos.setZ(k, -Math.pow((py + 1.8) / 3.6, 2) * 1.4);
+          pos.setX(k, pos.getX(k) * (1.0 - Math.abs(py) / 2.2));
+        }
+        frond.geometry.computeVertexNormals();
+        frond.position.set(1.1, 6.6, 0.2);
+        frond.rotation.order = 'YXZ'; frond.rotation.y = ang; frond.rotation.x = 0.85;
+        frond.castShadow = true; g.add(frond);
+      }
+      g.position.set(x, 0.2, z); g.scale.setScalar(sc); scene.add(g);
+    }
+    addCurvedPalm(-25, 18, 1.1); addCurvedPalm(25, 16, 1.0); addCurvedPalm(-27, -6, 1.2); addCurvedPalm(27, -8, 1.15);
+    addCurvedPalm(-12, 92, 1.05); addCurvedPalm(12, 92, 1.05); addCurvedPalm(-10, 105, 1.1); addCurvedPalm(10, 105, 1.1);
 
-    // Treasure Chest on Secret Island (0, 0.35, 96)
-    const chestGroup = new THREE.Group();
-    const chestBase = new THREE.Mesh(new THREE.BoxGeometry(2.0, 1.1, 1.3), new THREE.MeshStandardMaterial({ color: 0x7f4f24, roughness: 0.5 }));
-    chestBase.position.y = 0.55; chestBase.castShadow = true;
-    const chestLid = new THREE.Mesh(new THREE.BoxGeometry(2.06, 0.45, 1.36), new THREE.MeshStandardMaterial({ color: 0xffd166, emissive: 0xffb703, emissiveIntensity: 0.6 }));
-    chestLid.position.y = 1.25;
-    chestGroup.add(chestBase, chestLid);
-    chestGroup.position.set(0, 0.35, 96);
-    scene.add(chestGroup);
+    // Fairy-Light Catenary String Helper
+    function addFairyString(p1, p2, col = 0xffd166) {
+      const mid = new THREE.Vector3().addVectors(p1, p2).multiplyScalar(0.5); mid.y -= 0.7;
+      const curve = new THREE.CatmullRomCurve3([p1, mid, p2]);
+      scene.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 16, 0.02, 6, false), new THREE.MeshBasicMaterial({ color: 0x332211 })));
+      for (let i = 1; i < 8; i++) {
+        const pt = curve.getPoint(i / 8);
+        const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.08, 8, 8), new THREE.MeshBasicMaterial({ color: col }));
+        bulb.position.copy(pt); scene.add(bulb);
+      }
+    }
 
-    /* ======================================================================
-       4. MAIN ISLAND ZONES + LUXURY STEERABLE YACHT + REAL 3D CAKE CUTTING
-       ====================================================================== */
     function addLantern(x, z, col = 0xffb703) {
       const g = new THREE.Group();
-      const box = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.88, 0.55), new THREE.MeshStandardMaterial({ color: col, emissive: col, emissiveIntensity: 1.6 }));
-      box.position.y = 0.45; box.castShadow = true; g.add(box);
-      const pt = new THREE.PointLight(col, 0.8, 10); pt.position.y = 0.9; g.add(pt);
-      g.position.set(x, 0.35, z); scene.add(g);
+      const post = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.08, 1.2, 8), new THREE.MeshStandardMaterial({ color: 0x3d220a }));
+      post.position.y = 0.6;
+      const box = new THREE.Mesh(new THREE.SphereGeometry(0.28, 12, 12), new THREE.MeshStandardMaterial({ color: col, emissive: col, emissiveIntensity: 1.8 }));
+      box.position.y = 1.25; g.add(post, box);
+      const pt = new THREE.PointLight(col, 0.9, 12); pt.position.y = 1.4; g.add(pt);
+      g.position.set(x, 0.25, z); scene.add(g);
     }
-    function addPalmTree(x, z, scale = 1) {
-      const tree = new THREE.Group();
-      const trunkMat = new THREE.MeshStandardMaterial({ color: 0x6b4423, roughness: 0.9 });
-      const leafMat = new THREE.MeshStandardMaterial({ color: 0x2d6a4f, roughness: 0.65 });
-      for (let i = 0; i < 6; i++) {
-        const seg = new THREE.Mesh(new THREE.CylinderGeometry(0.24 - i*0.02, 0.28 - i*0.02, 1.1, 10), trunkMat);
-        seg.position.set(Math.sin(i*0.18)*0.4, 0.55 + i*1.0, 0); seg.rotation.z = -i*0.06; seg.castShadow = true; tree.add(seg);
-      }
-      for (let a = 0; a < 7; a++) {
-        const ang = (a / 7) * Math.PI * 2;
-        const leaf = new THREE.Mesh(new THREE.ConeGeometry(0.55, 3.2, 6), leafMat);
-        leaf.position.set(Math.cos(ang)*1.2 + 0.8, 6.2, Math.sin(ang)*1.2); leaf.rotation.z = -Math.PI * 0.36; leaf.rotation.y = -ang; leaf.castShadow = true; tree.add(leaf);
-      }
-      tree.position.set(x, 0.3, z); tree.scale.setScalar(scale); scene.add(tree);
-    }
-    addPalmTree(-25, 18, 1.1); addPalmTree(25, 16, 1.0); addPalmTree(-27, -6, 1.2); addPalmTree(27, -8, 1.15);
-    addPalmTree(-12, 92, 1.05); addPalmTree(12, 92, 1.05); addPalmTree(-10, 105, 1.1); addPalmTree(10, 105, 1.1);
 
-    // Welcome Pier (z = 22..44)
-    const pier = new THREE.Mesh(new THREE.BoxGeometry(5.8, 0.4, 24), new THREE.MeshStandardMaterial({ map: woodTex, roughness: 0.72 }));
+    // Piers + Fairy Lights
+    const pier = new THREE.Mesh(new THREE.BoxGeometry(5.8, 0.4, 24), new THREE.MeshStandardMaterial({ map: woodTex, roughness: 0.65 }));
     pier.position.set(0, 0.25, 33); pier.receiveShadow = true; pier.castShadow = true; scene.add(pier);
+    const pier2 = new THREE.Mesh(new THREE.BoxGeometry(5.2, 0.4, 10), new THREE.MeshStandardMaterial({ map: woodTex, roughness: 0.65 }));
+    pier2.position.set(0, 0.25, 79); pier2.receiveShadow = true; pier2.castShadow = true; scene.add(pier2);
+
     const archPostMat = new THREE.MeshStandardMaterial({ color: 0x5c3a21, roughness: 0.7 });
     const postL = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.18, 4.6, 12), archPostMat); postL.position.set(-2.7, 2.3, 22); postL.castShadow = true;
     const postR = postL.clone(); postR.position.x = 2.7;
     const welcomeSign = new THREE.Mesh(new THREE.BoxGeometry(5.8, 2.0, 0.22), new THREE.MeshStandardMaterial({ map: makeSignTexture('Welcome 2027', 'Axat ♥ Prinsuji', '#1e082e', '#ffd166'), emissive: 0x220833 }));
     welcomeSign.position.set(0, 4.5, 22); scene.add(postL, postR, welcomeSign);
     addLantern(-2.7, 25); addLantern(2.7, 25); addLantern(-2.7, 32); addLantern(2.7, 32); addLantern(-2.7, 39); addLantern(2.7, 39);
-    addLantern(-2.5, 76, 0xff4b8b); addLantern(2.5, 76, 0xff4b8b);
+    addFairyString(new THREE.Vector3(-2.7, 1.6, 25), new THREE.Vector3(-2.7, 1.6, 32));
+    addFairyString(new THREE.Vector3(2.7, 1.6, 25), new THREE.Vector3(2.7, 1.6, 32));
+    addFairyString(new THREE.Vector3(-2.7, 1.6, 32), new THREE.Vector3(-2.7, 1.6, 39));
+    addFairyString(new THREE.Vector3(2.7, 1.6, 32), new THREE.Vector3(2.7, 1.6, 39));
 
-    // LUXURY STEERABLE YACHT BOAT (docked at x=6.5, z=42)
+    // Secret Island Monument + Chest
+    const secretSign = new THREE.Mesh(new THREE.BoxGeometry(9.0, 3.0, 0.45), new THREE.MeshStandardMaterial({ map: makeSignTexture('SECRET HEART ISLAND', '7 Janmo Se Bhi Aage, Infinity Tak ♾️', '#1c0529', '#ff85b3'), emissive: 0x2d0740 }));
+    secretSign.position.set(0, 3.2, 104); secretSign.castShadow = true; scene.add(secretSign);
+    const secretLight = new THREE.PointLight(0xff2e7e, 2.2, 26); secretLight.position.set(0, 5, 98); scene.add(secretLight);
+    const chestGroup = new THREE.Group();
+    const chestBase = new THREE.Mesh(new THREE.BoxGeometry(2.0, 1.1, 1.3), new THREE.MeshStandardMaterial({ color: 0x7f4f24, roughness: 0.4 })); chestBase.position.y = 0.55; chestBase.castShadow = true;
+    const chestLid = new THREE.Mesh(new THREE.BoxGeometry(2.06, 0.45, 1.36), new THREE.MeshStandardMaterial({ color: 0xffd166, metalness: 0.8, roughness: 0.2, emissive: 0xffb703, emissiveIntensity: 0.4 })); chestLid.position.y = 1.25;
+    chestGroup.add(chestBase, chestLid); chestGroup.position.set(0, 0.35, 96); scene.add(chestGroup);
+
+    // SLEEK CURVED LUXURY YACHT (ExtrudeGeometry Hull + Glass Cabin!)
     const boatGroup = new THREE.Group();
-    const hull = new THREE.Mesh(new THREE.BoxGeometry(3.4, 0.9, 6.8), new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.3, metalness: 0.2 }));
-    hull.castShadow = true;
-    const deck = new THREE.Mesh(new THREE.BoxGeometry(3.0, 0.2, 5.8), new THREE.MeshStandardMaterial({ map: woodTex, roughness: 0.6 }));
-    deck.position.y = 0.5;
-    const boatRim = new THREE.Mesh(new THREE.BoxGeometry(3.5, 0.18, 6.9), new THREE.MeshStandardMaterial({ color: 0xffd166, emissive: 0xffb703, emissiveIntensity: 0.9 }));
-    boatRim.position.y = 0.45;
-    const bow = new THREE.Mesh(new THREE.ConeGeometry(1.75, 2.2, 4), new THREE.MeshStandardMaterial({ color: 0xff2e7e, roughness: 0.3 }));
-    bow.rotation.x = Math.PI / 2; bow.rotation.y = Math.PI / 4; bow.position.set(0, 0.2, 4.2);
-    const boatLight = new THREE.PointLight(0xff85b3, 1.6, 16); boatLight.position.set(0, 2.4, 0);
-    boatGroup.add(hull, deck, boatRim, bow, boatLight);
-    boatGroup.position.set(6.5, -0.3, 42);
-    scene.add(boatGroup);
+    const boatShape = new THREE.Shape();
+    boatShape.moveTo(-1.5, -3.2); boatShape.lineTo(1.5, -3.2);
+    boatShape.quadraticCurveTo(1.8, 1.5, 0, 4.2);
+    boatShape.quadraticCurveTo(-1.8, 1.5, -1.5, -3.2);
+    const hullGeo = new THREE.ExtrudeGeometry(boatShape, { depth: 0.9, bevelEnabled: true, bevelThickness: 0.2, bevelSize: 0.15, bevelSegments: 4 });
+    hullGeo.rotateX(Math.PI / 2);
+    const hullMesh = new THREE.Mesh(hullGeo, new THREE.MeshStandardMaterial({ color: 0xf8fafc, metalness: 0.35, roughness: 0.18 }));
+    hullMesh.position.y = 0.5; hullMesh.castShadow = true;
+    const cabin = new THREE.Mesh(new THREE.BoxGeometry(2.0, 0.7, 2.2), new THREE.MeshStandardMaterial({ color: 0x0f172a, metalness: 0.9, roughness: 0.08 }));
+    cabin.position.set(0, 0.8, 0.6);
+    const yachtStripe = new THREE.Mesh(new THREE.TorusGeometry(1.4, 0.06, 8, 24), new THREE.MeshBasicMaterial({ color: 0xff4b8b }));
+    yachtStripe.rotation.x = Math.PI / 2; yachtStripe.position.y = 0.55;
+    const boatLight = new THREE.PointLight(0xff85b3, 1.8, 16); boatLight.position.set(0, 2.4, 0);
+    boatGroup.add(hullMesh, cabin, boatLight);
+    boatGroup.position.set(6.5, -0.25, 42); scene.add(boatGroup);
 
     // Beach Cinema (-18, 8)
     const cinemaGroup = new THREE.Group();
-    const screenFrame = new THREE.Mesh(new THREE.BoxGeometry(8.8, 5.4, 0.45), new THREE.MeshStandardMaterial({ color: 0x1a0b24, roughness: 0.45 }));
+    const screenFrame = new THREE.Mesh(new THREE.BoxGeometry(8.8, 5.4, 0.45), new THREE.MeshStandardMaterial({ color: 0x1a0b24, roughness: 0.35, metalness: 0.4 }));
     screenFrame.position.set(0, 3.3, 0); screenFrame.castShadow = true; cinemaGroup.add(screenFrame);
     const galTextures = GAL_SRCS.map(s => { const t = new THREE.TextureLoader().load(s); t.encoding = THREE.sRGBEncoding; return t; });
     const cinemaScreenMat = new THREE.MeshBasicMaterial({ map: galTextures[0] });
@@ -532,23 +520,22 @@
     const flameMesh = new THREE.Mesh(new THREE.ConeGeometry(0.6, 1.4, 8), new THREE.MeshBasicMaterial({ color: 0xff7b00 })); flameMesh.position.set(0, 0.9, 4.5);
     cinemaGroup.add(fireLight, flameMesh); cinemaGroup.position.set(-18, 0.35, 8); cinemaGroup.rotation.y = Math.PI * 0.28; scene.add(cinemaGroup);
 
-    // Romantic Swing (18, 10)
+    // Swing (18, 10)
     const swingGroup = new THREE.Group();
     const swPostL = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.16, 4.2, 12), archPostMat); swPostL.position.set(-2.0, 2.1, 0); swPostL.castShadow = true;
     const swPostR = swPostL.clone(); swPostR.position.x = 2.0;
     const swTop = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 4.6, 12), archPostMat); swTop.rotation.z = Math.PI / 2; swTop.position.set(0, 4.1, 0);
     swingGroup.add(swPostL, swPostR, swTop);
     const swingSeatPivot = new THREE.Group(); swingSeatPivot.position.set(0, 4.0, 0);
-    const seatPlank = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.18, 0.9), new THREE.MeshStandardMaterial({ color: 0xff85b3, roughness: 0.4 }));
-    seatPlank.position.set(0, -2.9, 0); seatPlank.castShadow = true;
+    const seatPlank = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.18, 0.9), new THREE.MeshStandardMaterial({ color: 0xff85b3, roughness: 0.3 })); seatPlank.position.set(0, -2.9, 0); seatPlank.castShadow = true;
     const ropeL = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 2.9, 8), new THREE.MeshBasicMaterial({ color: 0xffd166 })); ropeL.position.set(-1.1, -1.45, 0);
     const ropeR = ropeL.clone(); ropeR.position.x = 1.1; swingSeatPivot.add(seatPlank, ropeL, ropeR);
     swingGroup.add(swingSeatPivot); swingGroup.position.set(18, 0.35, 10); swingGroup.rotation.y = -Math.PI * 0.25; scene.add(swingGroup);
 
-    // Our Gallery (-18, -14)
+    // Gallery (-18, -14)
     const galGroup = new THREE.Group();
-    const galFloor = new THREE.Mesh(new THREE.CylinderGeometry(6.6, 6.9, 0.3, 32), new THREE.MeshStandardMaterial({ color: 0x3b0a2a, roughness: 0.5 })); galFloor.receiveShadow = true;
-    const galWall = new THREE.Mesh(new THREE.BoxGeometry(9.8, 4.6, 0.4), new THREE.MeshStandardMaterial({ color: 0x24071d, roughness: 0.6 })); galWall.position.set(0, 2.3, -3.5); galWall.castShadow = true;
+    const galFloor = new THREE.Mesh(new THREE.CylinderGeometry(6.6, 6.9, 0.3, 32), new THREE.MeshStandardMaterial({ color: 0x3b0a2a, roughness: 0.4, metalness: 0.2 })); galFloor.receiveShadow = true;
+    const galWall = new THREE.Mesh(new THREE.BoxGeometry(9.8, 4.6, 0.4), new THREE.MeshStandardMaterial({ color: 0x24071d, roughness: 0.5 })); galWall.position.set(0, 2.3, -3.5); galWall.castShadow = true;
     galGroup.add(galFloor, galWall);
     for (let i = 0; i < 3; i++) {
       const pic = new THREE.Mesh(new THREE.PlaneGeometry(2.5, 2.5), new THREE.MeshBasicMaterial({ map: galTextures[i + 1] }));
@@ -558,13 +545,12 @@
     galSign.position.set(0, 5.2, -3.4); galGroup.add(galSign);
     galGroup.position.set(-18, 0.35, -14); galGroup.rotation.y = Math.PI * 0.22; scene.add(galGroup);
 
-    // Disco Dance Floor (17, -14)
-    const discoGroup = new THREE.Group();
-    const discoTiles = [], tileCols = [0xff2e7e, 0x00f5d4, 0xffd166, 0x9b5de5, 0xf15bb5];
+    // Disco (17, -14)
+    const discoGroup = new THREE.Group(), discoTiles = [], tileCols = [0xff2e7e, 0x00f5d4, 0xffd166, 0x9b5de5, 0xf15bb5];
     for (let r = -2; r <= 2; r++) {
       for (let c = -2; c <= 2; c++) {
         const col = tileCols[Math.abs(r + c) % tileCols.length];
-        const mat = new THREE.MeshStandardMaterial({ color: col, emissive: col, emissiveIntensity: 0.85, roughness: 0.15 });
+        const mat = new THREE.MeshStandardMaterial({ color: col, emissive: col, emissiveIntensity: 0.9, roughness: 0.1, metalness: 0.5 });
         const tile = new THREE.Mesh(new THREE.BoxGeometry(1.45, 0.18, 1.45), mat);
         tile.position.set(c * 1.55, 0.1, r * 1.55); tile.receiveShadow = true; discoGroup.add(tile); discoTiles.push(mat);
       }
@@ -579,25 +565,24 @@
     for (let s = 0; s < 8; s++) {
       const a = (s / 8) * Math.PI * 2;
       const spoke = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 17, 8), new THREE.MeshBasicMaterial({ color: 0xffd166 })); spoke.rotation.z = a; wheelPivot.add(spoke);
-      const cabin = new THREE.Mesh(new THREE.BoxGeometry(1.5, 1.5, 1.5), new THREE.MeshStandardMaterial({ color: 0xffd166, emissive: 0xffb703, emissiveIntensity: 0.5 }));
+      const cabin = new THREE.Mesh(new THREE.BoxGeometry(1.5, 1.5, 1.5), new THREE.MeshStandardMaterial({ color: 0xffd166, metalness: 0.5, emissive: 0xffb703, emissiveIntensity: 0.5 }));
       cabin.position.set(Math.cos(a)*8.5, Math.sin(a)*8.5, 0); wheelPivot.add(cabin);
     }
     const legL = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.3, 12, 10), archPostMat); legL.position.set(-3, 5.2, -1.2); legL.rotation.z = -0.25;
     const legR = legL.clone(); legR.position.x = 3; legR.rotation.z = 0.25;
     ferrisGroup.add(wheelPivot, legL, legR); ferrisGroup.position.set(0, 0.35, -28); scene.add(ferrisGroup);
 
-    // Center 2027 Monument + Interactive 3D Cake & Golden Knife!
+    // Center Monument & Interactive Cake Table
     const monument = new THREE.Mesh(new THREE.BoxGeometry(7.8, 2.7, 0.45), new THREE.MeshStandardMaterial({ map: makeSignTexture('2027', 'Happy New Year My Love 💖', '#140424', '#ffd166'), emissive: 0x2a0845 }));
     monument.position.set(0, 2.2, -6); monument.castShadow = true; scene.add(monument);
 
     const cakeTable = new THREE.Group();
-    const tbl = new THREE.Mesh(new THREE.CylinderGeometry(1.6, 1.5, 0.9, 24), new THREE.MeshStandardMaterial({ color: 0xfff0f5, roughness: 0.3 })); tbl.position.y = 0.45; tbl.castShadow = true;
-    const cake1 = new THREE.Mesh(new THREE.CylinderGeometry(0.85, 0.85, 0.45, 24), new THREE.MeshStandardMaterial({ color: 0xff4b8b, roughness: 0.4 })); cake1.position.y = 1.12;
-    const cake2 = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.55, 0.38, 24), new THREE.MeshStandardMaterial({ color: 0xffd166, roughness: 0.3 })); cake2.position.y = 1.52;
+    const tbl = new THREE.Mesh(new THREE.CylinderGeometry(1.6, 1.5, 0.9, 32), new THREE.MeshStandardMaterial({ color: 0xfff0f5, roughness: 0.25 })); tbl.position.y = 0.45; tbl.castShadow = true;
+    const cake1 = new THREE.Mesh(new THREE.CylinderGeometry(0.85, 0.85, 0.45, 32), new THREE.MeshStandardMaterial({ color: 0xff4b8b, roughness: 0.35 })); cake1.position.y = 1.12;
+    const cake2 = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.55, 0.38, 32), new THREE.MeshStandardMaterial({ color: 0xffd166, roughness: 0.25 })); cake2.position.y = 1.52;
     const candle = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.3, 8), new THREE.MeshBasicMaterial({ color: 0xffffff })); candle.position.y = 1.85;
     const candleFlame = new THREE.Mesh(new THREE.SphereGeometry(0.09, 8, 8), new THREE.MeshBasicMaterial({ color: 0xffaa00 })); candleFlame.position.y = 2.05;
-    // 3D Golden Knife & Cut Cake Slice (animated during Cake Cutting!)
-    const knifeMesh = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.14, 0.9), new THREE.MeshStandardMaterial({ color: 0xffd166, metalness: 0.9, roughness: 0.1 }));
+    const knifeMesh = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.14, 0.9), new THREE.MeshStandardMaterial({ color: 0xffd166, metalness: 0.95, roughness: 0.08 }));
     knifeMesh.position.set(0.6, 2.4, 0); knifeMesh.visible = false;
     const cakeSlice = new THREE.Mesh(new THREE.ConeGeometry(0.32, 0.45, 4), new THREE.MeshStandardMaterial({ color: 0xff85b3 }));
     cakeSlice.position.set(0, 1.35, 0.4); cakeSlice.visible = false;
@@ -610,51 +595,52 @@
       cone.position.copy(p).setY(0.75); scene.add(cone);
     });
 
-    /* ======================================================================
-       5. HIGH-QUALITY CHARACTERS (With Cake Feeding Arm Animation!)
-       ====================================================================== */
+    /* 6. SCULPTED LATHEGEOMETRY CHARACTERS (Smooth Proportions & Expressive Faces!) */
     function createCharacter(isPrinsu) {
       const char = new THREE.Group();
-      const skinMat = new THREE.MeshStandardMaterial({ color: 0xf4c7a1, roughness: 0.42 });
+      const skinMat = new THREE.MeshStandardMaterial({ color: 0xf4c7a1, roughness: 0.4 });
       const outfitMat = new THREE.MeshStandardMaterial({ color: isPrinsu ? 0xd91b6b : 0xf8fafc, roughness: 0.35, metalness: 0.15 });
       const pantsMat = new THREE.MeshStandardMaterial({ color: isPrinsu ? 0xf43f5e : 0x1e293b, roughness: 0.5 });
-      const hairMat = new THREE.MeshStandardMaterial({ color: 0x140d0b, roughness: 0.75 });
-      const trimMat = new THREE.MeshStandardMaterial({ color: 0xffd166, emissive: 0xffb703, emissiveIntensity: 0.4 });
+      const hairMat = new THREE.MeshStandardMaterial({ color: 0x140d0b, roughness: 0.72 });
+      const trimMat = new THREE.MeshStandardMaterial({ color: 0xffd166, metalness: 0.8, roughness: 0.2 });
 
-      const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.32, isPrinsu ? 0.52 : 0.34, 0.96, 20), outfitMat);
-      torso.position.y = 1.25; torso.castShadow = true; char.add(torso);
-      const belt = new THREE.Mesh(new THREE.TorusGeometry(isPrinsu ? 0.38 : 0.33, 0.035, 10, 24), trimMat);
-      belt.rotation.x = Math.PI / 2; belt.position.y = 1.05; char.add(belt);
-      const head = new THREE.Mesh(new THREE.SphereGeometry(0.35, 28, 28), skinMat); head.position.y = 2.04; head.castShadow = true; char.add(head);
+      // Smooth Lathe Torso / Flared Dress
+      const pts = isPrinsu
+        ? [new THREE.Vector2(0.48, 0), new THREE.Vector2(0.35, 0.35), new THREE.Vector2(0.24, 0.55), new THREE.Vector2(0.32, 0.92), new THREE.Vector2(0.12, 1.0)]
+        : [new THREE.Vector2(0.32, 0), new THREE.Vector2(0.30, 0.45), new THREE.Vector2(0.36, 0.88), new THREE.Vector2(0.14, 1.0)];
+      const torso = new THREE.Mesh(new THREE.LatheGeometry(pts, 24), outfitMat);
+      torso.position.y = 0.78; torso.castShadow = true; char.add(torso);
 
+      const belt = new THREE.Mesh(new THREE.TorusGeometry(isPrinsu ? 0.25 : 0.31, 0.035, 10, 24), trimMat);
+      belt.rotation.x = Math.PI / 2; belt.position.y = 1.25; char.add(belt);
+
+      const head = new THREE.Mesh(new THREE.SphereGeometry(0.34, 32, 32), skinMat); head.position.y = 2.04; head.castShadow = true; char.add(head);
       const eyeMat = new THREE.MeshBasicMaterial({ color: 0x111111 }), specMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
       [-0.11, 0.11].forEach(ex => {
-        const eye = new THREE.Mesh(new THREE.SphereGeometry(0.05, 12, 12), eyeMat); eye.position.set(ex, 2.06, 0.30);
-        const spec = new THREE.Mesh(new THREE.SphereGeometry(0.018, 8, 8), specMat); spec.position.set(ex + 0.015, 2.08, 0.34);
+        const eye = new THREE.Mesh(new THREE.SphereGeometry(0.05, 12, 12), eyeMat); eye.position.set(ex, 2.06, 0.29);
+        const spec = new THREE.Mesh(new THREE.SphereGeometry(0.018, 8, 8), specMat); spec.position.set(ex + 0.015, 2.08, 0.33);
         char.add(eye, spec);
       });
 
-      const hairTop = new THREE.Mesh(new THREE.SphereGeometry(0.37, 24, 24, 0, Math.PI*2, 0, Math.PI*0.58), hairMat);
+      const hairTop = new THREE.Mesh(new THREE.SphereGeometry(0.36, 24, 24, 0, Math.PI*2, 0, Math.PI*0.58), hairMat);
       hairTop.position.set(0, 2.07, -0.02); char.add(hairTop);
       if (isPrinsu) {
-        const backHair = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.36, 0.8, 16), hairMat); backHair.position.set(0, 1.72, -0.18);
+        const backHair = new THREE.Mesh(new THREE.SphereGeometry(0.32, 16, 16), hairMat); backHair.scale.set(0.95, 1.5, 0.65); backHair.position.set(0, 1.72, -0.18);
         const flower = new THREE.Mesh(new THREE.SphereGeometry(0.085, 12, 12), new THREE.MeshBasicMaterial({ color: 0xffd166 })); flower.position.set(0.27, 2.24, 0.12);
         char.add(backHair, flower);
       }
 
-      const armL = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.08, 0.72, 12), outfitMat); armL.position.set(-0.42, 1.25, 0); armL.castShadow = true;
-      const armR = armL.clone(); armR.position.x = 0.42;
-      // Held cake piece on right hand (hidden until cake feeding!)
+      const armL = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.075, 0.7, 14), outfitMat); armL.position.set(-0.4, 1.28, 0); armL.castShadow = true;
+      const armR = armL.clone(); armR.position.x = 0.4;
       const handCake = new THREE.Mesh(new THREE.ConeGeometry(0.18, 0.28, 4), new THREE.MeshStandardMaterial({ color: 0xff85b3 }));
-      handCake.position.set(0, -0.35, 0.12); handCake.visible = false;
-      armR.add(handCake);
+      handCake.position.set(0, -0.35, 0.12); handCake.visible = false; armR.add(handCake);
       char.add(armL, armR);
 
-      const legL = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.09, 0.78, 12), pantsMat); legL.position.set(-0.16, 0.42, 0); legL.castShadow = true;
-      const legR = legL.clone(); legR.position.x = 0.16; char.add(legL, legR);
+      const legL = new THREE.Mesh(new THREE.CylinderGeometry(0.105, 0.085, 0.78, 14), pantsMat); legL.position.set(-0.15, 0.42, 0); legL.castShadow = true;
+      const legR = legL.clone(); legR.position.x = 0.15; char.add(legL, legR);
 
       const tc = document.createElement('canvas'); tc.width = 256; tc.height = 64;
-      const tctx = tc.getContext('2d'); tctx.fillStyle = 'rgba(18, 5, 28, 0.82)'; tctx.fillRect(16, 10, 224, 44);
+      const tctx = tc.getContext('2d'); tctx.fillStyle = 'rgba(18,5,28,0.82)'; tctx.fillRect(16, 10, 224, 44);
       tctx.fillStyle = isPrinsu ? '#ff85b3' : '#ffd166'; tctx.font = 'bold 28px Outfit, sans-serif'; tctx.textAlign = 'center';
       tctx.fillText(isPrinsu ? '👸 Prinsuji' : '👑 Axat', 128, 42);
       const tag = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(tc), transparent: true }));
@@ -667,9 +653,7 @@
     const avatarAxat = createCharacter(false); avatarAxat.position.set(-0.75, 0.35, 34); avatarAxat.rotation.y = Math.PI; scene.add(avatarAxat);
     const avatarPrinsu = createCharacter(true); avatarPrinsu.position.set(0.75, 0.35, 34); avatarPrinsu.rotation.y = Math.PI; scene.add(avatarPrinsu);
 
-    /* ======================================================================
-       6. FIRECRACKERS, CAKE CUTTING & FEEDING SEQUENCE, SKY LANTERNS
-       ====================================================================== */
+    /* 7. FIRECRACKERS, CAKE CUTTING & FEEDING, SKY LANTERNS */
     const rockets = [], bursts = [], sparks = [], skyLanterns = [];
     let anarTimer = 0, cakeAnimTimer = 0;
 
@@ -695,8 +679,7 @@
 
     function launchRocket(isHeart = false) {
       const me = getMyAvatar();
-      const sx = me.position.x + (Math.random() - 0.5) * 26;
-      const sz = me.position.z - 12 - Math.random() * 18;
+      const sx = me.position.x + (Math.random() - 0.5) * 26, sz = me.position.z - 12 - Math.random() * 18;
       const mesh = new THREE.Mesh(new THREE.SphereGeometry(0.22, 8, 8), new THREE.MeshBasicMaterial({ color: 0xffd166 }));
       mesh.position.set(sx, 0.5, sz); scene.add(mesh);
       rockets.push({ mesh, targetY: 16 + Math.random() * 11, vy: 22 + Math.random() * 8, isHeart });
@@ -708,18 +691,14 @@
     }
 
     function startCakeCeremony(broadcast = true) {
-      cakeAnimTimer = 5.5;
-      knifeMesh.visible = true; cakeSlice.visible = true;
-      // Place Axat & Prinsuji facing each other at the cake table!
+      cakeAnimTimer = 5.5; knifeMesh.visible = true; cakeSlice.visible = true;
       avatarAxat.position.set(-1.3, 0.35, 1.4); avatarAxat.rotation.y = Math.PI * 0.45;
       avatarPrinsu.position.set(1.3, 0.35, 1.4); avatarPrinsu.rotation.y = -Math.PI * 0.45;
       avatarAxat.userData.mode = 'feed'; avatarPrinsu.userData.mode = 'feed';
       avatarAxat.userData.handCake.visible = true; avatarPrinsu.userData.handCake.visible = true;
       launchMegaCrackers();
       showToast('🎂 Cutting 2027 Cake & Feeding Each Other! 🍰💋');
-      if (broadcast && client && netConnected) {
-        client.publish(`axat-prinsu-ny2027/${roomCode}/event`, JSON.stringify({ sender: myRole, emoji: '🎂', text: 'cut the 2027 Cake & fed you a slice!' }));
-      }
+      if (broadcast && client && netConnected) client.publish(`axat-prinsu-ny2027/${roomCode}/event`, JSON.stringify({ sender: myRole, emoji: '🎂', text: 'cut the 2027 Cake & fed you a slice!' }));
     }
 
     function releaseSkyLantern(broadcast = false) {
@@ -729,17 +708,12 @@
       lan.position.set(me.position.x + (Math.random()-0.5)*2, me.position.y + 2.2, me.position.z);
       scene.add(lan); skyLanterns.push({ mesh: lan, vy: 1.8 + Math.random()*0.6, sway: Math.random()*6 });
       showToast('🏮 Wish Lantern Released!');
-      if (broadcast && client && netConnected) {
-        client.publish(`axat-prinsu-ny2027/${roomCode}/event`, JSON.stringify({ sender: myRole, emoji: '🏮', text: 'released a 2027 Wish Lantern!' }));
-      }
+      if (broadcast && client && netConnected) client.publish(`axat-prinsu-ny2027/${roomCode}/event`, JSON.stringify({ sender: myRole, emoji: '🏮', text: 'released a 2027 Wish Lantern!' }));
     }
 
-    /* ======================================================================
-       7. MULTIPLAYER, STEERABLE BOAT & CONTROLS
-       ====================================================================== */
+    /* 8. MULTIPLAYER & CONTROLS */
     let myRole = 'Axat', roomCode = 'NEWYEAR2027', walkTogether = true, isSprinting = false;
-    let client = null, netConnected = false, started = false;
-    let ridingFerris = false, ridingBoat = false, boatAngle = Math.PI;
+    let client = null, netConnected = false, started = false, ridingFerris = false, ridingBoat = false;
 
     const urlP = new URLSearchParams(window.location.search);
     if (urlP.get('room')) document.getElementById('roomInput').value = urlP.get('room').toUpperCase();
@@ -755,7 +729,7 @@
       const code = (document.getElementById('roomInput').value || 'NEWYEAR2027').trim().toUpperCase();
       const pr = myRole === 'Axat' ? 'prinsu' : 'axat';
       const link = `${window.location.origin}/newyear?room=${encodeURIComponent(code)}&role=${pr}`;
-      const msg = encodeURIComponent(`Happy New Year 2027 Meri Pyari Prinsuji! 🎆💖\nHamari GTA-style HDR 3D New Year World ready hai — Luxury Yacht chala kar Secret Heart Island jaao, 2027 Cake cut karke khilao, & Firecrackers dekho!\n\n👉 ${link}`);
+      const msg = encodeURIComponent(`Happy New Year 2027 Meri Pyari Prinsuji! 🎆💖\nHamari Ultra-HD 3D New Year World ready hai — Luxury Yacht chala kar Secret Heart Island jaao, 2027 Cake cut karke khilao & Firecrackers dekho!\n\n👉 ${link}`);
       document.getElementById('lobbyWaInvite').href = `https://api.whatsapp.com/send?phone=919723690712&text=${msg}`;
     }
     document.getElementById('roomInput').addEventListener('input', updateWaInvite);
@@ -770,18 +744,15 @@
       const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show');
       setTimeout(() => t.classList.remove('show'), 2800);
     }
-
     function sendEmote(emoji, text) {
       showToast(`${myRole} ${text} ${emoji}`);
       if (emoji === '🧨' || emoji === '🎆') launchMegaCrackers();
       if (client && netConnected) client.publish(`axat-prinsu-ny2027/${roomCode}/event`, JSON.stringify({ sender: myRole, emoji, text }));
     }
-
     function snapSelfie() {
       try { const a = document.createElement('a'); a.download = 'Axat_Prinsuji_2027.png'; a.href = canvas.toDataURL('image/png'); a.click(); showToast('📸 3D Party Snapshot Saved!'); }
       catch (e) { showToast('📸 Say Cheese!'); }
     }
-
     function teleportTo(x, z) {
       ridingFerris = false; ridingBoat = false;
       const me = getMyAvatar(); me.position.set(x, 0.35, z); me.userData.mode = 'idle';
@@ -789,9 +760,7 @@
     }
 
     function triggerContextAction() {
-      const me = getMyAvatar(), pa = getPartnerAvatar();
-      const px = me.position.x, pz = me.position.z;
-
+      const me = getMyAvatar(), pa = getPartnerAvatar(), px = me.position.x, pz = me.position.z;
       if (Math.hypot(px - 17, pz + 14) < 8) {
         const nm = me.userData.mode === 'dance' ? 'idle' : 'dance';
         me.userData.mode = nm; if (walkTogether) pa.userData.mode = nm;
@@ -806,21 +775,14 @@
       } else if (ridingBoat || Math.hypot(px - boatGroup.position.x, pz - boatGroup.position.z) < 8) {
         ridingBoat = !ridingBoat; ridingFerris = false;
         if (!ridingBoat) {
-          // Disembark onto nearest island (Secret Island if z > 62, else Main Pier)
           if (boatGroup.position.z > 62) { me.position.set(0, 0.35, 81); showToast('💖 Arrived at Secret Heart Island!'); }
           else { me.position.set(0, 0.35, 41); showToast('🌉 Back at Main Pier!'); }
           if (walkTogether) pa.position.set(me.position.x + 1.3, 0.35, me.position.z);
-        } else {
-          showToast('⛵ Drive the Yacht with Joystick / WASD to Secret Island (South)!');
-        }
-      } else if (Math.hypot(px, pz) < 5) {
-        startCakeCeremony(true);
-      } else if (Math.hypot(px, pz - 96) < 6) {
-        launchMegaCrackers();
-        showToast('💎 Secret Treasure Unlocked: Infinite Love Forever! 💖');
-      } else {
-        launchMegaCrackers();
-        showToast('🧨 Mega Firecracker Show! 🎆');
+        } else showToast('⛵ Drive the Yacht with Joystick / WASD to Secret Island (South)!');
+      } else if (Math.hypot(px, pz) < 5) startCakeCeremony(true);
+      else if (Math.hypot(px, pz - 96) < 6) { launchMegaCrackers(); showToast('💎 Secret Treasure Unlocked: Infinite Love Forever! 💖'); }
+      else {
+        launchMegaCrackers(); showToast('🧨 Mega Firecracker Show! 🎆');
         if (client && netConnected) client.publish(`axat-prinsu-ny2027/${roomCode}/event`, JSON.stringify({ sender: myRole, emoji: '🧨', text: 'launched Mega Firecrackers!' }));
       }
     }
@@ -831,8 +793,7 @@
     document.getElementById('enterWorldBtn').addEventListener('click', () => {
       roomCode = (document.getElementById('roomInput').value || 'NEWYEAR2027').trim().toUpperCase();
       document.getElementById('lobbyOverlay').classList.add('hidden');
-      started = true;
-      document.getElementById('bgMusic').play().catch(() => {});
+      started = true; document.getElementById('bgMusic').play().catch(() => {});
       setTimeout(launchMegaCrackers, 900);
 
       const cid = `ny27_${myRole}_${Math.random().toString(16).slice(2, 8)}`;
@@ -847,8 +808,7 @@
         try {
           const d = JSON.parse(msg.toString());
           if (topic.includes('/pos/') && d.role !== myRole && !walkTogether) {
-            const pa = getPartnerAvatar();
-            pa.position.lerp(new THREE.Vector3(d.x, d.y, d.z), 0.5);
+            const pa = getPartnerAvatar(); pa.position.lerp(new THREE.Vector3(d.x, d.y, d.z), 0.5);
             pa.rotation.y = d.ry; pa.userData.mode = d.mode || 'idle';
           } else if (topic.endsWith('/event') && d.sender !== myRole) {
             showToast(`${d.sender} ${d.text} ${d.emoji}`);
@@ -865,7 +825,6 @@
       document.getElementById('musicBtn').textContent = m.muted ? '🔇 Muted' : '🔊 Music';
     });
 
-    // Joystick + Keyboard + Camera
     const joy = { dx: 0, dy: 0 }, joyZone = document.getElementById('joystickZone'), joyKnob = document.getElementById('joystickKnob');
     let joyTouchId = null;
     function updateJoy(cx, cy) {
@@ -906,34 +865,15 @@
       renderer.setSize(window.innerWidth, window.innerHeight); if (composer) composer.setSize(window.innerWidth, window.innerHeight);
     });
 
-    /* ======================================================================
-       8. GTA-STYLE MINIMAP RADAR + RENDER LOOP
-       ====================================================================== */
+    /* 9. MINIMAP & RENDER LOOP */
     const mmCtx = document.getElementById('minimapCanvas').getContext('2d');
     function drawMinimap(me, pa) {
       mmCtx.clearRect(0, 0, 184, 184);
-      const scale = 1.25;
-      const toMM = (wx, wz) => [92 + (wx - me.position.x) * scale, 92 + (wz - me.position.z) * scale];
-
-      // Island 1 Circle
-      const [i1x, i1y] = toMM(0, 0);
-      mmCtx.fillStyle = 'rgba(45, 106, 79, 0.55)';
-      mmCtx.beginPath(); mmCtx.arc(i1x, i1y, 34 * scale, 0, Math.PI*2); mmCtx.fill();
-
-      // Secret Island 2 Circle
-      const [i2x, i2y] = toMM(0, 98);
-      mmCtx.fillStyle = 'rgba(217, 27, 107, 0.55)';
-      mmCtx.beginPath(); mmCtx.arc(i2x, i2y, 20 * scale, 0, Math.PI*2); mmCtx.fill();
-
-      // Yacht icon
-      const [bx, by] = toMM(boatGroup.position.x, boatGroup.position.z);
-      mmCtx.fillStyle = '#38bdf8'; mmCtx.fillRect(bx-4, by-4, 8, 8);
-
-      // Partner dot
-      const [px, py] = toMM(pa.position.x, pa.position.z);
-      mmCtx.fillStyle = '#ff85b3'; mmCtx.beginPath(); mmCtx.arc(px, py, 5, 0, Math.PI*2); mmCtx.fill();
-
-      // Player center arrow
+      const scale = 1.25, toMM = (wx, wz) => [92 + (wx - me.position.x) * scale, 92 + (wz - me.position.z) * scale];
+      const [i1x, i1y] = toMM(0, 0); mmCtx.fillStyle = 'rgba(45,106,79,0.55)'; mmCtx.beginPath(); mmCtx.arc(i1x, i1y, 34*scale, 0, Math.PI*2); mmCtx.fill();
+      const [i2x, i2y] = toMM(0, 98); mmCtx.fillStyle = 'rgba(217,27,107,0.55)'; mmCtx.beginPath(); mmCtx.arc(i2x, i2y, 20*scale, 0, Math.PI*2); mmCtx.fill();
+      const [bx, by] = toMM(boatGroup.position.x, boatGroup.position.z); mmCtx.fillStyle = '#38bdf8'; mmCtx.fillRect(bx-4, by-4, 8, 8);
+      const [px, py] = toMM(pa.position.x, pa.position.z); mmCtx.fillStyle = '#ff85b3'; mmCtx.beginPath(); mmCtx.arc(px, py, 5, 0, Math.PI*2); mmCtx.fill();
       mmCtx.fillStyle = '#ffd166'; mmCtx.beginPath(); mmCtx.arc(92, 92, 5.5, 0, Math.PI*2); mmCtx.fill();
     }
 
@@ -943,11 +883,8 @@
     function animateAvatar(av, t, isMoving) {
       const { armL, armR, legL, legR, mode } = av.userData;
       if (mode === 'feed') {
-        // Raising cake slice toward partner's mouth!
-        armR.rotation.x = -1.25 + Math.sin(t * 6) * 0.22;
-        armR.rotation.z = -0.3;
-        armL.rotation.z = -0.15;
-        legL.rotation.x = 0; legR.rotation.x = 0;
+        armR.rotation.x = -1.25 + Math.sin(t * 6) * 0.22; armR.rotation.z = -0.3;
+        armL.rotation.z = -0.15; legL.rotation.x = 0; legR.rotation.x = 0;
       } else if (mode === 'dance') {
         armL.rotation.z = -1.8 + Math.sin(t * 8) * 0.5; armR.rotation.z = 1.8 - Math.sin(t * 8) * 0.5;
         legL.rotation.x = Math.sin(t * 8) * 0.35; legR.rotation.x = -Math.sin(t * 8) * 0.35;
@@ -960,16 +897,15 @@
         armL.rotation.x = -Math.sin(t * sp) * 0.5; armR.rotation.x = Math.sin(t * sp) * 0.5;
         armL.rotation.z = 0; armR.rotation.z = 0; av.position.y = 0.35;
       } else {
-        legL.rotation.x *= 0.85; legR.rotation.x *= 0.85;
-        armL.rotation.x *= 0.85; armR.rotation.x *= 0.85;
+        legL.rotation.x *= 0.85; legR.rotation.x *= 0.85; armL.rotation.x *= 0.85; armR.rotation.x *= 0.85;
         armL.rotation.z = -0.1; armR.rotation.z = 0.1; av.position.y = 0.35;
       }
     }
 
     function animate() {
       requestAnimationFrame(animate);
-      const dt = Math.min(0.05, clock.getDelta());
-      const t = clock.getElapsedTime();
+      const dt = Math.min(0.05, clock.getDelta()), t = clock.getElapsedTime();
+      oceanUniforms.uTime.value = t;
 
       wheelPivot.rotation.z = t * 0.22;
       swingSeatPivot.rotation.x = Math.sin(t * 1.6) * 0.22;
@@ -982,7 +918,6 @@
         cinemaScreenMat.map = galTextures[slideIdx]; cinemaScreenMat.needsUpdate = true; lastSlide = t;
       }
 
-      // Cake Cutting Ceremony Timer
       if (cakeAnimTimer > 0) {
         cakeAnimTimer -= dt;
         knifeMesh.position.y = 1.65 + Math.abs(Math.sin(t * 5)) * 0.55;
@@ -995,46 +930,36 @@
 
       const me = getMyAvatar(), pa = getPartnerAvatar();
       let mx = joy.dx, mz = joy.dy;
-      if (keys['w'] || keys['arrowup']) mz -= 1;
-      if (keys['s'] || keys['arrowdown']) mz += 1;
-      if (keys['a'] || keys['arrowleft']) mx -= 1;
-      if (keys['d'] || keys['arrowright']) mx += 1;
+      if (keys['w'] || keys['arrowup']) mz -= 1; if (keys['s'] || keys['arrowdown']) mz += 1;
+      if (keys['a'] || keys['arrowleft']) mx -= 1; if (keys['d'] || keys['arrowright']) mx += 1;
 
       const hasInput = Math.hypot(mx, mz) > 0.12;
       if (started && ridingBoat) {
-        // Steer Luxury Yacht freely across the Ocean!
         if (hasInput) {
-          const ang = Math.atan2(mx, mz) + camYaw;
-          const bSpeed = 13.5 * dt;
+          const ang = Math.atan2(mx, mz) + camYaw, bSpeed = 13.5 * dt;
           boatGroup.position.x = Math.max(-55, Math.min(55, boatGroup.position.x + Math.sin(ang) * bSpeed));
           boatGroup.position.z = Math.max(36, Math.min(82, boatGroup.position.z + Math.cos(ang) * bSpeed));
           boatGroup.rotation.y = ang;
-          // Water wake foam particles behind boat
           if (Math.random() > 0.4) {
             const fm = new THREE.Mesh(new THREE.SphereGeometry(0.16, 6, 6), new THREE.MeshBasicMaterial({ color: 0xe0f2fe }));
             fm.position.set(boatGroup.position.x - Math.sin(ang)*3, -0.45, boatGroup.position.z - Math.cos(ang)*3);
             scene.add(fm); sparks.push({ mesh: fm, vx: (Math.random()-0.5)*1.5, vy: 0.4, vz: (Math.random()-0.5)*1.5, life: 0.65 });
           }
         }
-        boatGroup.position.y = -0.3 + Math.sin(t * 2.2) * 0.1;
+        boatGroup.position.y = -0.25 + Math.sin(t * 2.2) * 0.1;
         me.position.set(boatGroup.position.x - 0.45, boatGroup.position.y + 0.72, boatGroup.position.z);
         me.rotation.y = boatGroup.rotation.y; me.userData.mode = 'sit';
-        if (walkTogether) {
-          pa.position.set(boatGroup.position.x + 0.45, boatGroup.position.y + 0.72, boatGroup.position.z);
-          pa.rotation.y = boatGroup.rotation.y; pa.userData.mode = 'sit';
-        }
+        if (walkTogether) { pa.position.set(boatGroup.position.x + 0.45, boatGroup.position.y + 0.72, boatGroup.position.z); pa.rotation.y = boatGroup.rotation.y; pa.userData.mode = 'sit'; }
       } else {
-        boatGroup.position.y = -0.3 + Math.sin(t * 2) * 0.08;
+        boatGroup.position.y = -0.25 + Math.sin(t * 2) * 0.08;
         const moving = hasInput && !ridingFerris && cakeAnimTimer <= 0;
         if (started && moving) {
           me.userData.mode = 'idle';
-          const ang = Math.atan2(mx, mz) + camYaw;
-          const speed = (isSprinting ? 13.0 : 8.0) * dt;
+          const ang = Math.atan2(mx, mz) + camYaw, speed = (isSprinting ? 13.0 : 8.0) * dt;
           me.position.x = Math.max(-32, Math.min(32, me.position.x + Math.sin(ang) * speed));
           me.position.z = Math.max(-32, Math.min(114, me.position.z + Math.cos(ang) * speed));
           me.rotation.y = ang;
         }
-
         if (ridingFerris) {
           const wa = wheelPivot.rotation.z, wx = Math.cos(wa) * 8.5, wy = 10.5 + Math.sin(wa) * 8.5;
           me.position.set(wx - 0.35, wy - 0.4, -28); me.userData.mode = 'sit';
@@ -1045,16 +970,14 @@
           pa.position.z += ((me.position.z + Math.cos(sa) * 1.15) - pa.position.z) * 0.15;
           pa.rotation.y = me.rotation.y; pa.userData.mode = me.userData.mode;
         }
-        animateAvatar(me, t, moving);
-        animateAvatar(pa, t, walkTogether ? moving : false);
+        animateAvatar(me, t, moving); animateAvatar(pa, t, walkTogether ? moving : false);
       }
 
       if (cakeAnimTimer > 0) { animateAvatar(avatarAxat, t, false); animateAvatar(avatarPrinsu, t, false); }
 
-      // Context Action Pill
       const actBtn = document.getElementById('contextActionBtn');
       if (ridingBoat) actBtn.textContent = boatGroup.position.z > 62 ? '💖 Step Onto Secret Island!' : '🌉 Exit Boat at Pier';
-      else if (Math.hypot(me.position.x - boatGroup.position.x, me.position.z - boatGroup.position.z) < 8) actBtn.textContent = '⛵ Drive Yacht to Secret Island!';
+      else if (Math.hypot(me.position.x - boatGroup.position.x, me.position.z - boatGroup.position.z) < 8) actBtn.textContent = '🛥️ Drive Yacht to Secret Island!';
       else if (Math.hypot(me.position.x - 17, me.position.z + 14) < 8) actBtn.textContent = me.userData.mode === 'dance' ? '🛑 Stop Dancing' : '💃 Dance With Me!';
       else if (Math.hypot(me.position.x - 18, me.position.z - 10) < 7) actBtn.textContent = me.userData.mode === 'sit' ? '🚶 Stand Up' : '🪑 Swing Together 💕';
       else if (Math.hypot(me.position.x, me.position.z + 28) < 9) actBtn.textContent = ridingFerris ? '🚶 Exit Ferris Wheel' : '🎡 Ride Ferris Wheel!';
@@ -1062,7 +985,6 @@
       else if (Math.hypot(me.position.x, me.position.z - 96) < 6) actBtn.textContent = '💎 Open Love Treasure!';
       else actBtn.textContent = '🧨 Firecracker Show!';
 
-      // Fireworks & Sparks
       for (let i = rockets.length - 1; i >= 0; i--) {
         const rk = rockets[i]; rk.mesh.position.y += rk.vy * dt;
         const sp = new THREE.Mesh(new THREE.SphereGeometry(0.09, 6, 6), new THREE.MeshBasicMaterial({ color: 0xffd166 }));
@@ -1105,7 +1027,6 @@
       }
 
       drawMinimap(me, pa);
-
       const camDist = ridingBoat ? 12.5 : 9.5;
       camera.position.lerp(new THREE.Vector3(
         me.position.x + Math.sin(camYaw) * Math.cos(camPitch) * camDist,
@@ -1114,8 +1035,7 @@
       ), 0.12);
       camera.lookAt(me.position.x, me.position.y + 1.5, me.position.z);
 
-      if (composer) composer.render();
-      else renderer.render(scene, camera);
+      if (composer) composer.render(); else renderer.render(scene, camera);
     }
     animate();
   </script>
