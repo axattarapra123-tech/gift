@@ -46,6 +46,13 @@ try {
   playHtml = indexHtml;
 }
 
+let newyearHtml = indexHtml;
+try {
+  newyearHtml = fs.readFileSync(path.join(__dirname, 'newyear.html'));
+} catch (e) {
+  newyearHtml = indexHtml;
+}
+
 function handler(req, res) {
   const url = (req.url || '/').split('?')[0].toLowerCase();
 
@@ -53,7 +60,9 @@ function handler(req, res) {
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
   res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
 
-  if (url.includes('play') || url.includes('kulfi') || url.includes('game')) {
+  if (url.includes('newyear') || url.includes('party') || url.includes('2027') || url.includes('island')) {
+    res.end(newyearHtml);
+  } else if (url.includes('play') || url.includes('kulfi') || url.includes('game')) {
     res.end(playHtml);
   } else if (url.includes('mosaic') || url.includes('smile') || url.includes('narazgi') || url.includes('2026')) {
     res.end(mosaicHtml);
