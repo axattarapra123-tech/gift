@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>🎆 HDR 3D New Year 2027 Island Party | Axat ♥ Prinsuji</title>
+  <title>🎆 GTA-Style HDR 3D New Year 2027 World | Axat ♥ Prinsuji</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,800;1,600&display=swap" rel="stylesheet" />
@@ -22,8 +22,8 @@
     :root {
       --pink: #ff4b8b;
       --gold: #ffd166;
-      --glass: rgba(14, 6, 26, 0.78);
-      --border: rgba(255, 130, 180, 0.4);
+      --glass: rgba(12, 6, 24, 0.8);
+      --border: rgba(255, 130, 180, 0.42);
     }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     html, body { width: 100%; height: 100%; overflow: hidden; background: #05020d; color: #fff; font-family: 'Outfit', sans-serif; user-select: none; }
@@ -38,35 +38,35 @@
     }
     .lobby-overlay.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
     .lobby-card {
-      width: 100%; max-width: 440px; background: rgba(22, 8, 36, 0.92);
-      border: 1.5px solid var(--border); border-radius: 26px; padding: 26px 20px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75), 0 0 40px rgba(255, 75, 139, 0.25);
+      width: 100%; max-width: 440px; background: rgba(20, 8, 34, 0.94);
+      border: 1.5px solid var(--border); border-radius: 26px; padding: 24px 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8), 0 0 40px rgba(255, 75, 139, 0.28);
       text-align: center;
     }
     .lobby-title {
-      font-family: 'Playfair Display', serif; font-size: 1.85rem; margin-bottom: 6px;
+      font-family: 'Playfair Display', serif; font-size: 1.8rem; margin-bottom: 6px;
       background: linear-gradient(135deg, #fff, #ff85b3, #ffd166);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
-    .lobby-sub { font-size: 0.9rem; color: rgba(255, 230, 242, 0.8); margin-bottom: 18px; line-height: 1.45; }
-    .role-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+    .lobby-sub { font-size: 0.88rem; color: rgba(255, 230, 242, 0.82); margin-bottom: 16px; line-height: 1.45; }
+    .role-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
     .role-btn {
       background: rgba(255, 255, 255, 0.06); border: 1.5px solid rgba(255, 255, 255, 0.16);
       border-radius: 16px; padding: 12px 8px; color: #fff; cursor: pointer; font-weight: 700; transition: all 0.2s;
     }
     .role-btn.selected {
-      background: linear-gradient(135deg, rgba(255, 75, 139, 0.35), rgba(140, 25, 90, 0.48));
-      border-color: var(--pink); box-shadow: 0 0 22px rgba(255, 75, 139, 0.4);
+      background: linear-gradient(135deg, rgba(255, 75, 139, 0.38), rgba(140, 25, 90, 0.5));
+      border-color: var(--pink); box-shadow: 0 0 22px rgba(255, 75, 139, 0.42);
     }
     .room-input {
-      width: 100%; background: rgba(10, 4, 18, 0.82); border: 1.5px solid var(--border);
-      border-radius: 14px; padding: 11px 14px; color: #fff; font-size: 1rem; font-weight: 700;
-      text-align: center; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 14px; outline: none;
+      width: 100%; background: rgba(10, 4, 18, 0.85); border: 1.5px solid var(--border);
+      border-radius: 14px; padding: 10px 14px; color: #fff; font-size: 1rem; font-weight: 700;
+      text-align: center; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 12px; outline: none;
     }
     .enter-btn {
       width: 100%; background: linear-gradient(135deg, #ff4b8b, #e11d48); color: #fff; border: none;
       border-radius: 9999px; padding: 14px; font-size: 1.02rem; font-weight: 800; cursor: pointer;
-      box-shadow: 0 10px 30px rgba(255, 75, 139, 0.48);
+      box-shadow: 0 10px 30px rgba(255, 75, 139, 0.5);
     }
     .wa-invite {
       display: inline-flex; align-items: center; justify-content: center; gap: 7px; width: 100%;
@@ -74,15 +74,15 @@
       background: linear-gradient(135deg, #25D366, #128C7E); color: #fff;
     }
 
-    /* In-Game HUD */
+    /* HUD */
     .hud-top {
       position: fixed; top: 10px; left: 10px; right: 10px; z-index: 20;
       display: flex; justify-content: space-between; align-items: center; gap: 6px; pointer-events: none;
     }
     .hud-pill {
       pointer-events: auto; background: var(--glass); backdrop-filter: blur(12px);
-      border: 1px solid var(--border); border-radius: 9999px; padding: 6px 12px;
-      font-size: 0.76rem; font-weight: 700; color: #fff; display: inline-flex; align-items: center; gap: 5px;
+      border: 1px solid var(--border); border-radius: 9999px; padding: 6px 11px;
+      font-size: 0.74rem; font-weight: 700; color: #fff; display: inline-flex; align-items: center; gap: 5px;
       cursor: pointer; text-decoration: none;
     }
     .dot { width: 8px; height: 8px; border-radius: 50%; background: #f59e0b; }
@@ -90,16 +90,26 @@
 
     /* Zone Strip */
     .zone-strip {
-      position: fixed; top: 48px; left: 50%; transform: translateX(-50%); z-index: 20;
+      position: fixed; top: 46px; left: 50%; transform: translateX(-50%); z-index: 20;
       display: flex; gap: 6px; overflow-x: auto; max-width: 96vw; padding: 4px; scrollbar-width: none;
     }
     .zone-strip::-webkit-scrollbar { display: none; }
     .zone-chip {
       flex-shrink: 0; background: var(--glass); backdrop-filter: blur(10px);
       border: 1px solid rgba(255, 255, 255, 0.16); color: #ffe4f0; border-radius: 9999px;
-      padding: 5px 11px; font-size: 0.73rem; font-weight: 600; cursor: pointer;
+      padding: 5px 11px; font-size: 0.72rem; font-weight: 600; cursor: pointer;
     }
-    .zone-chip:hover { border-color: var(--pink); background: rgba(255, 75, 139, 0.25); }
+    .zone-chip:hover { border-color: var(--pink); background: rgba(255, 75, 139, 0.28); }
+
+    /* GTA-Style Circular Minimap Radar */
+    #minimapCanvas {
+      position: fixed; top: 86px; left: 12px; z-index: 20;
+      width: 92px; height: 92px; border-radius: 50%;
+      border: 2px solid rgba(255, 209, 102, 0.65);
+      background: rgba(8, 12, 24, 0.75);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
+      pointer-events: none;
+    }
 
     /* Context Action Pill */
     .action-pill-wrap {
@@ -108,17 +118,17 @@
     }
     .pink-action-pill {
       pointer-events: auto; background: linear-gradient(135deg, #ff7eb3, #ff4b8b);
-      color: #fff; border: 1.5px solid rgba(255, 255, 255, 0.7); border-radius: 9999px;
-      padding: 10px 20px; font-size: 0.88rem; font-weight: 800; cursor: pointer;
-      box-shadow: 0 8px 25px rgba(255, 75, 139, 0.6); transition: transform 0.2s; white-space: nowrap;
+      color: #fff; border: 1.5px solid rgba(255, 255, 255, 0.75); border-radius: 9999px;
+      padding: 10px 18px; font-size: 0.86rem; font-weight: 800; cursor: pointer;
+      box-shadow: 0 8px 25px rgba(255, 75, 139, 0.65); transition: transform 0.2s; white-space: nowrap;
     }
     .pink-action-pill:active { transform: scale(0.95); }
 
     /* Virtual Joystick */
     .joystick-zone {
-      position: fixed; bottom: 20px; left: 16px; width: 104px; height: 104px; z-index: 25;
+      position: fixed; bottom: 18px; left: 16px; width: 104px; height: 104px; z-index: 25;
       border-radius: 50%; background: rgba(255, 255, 255, 0.08);
-      border: 1.5px solid rgba(255, 130, 180, 0.4); backdrop-filter: blur(6px);
+      border: 1.5px solid rgba(255, 130, 180, 0.42); backdrop-filter: blur(6px);
       touch-action: none; display: flex; align-items: center; justify-content: center;
     }
     .joystick-knob {
@@ -127,25 +137,25 @@
       box-shadow: 0 4px 16px rgba(255, 75, 139, 0.55); pointer-events: none;
     }
 
-    /* Right Controls Dock */
+    /* Right Dock */
     .right-dock {
-      position: fixed; bottom: 20px; right: 14px; z-index: 25;
+      position: fixed; bottom: 18px; right: 14px; z-index: 25;
       display: flex; flex-direction: column; align-items: flex-end; gap: 7px;
     }
-    .emote-row { display: flex; gap: 6px; }
+    .emote-row { display: flex; gap: 5px; }
     .emote-btn {
-      width: 40px; height: 40px; border-radius: 50%; background: var(--glass);
-      border: 1px solid var(--border); font-size: 1.2rem; cursor: pointer;
+      width: 39px; height: 39px; border-radius: 50%; background: var(--glass);
+      border: 1px solid var(--border); font-size: 1.15rem; cursor: pointer;
       display: flex; align-items: center; justify-content: center;
     }
     .emote-btn:active { transform: scale(0.9); }
 
     .toast {
-      position: fixed; top: 92px; left: 50%; transform: translateX(-50%); z-index: 40;
+      position: fixed; top: 88px; left: 50%; transform: translateX(-50%); z-index: 40;
       background: linear-gradient(135deg, #ff4b8b, #9d174d); color: #fff;
       padding: 8px 18px; border-radius: 9999px; font-weight: 700; font-size: 0.84rem;
       opacity: 0; pointer-events: none; transition: opacity 0.3s; white-space: nowrap;
-      box-shadow: 0 8px 24px rgba(255, 75, 139, 0.5);
+      box-shadow: 0 8px 24px rgba(255, 75, 139, 0.55);
     }
     .toast.show { opacity: 1; }
 
@@ -158,29 +168,30 @@
     .modal-card {
       max-width: 460px; width: 100%; background: linear-gradient(135deg, #270c38, #140520);
       border: 2px solid var(--gold); border-radius: 26px; padding: 26px 22px; text-align: center;
-      box-shadow: 0 20px 60px rgba(255, 209, 102, 0.32);
+      box-shadow: 0 20px 60px rgba(255, 209, 102, 0.35);
     }
-    .modal-card h2 { font-family: 'Playfair Display', serif; color: var(--gold); font-size: 1.65rem; margin-bottom: 12px; }
-    .modal-card p { font-size: 0.98rem; line-height: 1.7; color: #ffeaf3; margin-bottom: 18px; }
+    .modal-card h2 { font-family: 'Playfair Display', serif; color: var(--gold); font-size: 1.6rem; margin-bottom: 12px; }
+    .modal-card p { font-size: 0.96rem; line-height: 1.7; color: #ffeaf3; margin-bottom: 18px; }
   </style>
 </head>
 <body>
 
   <canvas id="worldCanvas"></canvas>
+  <canvas id="minimapCanvas" width="184" height="184"></canvas>
 
   <!-- Lobby -->
   <div class="lobby-overlay" id="lobbyOverlay">
     <div class="lobby-card">
-      <h1 class="lobby-title">🎆 HDR New Year 2027 Island</h1>
+      <h1 class="lobby-title">🎆 GTA-Style HDR 2027 World</h1>
       <p class="lobby-sub">
-        Ultra-Clear HDR Bloom Graphics, Soft Shadows, Sky Rockets, Heart Firecrackers, Boat Cruise, Sky Lanterns, Cake Cutting &amp; Live 2-Phone Multiplayer! 💖🥂
+        Twilight HDR Lighting, Real Shadows, Steerable Yacht Boat Ride to Secret Heart Island, Real 3D Cake Cutting &amp; Feeding, Sky Rockets &amp; Live 2-Phone Multiplayer! 💖🥂
       </p>
       <div class="role-grid">
         <button class="role-btn selected" id="btnAxat" onclick="pickRole('Axat')">👑 Main Axat Hoon</button>
         <button class="role-btn" id="btnPrinsu" onclick="pickRole('Prinsuji')">👸 Main Prinsuji Hoon</button>
       </div>
       <input type="text" class="room-input" id="roomInput" value="NEWYEAR2027" maxlength="14" />
-      <button class="enter-btn" id="enterWorldBtn">Enter HDR 3D Party 🎆</button>
+      <button class="enter-btn" id="enterWorldBtn">Enter HDR Open World 🎆</button>
       <a class="wa-invite" id="lobbyWaInvite" target="_blank" href="#">💬 Wifiji Ko 2027 Party Invite Bhejein</a>
     </div>
   </div>
@@ -200,13 +211,14 @@
 
   <div class="zone-strip">
     <button class="zone-chip" onclick="teleportTo(0, 28)">🌉 Pier</button>
-    <button class="zone-chip" onclick="teleportTo(6, 40)">⛵ Boat Cruise</button>
+    <button class="zone-chip" onclick="teleportTo(6, 40)">⛵ Luxury Yacht</button>
+    <button class="zone-chip" onclick="teleportTo(0, 92)">💖 Secret Heart Island</button>
+    <button class="zone-chip" onclick="teleportTo(0, 1)">🎂 Cut &amp; Feed Cake</button>
     <button class="zone-chip" onclick="teleportTo(-18, 8)">🎬 Cinema</button>
     <button class="zone-chip" onclick="teleportTo(18, 10)">🪑 Swing</button>
     <button class="zone-chip" onclick="teleportTo(-18, -14)">🖼️ Gallery</button>
     <button class="zone-chip" onclick="teleportTo(17, -14)">💃 Disco</button>
     <button class="zone-chip" onclick="teleportTo(0, -28)">🎡 Ferris Wheel</button>
-    <button class="zone-chip" onclick="teleportTo(0, 2)">🎂 2027 Cake &amp; Crackers</button>
   </div>
 
   <div class="toast" id="toast">🎆 Happy New Year 2027!</div>
@@ -215,8 +227,8 @@
     <button class="pink-action-pill" id="contextActionBtn" onclick="triggerContextAction()">
       🧨 Firecracker Show!
     </button>
-    <button class="pink-action-pill" style="background:linear-gradient(135deg,#ffb703,#fb8500); padding:10px 15px;" onclick="releaseSkyLantern(true)" title="Release Wish Lantern">
-      🏮 Wish Lantern
+    <button class="pink-action-pill" style="background:linear-gradient(135deg,#ffb703,#fb8500); padding:10px 14px;" onclick="releaseSkyLantern(true)" title="Wish Lantern">
+      🏮 Lantern
     </button>
   </div>
 
@@ -244,10 +256,10 @@
         I loveeeeee youuuuu sooooo muchhhhh meri cutest wifiji! 🫂💋🌹
       </p>
       <a class="wa-invite" target="_blank"
-         href="https://api.whatsapp.com/send?phone=919723690712&text=Happy%20New%20Year%202027%20Axat%20ji!%20%F0%9F%8E%86%F0%9F%A5%B0%F0%9F%92%96%20HDR%203D%20New%20Year%20Island%20Party%20aur%20firecrackers%20bhot%20amazing%20hai!%20I%20love%20you%20to%20infinity!%20%F0%9F%AB%82%F0%9F%92%8B%F0%9F%8C%B9">
+         href="https://api.whatsapp.com/send?phone=919723690712&text=Happy%20New%20Year%202027%20Axat%20ji!%20%F0%9F%8E%86%F0%9F%A5%B0%F0%9F%92%96%20Yacht%20ride%2C%20Secret%20Heart%20Island%20aur%203D%20cake%20cutting%20bhot%20amazing%20tha!%20I%20love%20you%20to%20infinity!%20%F0%9F%AB%82%F0%9F%92%8B%F0%9F%8C%B9">
         💬 Reply Axat on WhatsApp
       </a>
-      <button class="hud-pill" style="margin-top:12px; padding:9px 20px;" onclick="closeLetterModal()">Back to 3D Party ✨</button>
+      <button class="hud-pill" style="margin-top:12px; padding:9px 20px;" onclick="closeLetterModal()">Back to 3D World ✨</button>
     </div>
   </div>
 
@@ -264,7 +276,7 @@
     ];
 
     /* ======================================================================
-       1. WEB AUDIO API: FIRECRACKER BOOM & CRACKLE SYNTHESIZER
+       1. WEB AUDIO SFX (Firecracker Boom + Crackle + Knife Chime)
        ====================================================================== */
     let sfxCtx = null;
     function playFirecrackerBoom() {
@@ -272,64 +284,48 @@
         if (!sfxCtx) sfxCtx = new (window.AudioContext || window.webkitAudioContext)();
         if (sfxCtx.state === 'suspended') sfxCtx.resume();
         const now = sfxCtx.currentTime;
-        // Deep bass thump
-        const osc = sfxCtx.createOscillator();
-        const og = sfxCtx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(140, now);
-        osc.frequency.exponentialRampToValueAtTime(32, now + 0.35);
-        og.gain.setValueAtTime(0.32, now);
-        og.gain.exponentialRampToValueAtTime(0.001, now + 0.4);
-        osc.connect(og); og.connect(sfxCtx.destination);
-        osc.start(now); osc.stop(now + 0.4);
+        const osc = sfxCtx.createOscillator(), og = sfxCtx.createGain();
+        osc.type = 'sine'; osc.frequency.setValueAtTime(145, now); osc.frequency.exponentialRampToValueAtTime(30, now + 0.36);
+        og.gain.setValueAtTime(0.32, now); og.gain.exponentialRampToValueAtTime(0.001, now + 0.4);
+        osc.connect(og); og.connect(sfxCtx.destination); osc.start(now); osc.stop(now + 0.4);
 
-        // Crackle noise burst
-        const bufSize = sfxCtx.sampleRate * 0.45;
-        const buf = sfxCtx.createBuffer(1, bufSize, sfxCtx.sampleRate);
+        const bufSize = sfxCtx.sampleRate * 0.45, buf = sfxCtx.createBuffer(1, bufSize, sfxCtx.sampleRate);
         const data = buf.getChannelData(0);
         for (let i = 0; i < bufSize; i++) data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufSize * 0.25));
-        const noise = sfxCtx.createBufferSource();
-        noise.buffer = buf;
-        const ng = sfxCtx.createGain();
-        ng.gain.setValueAtTime(0.18, now);
-        noise.connect(ng); ng.connect(sfxCtx.destination);
-        noise.start(now);
+        const noise = sfxCtx.createBufferSource(); noise.buffer = buf;
+        const ng = sfxCtx.createGain(); ng.gain.setValueAtTime(0.18, now);
+        noise.connect(ng); ng.connect(sfxCtx.destination); noise.start(now);
       } catch (e) {}
     }
 
     /* ======================================================================
-       2. PROCEDURAL CRISP PBR TEXTURES (512x512)
+       2. PROCEDURAL PBR TEXTURES (Color + Bump/Roughness)
        ====================================================================== */
     function makeCanvasTex(size, drawFn, rx = 1, ry = 1) {
-      const c = document.createElement('canvas');
-      c.width = c.height = size;
+      const c = document.createElement('canvas'); c.width = c.height = size;
       drawFn(c.getContext('2d'), size);
       const tex = new THREE.CanvasTexture(c);
-      tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
-      tex.repeat.set(rx, ry);
-      tex.encoding = THREE.sRGBEncoding;
-      tex.anisotropy = 8;
+      tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.repeat.set(rx, ry);
+      tex.encoding = THREE.sRGBEncoding; tex.anisotropy = 8;
       return tex;
     }
 
     function makeSignTexture(title, subtitle, bgCol = '#1b0726', accent = '#ffd166') {
-      const c = document.createElement('canvas');
-      c.width = 1024; c.height = 384;
+      const c = document.createElement('canvas'); c.width = 1024; c.height = 384;
       const ctx = c.getContext('2d');
       ctx.fillStyle = bgCol; ctx.fillRect(0, 0, 1024, 384);
       ctx.strokeStyle = accent; ctx.lineWidth = 10; ctx.strokeRect(14, 14, 996, 356);
-      ctx.fillStyle = '#ffffff'; ctx.font = 'bold 84px Outfit, sans-serif'; ctx.textAlign = 'center';
+      ctx.fillStyle = '#ffffff'; ctx.font = 'bold 82px Outfit, sans-serif'; ctx.textAlign = 'center';
       ctx.shadowColor = accent; ctx.shadowBlur = 24;
       ctx.fillText(title, 512, 175);
-      ctx.fillStyle = accent; ctx.font = 'bold 54px Outfit, sans-serif';
+      ctx.fillStyle = accent; ctx.font = 'bold 50px Outfit, sans-serif';
       ctx.fillText(subtitle, 512, 275);
-      const t = new THREE.CanvasTexture(c);
-      t.encoding = THREE.sRGBEncoding;
+      const t = new THREE.CanvasTexture(c); t.encoding = THREE.sRGBEncoding;
       return t;
     }
 
     /* ======================================================================
-       3. HDR RENDERER + UNREAL BLOOM POST-PROCESSING + SOFT SHADOWS
+       3. GTA-5 INSPIRED HDR RENDERER + TWILIGHT SKY DOME + SHADOWS
        ====================================================================== */
     const canvas = document.getElementById('worldCanvas');
     const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: true });
@@ -338,463 +334,412 @@
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.28;
+    renderer.toneMappingExposure = 1.32;
     renderer.outputEncoding = THREE.sRGBEncoding;
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x060312);
-    scene.fog = new THREE.FogExp2(0x0b0520, 0.0068);
+    scene.fog = new THREE.FogExp2(0x160a2e, 0.0042);
 
-    const camera = new THREE.PerspectiveCamera(54, window.innerWidth / window.innerHeight, 0.2, 340);
+    const camera = new THREE.PerspectiveCamera(56, window.innerWidth / window.innerHeight, 0.2, 420);
 
     // HDR UnrealBloomPostProcessing
     let composer = null;
     if (typeof THREE.EffectComposer === 'function' && typeof THREE.UnrealBloomPass === 'function') {
       composer = new THREE.EffectComposer(renderer);
       composer.addPass(new THREE.RenderPass(scene, camera));
-      const bloomPass = new THREE.UnrealBloomPass(
-        new THREE.Vector2(window.innerWidth, window.innerHeight),
-        0.55, // strength (crisp glow without washing out text)
-        0.45, // radius
-        0.72  // threshold
-      );
-      composer.addPass(bloomPass);
+      composer.addPass(new THREE.UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), 0.52, 0.45, 0.74));
     }
 
-    // Lighting
-    scene.add(new THREE.HemisphereLight(0x9bb8ff, 0x3b1f2b, 0.92));
-    const moonLight = new THREE.DirectionalLight(0xe0ecff, 1.7);
-    moonLight.position.set(32, 46, -28);
+    // GTA-5 Twilight-to-Midnight Gradient Sky Dome
+    const skyGeo = new THREE.SphereGeometry(260, 32, 24);
+    const skyMat = new THREE.ShaderMaterial({
+      side: THREE.BackSide,
+      uniforms: {
+        topColor: { value: new THREE.Color(0x050314) },
+        midColor: { value: new THREE.Color(0x281048) },
+        horizonColor: { value: new THREE.Color(0x832853) }
+      },
+      vertexShader: `varying vec3 vWorldPos; void main() { vec4 wp = modelMatrix * vec4(position, 1.0); vWorldPos = wp.xyz; gl_Position = projectionMatrix * viewMatrix * wp; }`,
+      fragmentShader: `uniform vec3 topColor; uniform vec3 midColor; uniform vec3 horizonColor; varying vec3 vWorldPos;
+        void main() {
+          float h = normalize(vWorldPos).y;
+          vec3 col = mix(horizonColor, midColor, smoothstep(-0.02, 0.22, h));
+          col = mix(col, topColor, smoothstep(0.22, 0.75, h));
+          gl_FragColor = vec4(col, 1.0);
+        }`
+    });
+    scene.add(new THREE.Mesh(skyGeo, skyMat));
+
+    // Three-Point HDR Lighting + Crisp Shadow Rig
+    scene.add(new THREE.HemisphereLight(0xb8c8ff, 0x452236, 1.05));
+    const moonLight = new THREE.DirectionalLight(0xeef4ff, 1.85);
+    moonLight.position.set(40, 58, -35);
     moonLight.castShadow = true;
-    moonLight.shadow.mapSize.width = 2048;
-    moonLight.shadow.mapSize.height = 2048;
-    moonLight.shadow.camera.near = 5; moonLight.shadow.camera.far = 150;
-    const d = 52;
+    moonLight.shadow.mapSize.width = 2048; moonLight.shadow.mapSize.height = 2048;
+    moonLight.shadow.camera.near = 5; moonLight.shadow.camera.far = 220;
+    const d = 115; // Wide enough to cast shadows across BOTH Island 1 & Secret Island 2!
     moonLight.shadow.camera.left = -d; moonLight.shadow.camera.right = d;
     moonLight.shadow.camera.top = d; moonLight.shadow.camera.bottom = -d;
     moonLight.shadow.bias = -0.0004;
     scene.add(moonLight);
 
-    // Sky Stars + Moon + Halo
+    // Warm rim sunlight/sunset bounce from horizon
+    const rimLight = new THREE.DirectionalLight(0xff758f, 0.65);
+    rimLight.position.set(-45, 18, 60);
+    scene.add(rimLight);
+
+    // Stars & Glowing Full Moon
     const starGeo = new THREE.BufferGeometry();
-    const starPos = new Float32Array(1800 * 3);
-    for (let i = 0; i < 1800 * 3; i += 3) {
-      const r = 130 + Math.random() * 70, th = Math.random() * Math.PI * 2, ph = Math.random() * Math.PI * 0.48;
-      starPos[i] = r * Math.sin(ph) * Math.cos(th);
-      starPos[i+1] = r * Math.cos(ph) + 12;
-      starPos[i+2] = r * Math.sin(ph) * Math.sin(th);
+    const starPos = new Float32Array(2000 * 3);
+    for (let i = 0; i < 2000 * 3; i += 3) {
+      const r = 170 + Math.random() * 60, th = Math.random() * Math.PI * 2, ph = Math.random() * Math.PI * 0.45;
+      starPos[i] = r * Math.sin(ph) * Math.cos(th); starPos[i+1] = r * Math.cos(ph) + 14; starPos[i+2] = r * Math.sin(ph) * Math.sin(th);
     }
     starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
-    scene.add(new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0xfff7e6, size: 0.65, transparent: true, opacity: 0.9 })));
+    scene.add(new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0xfff8eb, size: 0.75, transparent: true, opacity: 0.92 })));
 
-    const moonMesh = new THREE.Mesh(new THREE.SphereGeometry(7, 32, 32), new THREE.MeshBasicMaterial({ color: 0xfff5dc }));
-    moonMesh.position.set(44, 50, -90);
+    const moonMesh = new THREE.Mesh(new THREE.SphereGeometry(8.5, 32, 32), new THREE.MeshBasicMaterial({ color: 0xfff4d9 }));
+    moonMesh.position.set(55, 62, -135);
     scene.add(moonMesh);
 
-    // Shimmering Ocean with wave vertices
-    const oceanGeo = new THREE.PlaneGeometry(380, 380, 72, 72);
+    // Glossy Specular Ocean Water (covers both islands)
+    const oceanGeo = new THREE.PlaneGeometry(520, 520, 80, 80);
     oceanGeo.rotateX(-Math.PI / 2);
-    const oceanMat = new THREE.MeshStandardMaterial({ color: 0x0a2548, metalness: 0.88, roughness: 0.14 });
+    const oceanMat = new THREE.MeshStandardMaterial({ color: 0x09274f, metalness: 0.9, roughness: 0.12 });
     const ocean = new THREE.Mesh(oceanGeo, oceanMat);
-    ocean.position.y = -0.8; ocean.receiveShadow = true;
+    ocean.position.set(0, -0.85, 40); ocean.receiveShadow = true;
     scene.add(ocean);
 
-    // Island Textures
+    // PBR Textures
     const sandTex = makeCanvasTex(512, (ctx, s) => {
       ctx.fillStyle = '#dec09a'; ctx.fillRect(0, 0, s, s);
-      for (let i = 0; i < 14000; i++) {
-        ctx.fillStyle = Math.random() > 0.5 ? 'rgba(255,248,230,0.22)' : 'rgba(130,90,55,0.16)';
+      for (let i = 0; i < 16000; i++) {
+        ctx.fillStyle = Math.random() > 0.5 ? 'rgba(255,248,230,0.22)' : 'rgba(120,82,48,0.18)';
         ctx.fillRect(Math.random()*s, Math.random()*s, 2, 2);
       }
     }, 12, 12);
     const grassTex = makeCanvasTex(512, (ctx, s) => {
       ctx.fillStyle = '#1b4332'; ctx.fillRect(0, 0, s, s);
-      for (let i = 0; i < 15000; i++) {
-        ctx.fillStyle = Math.random() > 0.5 ? 'rgba(72,165,118,0.24)' : 'rgba(10,32,22,0.24)';
+      for (let i = 0; i < 16000; i++) {
+        ctx.fillStyle = Math.random() > 0.5 ? 'rgba(72,165,118,0.25)' : 'rgba(8,28,20,0.25)';
         ctx.fillRect(Math.random()*s, Math.random()*s, 3, 3);
       }
     }, 10, 10);
     const woodTex = makeCanvasTex(512, (ctx, s) => {
       ctx.fillStyle = '#7f4f24'; ctx.fillRect(0, 0, s, s);
       for (let y = 0; y < s; y += 32) {
-        ctx.fillStyle = y % 64 === 0 ? '#6f4518' : '#8b5a2b';
-        ctx.fillRect(0, y, s, 30);
+        ctx.fillStyle = y % 64 === 0 ? '#6f4518' : '#8b5a2b'; ctx.fillRect(0, y, s, 30);
         ctx.fillStyle = '#3d220a'; ctx.fillRect(0, y + 30, s, 2);
       }
     }, 2, 8);
 
-    const islandBeach = new THREE.Mesh(
-      new THREE.CylinderGeometry(35, 38, 1.4, 72),
-      new THREE.MeshStandardMaterial({ map: sandTex, roughness: 0.88, metalness: 0.04 })
-    );
-    islandBeach.position.y = -0.5; islandBeach.receiveShadow = true;
-    scene.add(islandBeach);
+    // MAIN PARTY ISLAND (Center 0, 0)
+    const islandBeach = new THREE.Mesh(new THREE.CylinderGeometry(35, 38, 1.5, 72), new THREE.MeshStandardMaterial({ map: sandTex, roughness: 0.88 }));
+    islandBeach.position.y = -0.5; islandBeach.receiveShadow = true; scene.add(islandBeach);
+    const islandLawn = new THREE.Mesh(new THREE.CylinderGeometry(24, 25, 0.34, 72), new THREE.MeshStandardMaterial({ map: grassTex, roughness: 0.82 }));
+    islandLawn.position.y = 0.2; islandLawn.receiveShadow = true; scene.add(islandLawn);
 
-    const islandLawn = new THREE.Mesh(
-      new THREE.CylinderGeometry(24, 25, 0.32, 72),
-      new THREE.MeshStandardMaterial({ map: grassTex, roughness: 0.82 })
+    // SECRET HEART SURPRISE ISLAND (Across the ocean at z = +98!)
+    const surpriseBeach = new THREE.Mesh(new THREE.CylinderGeometry(20, 23, 1.5, 64), new THREE.MeshStandardMaterial({ map: sandTex, roughness: 0.88 }));
+    surpriseBeach.position.set(0, -0.5, 98); surpriseBeach.receiveShadow = true; scene.add(surpriseBeach);
+    const surpriseLawn = new THREE.Mesh(new THREE.CylinderGeometry(14, 15, 0.34, 64), new THREE.MeshStandardMaterial({ color: 0x3b0a2a, roughness: 0.75 }));
+    surpriseLawn.position.set(0, 0.2, 98); surpriseLawn.receiveShadow = true; scene.add(surpriseLawn);
+
+    // Secret Island Pier (z = 78..85)
+    const pier2 = new THREE.Mesh(new THREE.BoxGeometry(5.2, 0.4, 10), new THREE.MeshStandardMaterial({ map: woodTex, roughness: 0.72 }));
+    pier2.position.set(0, 0.25, 79); pier2.receiveShadow = true; pier2.castShadow = true; scene.add(pier2);
+
+    // Secret Island Giant Monument + Romantic Gazebo + Glowing Heart Treasure Chest!
+    const secretSign = new THREE.Mesh(
+      new THREE.BoxGeometry(9.0, 3.0, 0.45),
+      new THREE.MeshStandardMaterial({ map: makeSignTexture('SECRET HEART ISLAND', '7 Janmo Se Bhi Aage, Infinity Tak ♾️', '#1c0529', '#ff85b3'), emissive: 0x2d0740 })
     );
-    islandLawn.position.y = 0.2; islandLawn.receiveShadow = true;
-    scene.add(islandLawn);
+    secretSign.position.set(0, 3.2, 104); secretSign.castShadow = true; scene.add(secretSign);
+    const secretLight = new THREE.PointLight(0xff2e7e, 2.2, 26); secretLight.position.set(0, 5, 98); scene.add(secretLight);
+
+    // Treasure Chest on Secret Island (0, 0.35, 96)
+    const chestGroup = new THREE.Group();
+    const chestBase = new THREE.Mesh(new THREE.BoxGeometry(2.0, 1.1, 1.3), new THREE.MeshStandardMaterial({ color: 0x7f4f24, roughness: 0.5 }));
+    chestBase.position.y = 0.55; chestBase.castShadow = true;
+    const chestLid = new THREE.Mesh(new THREE.BoxGeometry(2.06, 0.45, 1.36), new THREE.MeshStandardMaterial({ color: 0xffd166, emissive: 0xffb703, emissiveIntensity: 0.6 }));
+    chestLid.position.y = 1.25;
+    chestGroup.add(chestBase, chestLid);
+    chestGroup.position.set(0, 0.35, 96);
+    scene.add(chestGroup);
 
     /* ======================================================================
-       4. ALL ISLAND ZONES + NEW BOAT CRUISE + 2027 CAKE + CRACKERS
+       4. MAIN ISLAND ZONES + LUXURY STEERABLE YACHT + REAL 3D CAKE CUTTING
        ====================================================================== */
     function addLantern(x, z, col = 0xffb703) {
       const g = new THREE.Group();
-      const box = new THREE.Mesh(
-        new THREE.BoxGeometry(0.55, 0.88, 0.55),
-        new THREE.MeshStandardMaterial({ color: col, emissive: col, emissiveIntensity: 1.6, roughness: 0.2 })
-      );
-      box.position.y = 0.45; box.castShadow = true;
-      g.add(box);
-      const pt = new THREE.PointLight(col, 0.85, 10);
-      pt.position.y = 0.9; g.add(pt);
-      g.position.set(x, 0.35, z);
-      scene.add(g);
+      const box = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.88, 0.55), new THREE.MeshStandardMaterial({ color: col, emissive: col, emissiveIntensity: 1.6 }));
+      box.position.y = 0.45; box.castShadow = true; g.add(box);
+      const pt = new THREE.PointLight(col, 0.8, 10); pt.position.y = 0.9; g.add(pt);
+      g.position.set(x, 0.35, z); scene.add(g);
     }
-
     function addPalmTree(x, z, scale = 1) {
       const tree = new THREE.Group();
       const trunkMat = new THREE.MeshStandardMaterial({ color: 0x6b4423, roughness: 0.9 });
       const leafMat = new THREE.MeshStandardMaterial({ color: 0x2d6a4f, roughness: 0.65 });
       for (let i = 0; i < 6; i++) {
         const seg = new THREE.Mesh(new THREE.CylinderGeometry(0.24 - i*0.02, 0.28 - i*0.02, 1.1, 10), trunkMat);
-        seg.position.set(Math.sin(i*0.18)*0.4, 0.55 + i*1.0, 0); seg.rotation.z = -i*0.06; seg.castShadow = true;
-        tree.add(seg);
+        seg.position.set(Math.sin(i*0.18)*0.4, 0.55 + i*1.0, 0); seg.rotation.z = -i*0.06; seg.castShadow = true; tree.add(seg);
       }
       for (let a = 0; a < 7; a++) {
         const ang = (a / 7) * Math.PI * 2;
         const leaf = new THREE.Mesh(new THREE.ConeGeometry(0.55, 3.2, 6), leafMat);
-        leaf.position.set(Math.cos(ang)*1.2 + 0.8, 6.2, Math.sin(ang)*1.2);
-        leaf.rotation.z = -Math.PI * 0.36; leaf.rotation.y = -ang; leaf.castShadow = true;
-        tree.add(leaf);
+        leaf.position.set(Math.cos(ang)*1.2 + 0.8, 6.2, Math.sin(ang)*1.2); leaf.rotation.z = -Math.PI * 0.36; leaf.rotation.y = -ang; leaf.castShadow = true; tree.add(leaf);
       }
-      tree.position.set(x, 0.3, z); tree.scale.setScalar(scale);
-      scene.add(tree);
+      tree.position.set(x, 0.3, z); tree.scale.setScalar(scale); scene.add(tree);
     }
-    addPalmTree(-25, 18, 1.1); addPalmTree(25, 16, 1.0);
-    addPalmTree(-27, -6, 1.2); addPalmTree(27, -8, 1.15);
-    addPalmTree(-13, 25, 0.95); addPalmTree(13, 25, 0.95);
+    addPalmTree(-25, 18, 1.1); addPalmTree(25, 16, 1.0); addPalmTree(-27, -6, 1.2); addPalmTree(27, -8, 1.15);
+    addPalmTree(-12, 92, 1.05); addPalmTree(12, 92, 1.05); addPalmTree(-10, 105, 1.1); addPalmTree(10, 105, 1.1);
 
-    // ZONE 1: Welcome Pier
+    // Welcome Pier (z = 22..44)
     const pier = new THREE.Mesh(new THREE.BoxGeometry(5.8, 0.4, 24), new THREE.MeshStandardMaterial({ map: woodTex, roughness: 0.72 }));
-    pier.position.set(0, 0.25, 33); pier.receiveShadow = true; pier.castShadow = true;
-    scene.add(pier);
-
+    pier.position.set(0, 0.25, 33); pier.receiveShadow = true; pier.castShadow = true; scene.add(pier);
     const archPostMat = new THREE.MeshStandardMaterial({ color: 0x5c3a21, roughness: 0.7 });
-    const postL = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.18, 4.6, 12), archPostMat);
-    postL.position.set(-2.7, 2.3, 22); postL.castShadow = true;
+    const postL = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.18, 4.6, 12), archPostMat); postL.position.set(-2.7, 2.3, 22); postL.castShadow = true;
     const postR = postL.clone(); postR.position.x = 2.7;
-    const welcomeSign = new THREE.Mesh(
-      new THREE.BoxGeometry(5.8, 2.0, 0.22),
-      new THREE.MeshStandardMaterial({ map: makeSignTexture('Welcome 2027', 'Axat ♥ Prinsuji', '#1e082e', '#ffd166'), emissive: 0x220833 })
-    );
-    welcomeSign.position.set(0, 4.5, 22);
-    scene.add(postL, postR, welcomeSign);
-    addLantern(-2.7, 25); addLantern(2.7, 25);
-    addLantern(-2.7, 32); addLantern(2.7, 32);
-    addLantern(-2.7, 39); addLantern(2.7, 39);
+    const welcomeSign = new THREE.Mesh(new THREE.BoxGeometry(5.8, 2.0, 0.22), new THREE.MeshStandardMaterial({ map: makeSignTexture('Welcome 2027', 'Axat ♥ Prinsuji', '#1e082e', '#ffd166'), emissive: 0x220833 }));
+    welcomeSign.position.set(0, 4.5, 22); scene.add(postL, postR, welcomeSign);
+    addLantern(-2.7, 25); addLantern(2.7, 25); addLantern(-2.7, 32); addLantern(2.7, 32); addLantern(-2.7, 39); addLantern(2.7, 39);
+    addLantern(-2.5, 76, 0xff4b8b); addLantern(2.5, 76, 0xff4b8b);
 
-    // ZONE 2 (NEW): Glowing Romantic Ocean Boat (docked near pier at x=6, z=42)
+    // LUXURY STEERABLE YACHT BOAT (docked at x=6.5, z=42)
     const boatGroup = new THREE.Group();
-    const hull = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.9, 6.2), new THREE.MeshStandardMaterial({ map: woodTex, roughness: 0.5 }));
+    const hull = new THREE.Mesh(new THREE.BoxGeometry(3.4, 0.9, 6.8), new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.3, metalness: 0.2 }));
     hull.castShadow = true;
-    const boatRim = new THREE.Mesh(new THREE.BoxGeometry(3.4, 0.2, 6.4), new THREE.MeshStandardMaterial({ color: 0xffd166, emissive: 0xffb703, emissiveIntensity: 0.8 }));
-    boatRim.position.y = 0.5;
-    const boatLight = new THREE.PointLight(0xff85b3, 1.4, 14);
-    boatLight.position.set(0, 2.2, 0);
-    boatGroup.add(hull, boatRim, boatLight);
+    const deck = new THREE.Mesh(new THREE.BoxGeometry(3.0, 0.2, 5.8), new THREE.MeshStandardMaterial({ map: woodTex, roughness: 0.6 }));
+    deck.position.y = 0.5;
+    const boatRim = new THREE.Mesh(new THREE.BoxGeometry(3.5, 0.18, 6.9), new THREE.MeshStandardMaterial({ color: 0xffd166, emissive: 0xffb703, emissiveIntensity: 0.9 }));
+    boatRim.position.y = 0.45;
+    const bow = new THREE.Mesh(new THREE.ConeGeometry(1.75, 2.2, 4), new THREE.MeshStandardMaterial({ color: 0xff2e7e, roughness: 0.3 }));
+    bow.rotation.x = Math.PI / 2; bow.rotation.y = Math.PI / 4; bow.position.set(0, 0.2, 4.2);
+    const boatLight = new THREE.PointLight(0xff85b3, 1.6, 16); boatLight.position.set(0, 2.4, 0);
+    boatGroup.add(hull, deck, boatRim, bow, boatLight);
     boatGroup.position.set(6.5, -0.3, 42);
     scene.add(boatGroup);
 
-    // ZONE 3: Beach Cinema (-18, 8)
+    // Beach Cinema (-18, 8)
     const cinemaGroup = new THREE.Group();
     const screenFrame = new THREE.Mesh(new THREE.BoxGeometry(8.8, 5.4, 0.45), new THREE.MeshStandardMaterial({ color: 0x1a0b24, roughness: 0.45 }));
-    screenFrame.position.set(0, 3.3, 0); screenFrame.castShadow = true;
-    cinemaGroup.add(screenFrame);
-
+    screenFrame.position.set(0, 3.3, 0); screenFrame.castShadow = true; cinemaGroup.add(screenFrame);
     const galTextures = GAL_SRCS.map(s => { const t = new THREE.TextureLoader().load(s); t.encoding = THREE.sRGBEncoding; return t; });
     const cinemaScreenMat = new THREE.MeshBasicMaterial({ map: galTextures[0] });
-    const cinemaScreen = new THREE.Mesh(new THREE.PlaneGeometry(8.0, 4.5), cinemaScreenMat);
-    cinemaScreen.position.set(0, 3.3, 0.24);
-    cinemaGroup.add(cinemaScreen);
+    const cinemaScreen = new THREE.Mesh(new THREE.PlaneGeometry(8.0, 4.5), cinemaScreenMat); cinemaScreen.position.set(0, 3.3, 0.24); cinemaGroup.add(cinemaScreen);
+    const fireLight = new THREE.PointLight(0xff6b2b, 2.8, 18); fireLight.position.set(0, 1.2, 4.5);
+    const flameMesh = new THREE.Mesh(new THREE.ConeGeometry(0.6, 1.4, 8), new THREE.MeshBasicMaterial({ color: 0xff7b00 })); flameMesh.position.set(0, 0.9, 4.5);
+    cinemaGroup.add(fireLight, flameMesh); cinemaGroup.position.set(-18, 0.35, 8); cinemaGroup.rotation.y = Math.PI * 0.28; scene.add(cinemaGroup);
 
-    const fireLight = new THREE.PointLight(0xff6b2b, 2.8, 18);
-    fireLight.position.set(0, 1.2, 4.5);
-    const flameMesh = new THREE.Mesh(new THREE.ConeGeometry(0.6, 1.4, 8), new THREE.MeshBasicMaterial({ color: 0xff7b00 }));
-    flameMesh.position.set(0, 0.9, 4.5);
-    cinemaGroup.add(fireLight, flameMesh);
-    cinemaGroup.position.set(-18, 0.35, 8); cinemaGroup.rotation.y = Math.PI * 0.28;
-    scene.add(cinemaGroup);
-    addLantern(-15, 11); addLantern(-20, 12);
-
-    // ZONE 4: Romantic Swing (18, 10)
+    // Romantic Swing (18, 10)
     const swingGroup = new THREE.Group();
-    const swPostL = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.16, 4.2, 12), archPostMat);
-    swPostL.position.set(-2.0, 2.1, 0); swPostL.castShadow = true;
+    const swPostL = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.16, 4.2, 12), archPostMat); swPostL.position.set(-2.0, 2.1, 0); swPostL.castShadow = true;
     const swPostR = swPostL.clone(); swPostR.position.x = 2.0;
-    const swTop = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 4.6, 12), archPostMat);
-    swTop.rotation.z = Math.PI / 2; swTop.position.set(0, 4.1, 0);
+    const swTop = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 4.6, 12), archPostMat); swTop.rotation.z = Math.PI / 2; swTop.position.set(0, 4.1, 0);
     swingGroup.add(swPostL, swPostR, swTop);
-    const swingSeatPivot = new THREE.Group();
-    swingSeatPivot.position.set(0, 4.0, 0);
+    const swingSeatPivot = new THREE.Group(); swingSeatPivot.position.set(0, 4.0, 0);
     const seatPlank = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.18, 0.9), new THREE.MeshStandardMaterial({ color: 0xff85b3, roughness: 0.4 }));
     seatPlank.position.set(0, -2.9, 0); seatPlank.castShadow = true;
-    const ropeL = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 2.9, 8), new THREE.MeshBasicMaterial({ color: 0xffd166 }));
-    ropeL.position.set(-1.1, -1.45, 0);
-    const ropeR = ropeL.clone(); ropeR.position.x = 1.1;
-    swingSeatPivot.add(seatPlank, ropeL, ropeR);
-    swingGroup.add(swingSeatPivot);
-    swingGroup.position.set(18, 0.35, 10); swingGroup.rotation.y = -Math.PI * 0.25;
-    scene.add(swingGroup);
-    addLantern(16, 12, 0xff4b8b); addLantern(20, 12, 0xff4b8b);
+    const ropeL = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 2.9, 8), new THREE.MeshBasicMaterial({ color: 0xffd166 })); ropeL.position.set(-1.1, -1.45, 0);
+    const ropeR = ropeL.clone(); ropeR.position.x = 1.1; swingSeatPivot.add(seatPlank, ropeL, ropeR);
+    swingGroup.add(swingSeatPivot); swingGroup.position.set(18, 0.35, 10); swingGroup.rotation.y = -Math.PI * 0.25; scene.add(swingGroup);
 
-    // ZONE 5: Our Gallery (-18, -14)
+    // Our Gallery (-18, -14)
     const galGroup = new THREE.Group();
-    const galFloor = new THREE.Mesh(new THREE.CylinderGeometry(6.6, 6.9, 0.3, 32), new THREE.MeshStandardMaterial({ color: 0x3b0a2a, roughness: 0.5 }));
-    galFloor.receiveShadow = true;
-    const galWall = new THREE.Mesh(new THREE.BoxGeometry(9.8, 4.6, 0.4), new THREE.MeshStandardMaterial({ color: 0x24071d, roughness: 0.6 }));
-    galWall.position.set(0, 2.3, -3.5); galWall.castShadow = true;
+    const galFloor = new THREE.Mesh(new THREE.CylinderGeometry(6.6, 6.9, 0.3, 32), new THREE.MeshStandardMaterial({ color: 0x3b0a2a, roughness: 0.5 })); galFloor.receiveShadow = true;
+    const galWall = new THREE.Mesh(new THREE.BoxGeometry(9.8, 4.6, 0.4), new THREE.MeshStandardMaterial({ color: 0x24071d, roughness: 0.6 })); galWall.position.set(0, 2.3, -3.5); galWall.castShadow = true;
     galGroup.add(galFloor, galWall);
     for (let i = 0; i < 3; i++) {
       const pic = new THREE.Mesh(new THREE.PlaneGeometry(2.5, 2.5), new THREE.MeshBasicMaterial({ map: galTextures[i + 1] }));
-      pic.position.set((i - 1) * 3.05, 2.4, -3.28);
-      galGroup.add(pic);
+      pic.position.set((i - 1) * 3.05, 2.4, -3.28); galGroup.add(pic);
     }
     const galSign = new THREE.Mesh(new THREE.BoxGeometry(4.4, 1.2, 0.2), new THREE.MeshStandardMaterial({ map: makeSignTexture('Our Gallery', '2026 Memories 💖', '#24071d', '#ff85b3') }));
-    galSign.position.set(0, 5.2, -3.4);
-    galGroup.add(galSign);
-    galGroup.position.set(-18, 0.35, -14); galGroup.rotation.y = Math.PI * 0.22;
-    scene.add(galGroup);
+    galSign.position.set(0, 5.2, -3.4); galGroup.add(galSign);
+    galGroup.position.set(-18, 0.35, -14); galGroup.rotation.y = Math.PI * 0.22; scene.add(galGroup);
 
-    // ZONE 6: Neon Disco Dance Floor (17, -14)
+    // Disco Dance Floor (17, -14)
     const discoGroup = new THREE.Group();
-    const discoTiles = [];
-    const tileCols = [0xff2e7e, 0x00f5d4, 0xffd166, 0x9b5de5, 0xf15bb5];
+    const discoTiles = [], tileCols = [0xff2e7e, 0x00f5d4, 0xffd166, 0x9b5de5, 0xf15bb5];
     for (let r = -2; r <= 2; r++) {
       for (let c = -2; c <= 2; c++) {
         const col = tileCols[Math.abs(r + c) % tileCols.length];
         const mat = new THREE.MeshStandardMaterial({ color: col, emissive: col, emissiveIntensity: 0.85, roughness: 0.15 });
         const tile = new THREE.Mesh(new THREE.BoxGeometry(1.45, 0.18, 1.45), mat);
-        tile.position.set(c * 1.55, 0.1, r * 1.55); tile.receiveShadow = true;
-        discoGroup.add(tile); discoTiles.push(mat);
+        tile.position.set(c * 1.55, 0.1, r * 1.55); tile.receiveShadow = true; discoGroup.add(tile); discoTiles.push(mat);
       }
     }
     const discoSign = new THREE.Mesh(new THREE.BoxGeometry(5.2, 1.3, 0.2), new THREE.MeshStandardMaterial({ map: makeSignTexture('Dance With Me', 'New Year Party 🎶', '#150624', '#00f5d4') }));
-    discoSign.position.set(0, 4.2, -4.2);
-    discoGroup.add(discoSign);
-    discoGroup.position.set(17, 0.35, -14); discoGroup.rotation.y = -Math.PI * 0.2;
-    scene.add(discoGroup);
+    discoSign.position.set(0, 4.2, -4.2); discoGroup.add(discoSign);
+    discoGroup.position.set(17, 0.35, -14); discoGroup.rotation.y = -Math.PI * 0.2; scene.add(discoGroup);
 
-    // ZONE 7: Ferris Wheel (0, -28)
-    const ferrisGroup = new THREE.Group();
-    const wheelPivot = new THREE.Group();
-    wheelPivot.position.set(0, 10.5, 0);
+    // Ferris Wheel (0, -28)
+    const ferrisGroup = new THREE.Group(), wheelPivot = new THREE.Group(); wheelPivot.position.set(0, 10.5, 0);
     wheelPivot.add(new THREE.Mesh(new THREE.TorusGeometry(8.5, 0.24, 16, 64), new THREE.MeshStandardMaterial({ color: 0xff85b3, emissive: 0xff2e7e, emissiveIntensity: 1.2 })));
     for (let s = 0; s < 8; s++) {
       const a = (s / 8) * Math.PI * 2;
-      const spoke = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 17, 8), new THREE.MeshBasicMaterial({ color: 0xffd166 }));
-      spoke.rotation.z = a; wheelPivot.add(spoke);
+      const spoke = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 17, 8), new THREE.MeshBasicMaterial({ color: 0xffd166 })); spoke.rotation.z = a; wheelPivot.add(spoke);
       const cabin = new THREE.Mesh(new THREE.BoxGeometry(1.5, 1.5, 1.5), new THREE.MeshStandardMaterial({ color: 0xffd166, emissive: 0xffb703, emissiveIntensity: 0.5 }));
       cabin.position.set(Math.cos(a)*8.5, Math.sin(a)*8.5, 0); wheelPivot.add(cabin);
     }
-    const legL = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.3, 12, 10), archPostMat);
-    legL.position.set(-3, 5.2, -1.2); legL.rotation.z = -0.25;
+    const legL = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.3, 12, 10), archPostMat); legL.position.set(-3, 5.2, -1.2); legL.rotation.z = -0.25;
     const legR = legL.clone(); legR.position.x = 3; legR.rotation.z = 0.25;
-    ferrisGroup.add(wheelPivot, legL, legR);
-    ferrisGroup.position.set(0, 0.35, -28);
-    scene.add(ferrisGroup);
+    ferrisGroup.add(wheelPivot, legL, legR); ferrisGroup.position.set(0, 0.35, -28); scene.add(ferrisGroup);
 
-    // ZONE 8 (CENTER): "2027" Monument + 2027 Celebration Cake + Ground Chakris & Anars!
-    const monument = new THREE.Mesh(
-      new THREE.BoxGeometry(7.8, 2.7, 0.45),
-      new THREE.MeshStandardMaterial({ map: makeSignTexture('2027', 'Happy New Year My Love 💖', '#140424', '#ffd166'), emissive: 0x2a0845 })
-    );
-    monument.position.set(0, 2.2, -6); monument.castShadow = true;
-    scene.add(monument);
+    // Center 2027 Monument + Interactive 3D Cake & Golden Knife!
+    const monument = new THREE.Mesh(new THREE.BoxGeometry(7.8, 2.7, 0.45), new THREE.MeshStandardMaterial({ map: makeSignTexture('2027', 'Happy New Year My Love 💖', '#140424', '#ffd166'), emissive: 0x2a0845 }));
+    monument.position.set(0, 2.2, -6); monument.castShadow = true; scene.add(monument);
 
-    // 2027 Cake Table at (0, 0.35, 0)
     const cakeTable = new THREE.Group();
-    const tbl = new THREE.Mesh(new THREE.CylinderGeometry(1.6, 1.5, 0.9, 24), new THREE.MeshStandardMaterial({ color: 0xfff0f5, roughness: 0.3 }));
-    tbl.position.y = 0.45; tbl.castShadow = true;
-    const cake1 = new THREE.Mesh(new THREE.CylinderGeometry(0.85, 0.85, 0.45, 24), new THREE.MeshStandardMaterial({ color: 0xff4b8b, roughness: 0.4 }));
-    cake1.position.y = 1.12;
-    const cake2 = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.55, 0.38, 24), new THREE.MeshStandardMaterial({ color: 0xffd166, roughness: 0.3 }));
-    cake2.position.y = 1.52;
-    const candle = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.3, 8), new THREE.MeshBasicMaterial({ color: 0xffffff }));
-    candle.position.y = 1.85;
-    const candleFlame = new THREE.Mesh(new THREE.SphereGeometry(0.09, 8, 8), new THREE.MeshBasicMaterial({ color: 0xffaa00 }));
-    candleFlame.position.y = 2.05;
-    cakeTable.add(tbl, cake1, cake2, candle, candleFlame);
-    cakeTable.position.set(0, 0.35, 0);
-    scene.add(cakeTable);
+    const tbl = new THREE.Mesh(new THREE.CylinderGeometry(1.6, 1.5, 0.9, 24), new THREE.MeshStandardMaterial({ color: 0xfff0f5, roughness: 0.3 })); tbl.position.y = 0.45; tbl.castShadow = true;
+    const cake1 = new THREE.Mesh(new THREE.CylinderGeometry(0.85, 0.85, 0.45, 24), new THREE.MeshStandardMaterial({ color: 0xff4b8b, roughness: 0.4 })); cake1.position.y = 1.12;
+    const cake2 = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.55, 0.38, 24), new THREE.MeshStandardMaterial({ color: 0xffd166, roughness: 0.3 })); cake2.position.y = 1.52;
+    const candle = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.3, 8), new THREE.MeshBasicMaterial({ color: 0xffffff })); candle.position.y = 1.85;
+    const candleFlame = new THREE.Mesh(new THREE.SphereGeometry(0.09, 8, 8), new THREE.MeshBasicMaterial({ color: 0xffaa00 })); candleFlame.position.y = 2.05;
+    // 3D Golden Knife & Cut Cake Slice (animated during Cake Cutting!)
+    const knifeMesh = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.14, 0.9), new THREE.MeshStandardMaterial({ color: 0xffd166, metalness: 0.9, roughness: 0.1 }));
+    knifeMesh.position.set(0.6, 2.4, 0); knifeMesh.visible = false;
+    const cakeSlice = new THREE.Mesh(new THREE.ConeGeometry(0.32, 0.45, 4), new THREE.MeshStandardMaterial({ color: 0xff85b3 }));
+    cakeSlice.position.set(0, 1.35, 0.4); cakeSlice.visible = false;
+    cakeTable.add(tbl, cake1, cake2, candle, candleFlame, knifeMesh, cakeSlice);
+    cakeTable.position.set(0, 0.35, 0); scene.add(cakeTable);
 
-    // Ground Anar Cones (Fountains) at (-5, -3) & (5, -3)
     const anarPositions = [new THREE.Vector3(-5, 0.35, -3), new THREE.Vector3(5, 0.35, -3)];
     anarPositions.forEach(p => {
       const cone = new THREE.Mesh(new THREE.ConeGeometry(0.35, 0.8, 12), new THREE.MeshStandardMaterial({ color: 0xffd166, emissive: 0xff4b8b, emissiveIntensity: 0.5 }));
-      cone.position.copy(p).setY(0.75);
-      scene.add(cone);
+      cone.position.copy(p).setY(0.75); scene.add(cone);
     });
 
     /* ======================================================================
-       5. ENHANCED HIGH-QUALITY 3D CHARACTERS
+       5. HIGH-QUALITY CHARACTERS (With Cake Feeding Arm Animation!)
        ====================================================================== */
     function createCharacter(isPrinsu) {
       const char = new THREE.Group();
-      const skinMat = new THREE.MeshStandardMaterial({ color: 0xf4c7a1, roughness: 0.45 });
-      const outfitMat = new THREE.MeshStandardMaterial({ color: isPrinsu ? 0xd91b6b : 0xf8fafc, roughness: 0.38, metalness: 0.12 });
-      const pantsMat = new THREE.MeshStandardMaterial({ color: isPrinsu ? 0xf43f5e : 0x1e293b, roughness: 0.55 });
+      const skinMat = new THREE.MeshStandardMaterial({ color: 0xf4c7a1, roughness: 0.42 });
+      const outfitMat = new THREE.MeshStandardMaterial({ color: isPrinsu ? 0xd91b6b : 0xf8fafc, roughness: 0.35, metalness: 0.15 });
+      const pantsMat = new THREE.MeshStandardMaterial({ color: isPrinsu ? 0xf43f5e : 0x1e293b, roughness: 0.5 });
       const hairMat = new THREE.MeshStandardMaterial({ color: 0x140d0b, roughness: 0.75 });
-      const trimMat = new THREE.MeshStandardMaterial({ color: 0xffd166, emissive: 0xffb703, emissiveIntensity: 0.35 });
+      const trimMat = new THREE.MeshStandardMaterial({ color: 0xffd166, emissive: 0xffb703, emissiveIntensity: 0.4 });
 
       const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.32, isPrinsu ? 0.52 : 0.34, 0.96, 20), outfitMat);
-      torso.position.y = 1.25; torso.castShadow = true;
-      char.add(torso);
-
-      // Golden waist belt / collar trim
+      torso.position.y = 1.25; torso.castShadow = true; char.add(torso);
       const belt = new THREE.Mesh(new THREE.TorusGeometry(isPrinsu ? 0.38 : 0.33, 0.035, 10, 24), trimMat);
-      belt.rotation.x = Math.PI / 2; belt.position.y = 1.05;
-      char.add(belt);
+      belt.rotation.x = Math.PI / 2; belt.position.y = 1.05; char.add(belt);
+      const head = new THREE.Mesh(new THREE.SphereGeometry(0.35, 28, 28), skinMat); head.position.y = 2.04; head.castShadow = true; char.add(head);
 
-      const head = new THREE.Mesh(new THREE.SphereGeometry(0.35, 28, 28), skinMat);
-      head.position.y = 2.04; head.castShadow = true;
-      char.add(head);
-
-      // Expressive Eyes with White Specular Highlight
-      const eyeMat = new THREE.MeshBasicMaterial({ color: 0x111111 });
-      const specMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+      const eyeMat = new THREE.MeshBasicMaterial({ color: 0x111111 }), specMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
       [-0.11, 0.11].forEach(ex => {
-        const eye = new THREE.Mesh(new THREE.SphereGeometry(0.05, 12, 12), eyeMat);
-        eye.position.set(ex, 2.06, 0.30);
-        const spec = new THREE.Mesh(new THREE.SphereGeometry(0.018, 8, 8), specMat);
-        spec.position.set(ex + 0.015, 2.08, 0.34);
+        const eye = new THREE.Mesh(new THREE.SphereGeometry(0.05, 12, 12), eyeMat); eye.position.set(ex, 2.06, 0.30);
+        const spec = new THREE.Mesh(new THREE.SphereGeometry(0.018, 8, 8), specMat); spec.position.set(ex + 0.015, 2.08, 0.34);
         char.add(eye, spec);
       });
 
       const hairTop = new THREE.Mesh(new THREE.SphereGeometry(0.37, 24, 24, 0, Math.PI*2, 0, Math.PI*0.58), hairMat);
-      hairTop.position.set(0, 2.07, -0.02);
-      char.add(hairTop);
+      hairTop.position.set(0, 2.07, -0.02); char.add(hairTop);
       if (isPrinsu) {
-        const backHair = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.36, 0.8, 16), hairMat);
-        backHair.position.set(0, 1.72, -0.18);
-        const flower = new THREE.Mesh(new THREE.SphereGeometry(0.085, 12, 12), new THREE.MeshBasicMaterial({ color: 0xffd166 }));
-        flower.position.set(0.27, 2.24, 0.12);
+        const backHair = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.36, 0.8, 16), hairMat); backHair.position.set(0, 1.72, -0.18);
+        const flower = new THREE.Mesh(new THREE.SphereGeometry(0.085, 12, 12), new THREE.MeshBasicMaterial({ color: 0xffd166 })); flower.position.set(0.27, 2.24, 0.12);
         char.add(backHair, flower);
       }
 
-      const armL = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.08, 0.72, 12), outfitMat);
-      armL.position.set(-0.42, 1.25, 0); armL.castShadow = true;
+      const armL = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.08, 0.72, 12), outfitMat); armL.position.set(-0.42, 1.25, 0); armL.castShadow = true;
       const armR = armL.clone(); armR.position.x = 0.42;
+      // Held cake piece on right hand (hidden until cake feeding!)
+      const handCake = new THREE.Mesh(new THREE.ConeGeometry(0.18, 0.28, 4), new THREE.MeshStandardMaterial({ color: 0xff85b3 }));
+      handCake.position.set(0, -0.35, 0.12); handCake.visible = false;
+      armR.add(handCake);
       char.add(armL, armR);
 
-      const legL = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.09, 0.78, 12), pantsMat);
-      legL.position.set(-0.16, 0.42, 0); legL.castShadow = true;
-      const legR = legL.clone(); legR.position.x = 0.16;
-      char.add(legL, legR);
+      const legL = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.09, 0.78, 12), pantsMat); legL.position.set(-0.16, 0.42, 0); legL.castShadow = true;
+      const legR = legL.clone(); legR.position.x = 0.16; char.add(legL, legR);
 
-      // Name tag
       const tc = document.createElement('canvas'); tc.width = 256; tc.height = 64;
-      const tctx = tc.getContext('2d');
-      tctx.fillStyle = 'rgba(18, 5, 28, 0.82)'; tctx.fillRect(16, 10, 224, 44);
-      tctx.fillStyle = isPrinsu ? '#ff85b3' : '#ffd166';
-      tctx.font = 'bold 28px Outfit, sans-serif'; tctx.textAlign = 'center';
+      const tctx = tc.getContext('2d'); tctx.fillStyle = 'rgba(18, 5, 28, 0.82)'; tctx.fillRect(16, 10, 224, 44);
+      tctx.fillStyle = isPrinsu ? '#ff85b3' : '#ffd166'; tctx.font = 'bold 28px Outfit, sans-serif'; tctx.textAlign = 'center';
       tctx.fillText(isPrinsu ? '👸 Prinsuji' : '👑 Axat', 128, 42);
       const tag = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(tc), transparent: true }));
-      tag.position.set(0, 2.78, 0); tag.scale.set(1.8, 0.45, 1);
-      char.add(tag);
+      tag.position.set(0, 2.78, 0); tag.scale.set(1.8, 0.45, 1); char.add(tag);
 
-      char.userData = { armL, armR, legL, legR, mode: 'idle' };
+      char.userData = { armL, armR, legL, legR, handCake, mode: 'idle' };
       return char;
     }
 
-    const avatarAxat = createCharacter(false);
-    avatarAxat.position.set(-0.75, 0.35, 34); avatarAxat.rotation.y = Math.PI;
-    scene.add(avatarAxat);
-
-    const avatarPrinsu = createCharacter(true);
-    avatarPrinsu.position.set(0.75, 0.35, 34); avatarPrinsu.rotation.y = Math.PI;
-    scene.add(avatarPrinsu);
+    const avatarAxat = createCharacter(false); avatarAxat.position.set(-0.75, 0.35, 34); avatarAxat.rotation.y = Math.PI; scene.add(avatarAxat);
+    const avatarPrinsu = createCharacter(true); avatarPrinsu.position.set(0.75, 0.35, 34); avatarPrinsu.rotation.y = Math.PI; scene.add(avatarPrinsu);
 
     /* ======================================================================
-       6. REALISTIC MULTI-STAGE FIRECRACKERS, ROCKETS, ANARS & SKY LANTERNS
+       6. FIRECRACKERS, CAKE CUTTING & FEEDING SEQUENCE, SKY LANTERNS
        ====================================================================== */
-    const rockets = [];
-    const bursts = [];
-    const sparks = [];
-    const skyLanterns = [];
+    const rockets = [], bursts = [], sparks = [], skyLanterns = [];
+    let anarTimer = 0, cakeAnimTimer = 0;
 
     function spawnBurst(x, y, z, isHeart = false) {
       playFirecrackerBoom();
       const cols = [0xff4b8b, 0xffd166, 0x00f5d4, 0x9b5de5, 0xffffff, 0xff85b3];
       const col = isHeart ? 0xff2e7e : cols[Math.floor(Math.random() * cols.length)];
-      const count = isHeart ? 120 : 110;
-      const geo = new THREE.BufferGeometry();
-      const pos = new Float32Array(count * 3);
-      const vel = [];
-
+      const count = 115, geo = new THREE.BufferGeometry(), pos = new Float32Array(count * 3), vel = [];
       for (let i = 0; i < count; i++) {
         pos[i*3] = x; pos[i*3+1] = y; pos[i*3+2] = z;
         if (isHeart) {
           const t = (i / count) * Math.PI * 2;
-          const hx = 16 * Math.pow(Math.sin(t), 3) * 0.018;
-          const hy = (13*Math.cos(t) - 5*Math.cos(2*t) - 2*Math.cos(3*t) - Math.cos(4*t)) * 0.018;
-          vel.push(hx, hy, (Math.random() - 0.5) * 0.04);
+          vel.push(16*Math.pow(Math.sin(t),3)*0.018, (13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t))*0.018, (Math.random()-0.5)*0.04);
         } else {
-          const th = Math.random() * Math.PI * 2, ph = Math.acos(2 * Math.random() - 1);
-          const sp = 0.16 + Math.random() * 0.25;
+          const th = Math.random() * Math.PI * 2, ph = Math.acos(2 * Math.random() - 1), sp = 0.16 + Math.random() * 0.25;
           vel.push(sp*Math.sin(ph)*Math.cos(th), sp*Math.cos(ph), sp*Math.sin(ph)*Math.sin(th));
         }
       }
       geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
       const pts = new THREE.Points(geo, new THREE.PointsMaterial({ color: col, size: 0.55, transparent: true, opacity: 1 }));
-      scene.add(pts);
-      bursts.push({ pts, vel, life: 1.0 });
+      scene.add(pts); bursts.push({ pts, vel, life: 1.0 });
     }
 
     function launchRocket(isHeart = false) {
-      const sx = (Math.random() - 0.5) * 28;
-      const sz = -8 - Math.random() * 22;
+      const me = getMyAvatar();
+      const sx = me.position.x + (Math.random() - 0.5) * 26;
+      const sz = me.position.z - 12 - Math.random() * 18;
       const mesh = new THREE.Mesh(new THREE.SphereGeometry(0.22, 8, 8), new THREE.MeshBasicMaterial({ color: 0xffd166 }));
-      mesh.position.set(sx, 0.5, sz);
-      scene.add(mesh);
+      mesh.position.set(sx, 0.5, sz); scene.add(mesh);
       rockets.push({ mesh, targetY: 16 + Math.random() * 11, vy: 22 + Math.random() * 8, isHeart });
     }
 
     function launchMegaCrackers() {
-      // Launch 6 sky rockets (2 heart-shaped!) + 2 ground Anar fountains!
-      for (let i = 0; i < 6; i++) {
-        setTimeout(() => launchRocket(i === 2 || i === 5), i * 260);
-      }
+      for (let i = 0; i < 6; i++) setTimeout(() => launchRocket(i === 2 || i === 5), i * 260);
       anarTimer = 4.5;
     }
-    let anarTimer = 0;
+
+    function startCakeCeremony(broadcast = true) {
+      cakeAnimTimer = 5.5;
+      knifeMesh.visible = true; cakeSlice.visible = true;
+      // Place Axat & Prinsuji facing each other at the cake table!
+      avatarAxat.position.set(-1.3, 0.35, 1.4); avatarAxat.rotation.y = Math.PI * 0.45;
+      avatarPrinsu.position.set(1.3, 0.35, 1.4); avatarPrinsu.rotation.y = -Math.PI * 0.45;
+      avatarAxat.userData.mode = 'feed'; avatarPrinsu.userData.mode = 'feed';
+      avatarAxat.userData.handCake.visible = true; avatarPrinsu.userData.handCake.visible = true;
+      launchMegaCrackers();
+      showToast('🎂 Cutting 2027 Cake & Feeding Each Other! 🍰💋');
+      if (broadcast && client && netConnected) {
+        client.publish(`axat-prinsu-ny2027/${roomCode}/event`, JSON.stringify({ sender: myRole, emoji: '🎂', text: 'cut the 2027 Cake & fed you a slice!' }));
+      }
+    }
 
     function releaseSkyLantern(broadcast = false) {
-      const me = getMyAvatar();
-      const lan = new THREE.Group();
-      const body = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.42, 0.3, 0.9, 12),
-        new THREE.MeshStandardMaterial({ color: 0xff9e00, emissive: 0xff7b00, emissiveIntensity: 1.8 })
-      );
-      const pt = new THREE.PointLight(0xff9e00, 1.2, 10);
-      lan.add(body, pt);
+      const me = getMyAvatar(), lan = new THREE.Group();
+      lan.add(new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.3, 0.9, 12), new THREE.MeshStandardMaterial({ color: 0xff9e00, emissive: 0xff7b00, emissiveIntensity: 1.8 })));
+      lan.add(new THREE.PointLight(0xff9e00, 1.2, 10));
       lan.position.set(me.position.x + (Math.random()-0.5)*2, me.position.y + 2.2, me.position.z);
-      scene.add(lan);
-      skyLanterns.push({ mesh: lan, vy: 1.8 + Math.random()*0.6, sway: Math.random()*6 });
-      showToast('🏮 Wish Lantern Released into 2027 Sky!');
+      scene.add(lan); skyLanterns.push({ mesh: lan, vy: 1.8 + Math.random()*0.6, sway: Math.random()*6 });
+      showToast('🏮 Wish Lantern Released!');
       if (broadcast && client && netConnected) {
         client.publish(`axat-prinsu-ny2027/${roomCode}/event`, JSON.stringify({ sender: myRole, emoji: '🏮', text: 'released a 2027 Wish Lantern!' }));
       }
     }
 
     /* ======================================================================
-       7. MULTIPLAYER & CONTROLS
+       7. MULTIPLAYER, STEERABLE BOAT & CONTROLS
        ====================================================================== */
     let myRole = 'Axat', roomCode = 'NEWYEAR2027', walkTogether = true, isSprinting = false;
     let client = null, netConnected = false, started = false;
-    let ridingFerris = false, ridingBoat = false;
+    let ridingFerris = false, ridingBoat = false, boatAngle = Math.PI;
 
     const urlP = new URLSearchParams(window.location.search);
     if (urlP.get('room')) document.getElementById('roomInput').value = urlP.get('room').toUpperCase();
@@ -806,12 +751,11 @@
       document.getElementById('btnPrinsu').classList.toggle('selected', r === 'Prinsuji');
       updateWaInvite();
     }
-
     function updateWaInvite() {
       const code = (document.getElementById('roomInput').value || 'NEWYEAR2027').trim().toUpperCase();
       const pr = myRole === 'Axat' ? 'prinsu' : 'axat';
       const link = `${window.location.origin}/newyear?room=${encodeURIComponent(code)}&role=${pr}`;
-      const msg = encodeURIComponent(`Happy New Year 2027 Meri Pyari Prinsuji! 🎆💖\nHamari HDR 3D New Year Island Party ready hai — firecrackers, wish lanterns, boat cruise, dance floor & 2027 cake!\n\nAbhi join kijiye:\n👉 ${link}`);
+      const msg = encodeURIComponent(`Happy New Year 2027 Meri Pyari Prinsuji! 🎆💖\nHamari GTA-style HDR 3D New Year World ready hai — Luxury Yacht chala kar Secret Heart Island jaao, 2027 Cake cut karke khilao, & Firecrackers dekho!\n\n👉 ${link}`);
       document.getElementById('lobbyWaInvite').href = `https://api.whatsapp.com/send?phone=919723690712&text=${msg}`;
     }
     document.getElementById('roomInput').addEventListener('input', updateWaInvite);
@@ -819,46 +763,29 @@
 
     function getMyAvatar() { return myRole === 'Axat' ? avatarAxat : avatarPrinsu; }
     function getPartnerAvatar() { return myRole === 'Axat' ? avatarPrinsu : avatarAxat; }
-
-    function toggleHoldHands() {
-      walkTogether = !walkTogether;
-      document.getElementById('holdHandsBtn').textContent = `🤝 Together: ${walkTogether ? 'ON' : 'OFF'}`;
-    }
-    function toggleSprint() {
-      isSprinting = !isSprinting;
-      document.getElementById('sprintBtn').textContent = isSprinting ? '⚡ Run' : '🏃 Walk';
-    }
+    function toggleHoldHands() { walkTogether = !walkTogether; document.getElementById('holdHandsBtn').textContent = `🤝 Together: ${walkTogether ? 'ON' : 'OFF'}`; }
+    function toggleSprint() { isSprinting = !isSprinting; document.getElementById('sprintBtn').textContent = isSprinting ? '⚡ Run' : '🏃 Walk'; }
 
     function showToast(msg) {
-      const t = document.getElementById('toast');
-      t.textContent = msg; t.classList.add('show');
-      setTimeout(() => t.classList.remove('show'), 2600);
+      const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2800);
     }
 
     function sendEmote(emoji, text) {
       showToast(`${myRole} ${text} ${emoji}`);
       if (emoji === '🧨' || emoji === '🎆') launchMegaCrackers();
-      if (client && netConnected) {
-        client.publish(`axat-prinsu-ny2027/${roomCode}/event`, JSON.stringify({ sender: myRole, emoji, text }));
-      }
+      if (client && netConnected) client.publish(`axat-prinsu-ny2027/${roomCode}/event`, JSON.stringify({ sender: myRole, emoji, text }));
     }
 
     function snapSelfie() {
-      try {
-        const link = document.createElement('a');
-        link.download = 'Axat_Prinsuji_2027_Party.png';
-        link.href = canvas.toDataURL('image/png');
-        link.click();
-        showToast('📸 3D Party Snapshot Saved!');
-      } catch (e) { showToast('📸 Say Cheese!'); }
+      try { const a = document.createElement('a'); a.download = 'Axat_Prinsuji_2027.png'; a.href = canvas.toDataURL('image/png'); a.click(); showToast('📸 3D Party Snapshot Saved!'); }
+      catch (e) { showToast('📸 Say Cheese!'); }
     }
 
     function teleportTo(x, z) {
       ridingFerris = false; ridingBoat = false;
       const me = getMyAvatar(); me.position.set(x, 0.35, z); me.userData.mode = 'idle';
-      if (walkTogether) {
-        const pa = getPartnerAvatar(); pa.position.set(x + 1.4, 0.35, z); pa.userData.mode = 'idle';
-      }
+      if (walkTogether) { const pa = getPartnerAvatar(); pa.position.set(x + 1.4, 0.35, z); pa.userData.mode = 'idle'; }
     }
 
     function triggerContextAction() {
@@ -876,18 +803,25 @@
       } else if (Math.hypot(px, pz + 28) < 9) {
         ridingFerris = !ridingFerris; ridingBoat = false;
         showToast(ridingFerris ? '🎡 Riding Ferris Wheel!' : 'Exited Ferris Wheel');
-      } else if (Math.hypot(px - boatGroup.position.x, pz - boatGroup.position.z) < 8) {
+      } else if (ridingBoat || Math.hypot(px - boatGroup.position.x, pz - boatGroup.position.z) < 8) {
         ridingBoat = !ridingBoat; ridingFerris = false;
-        showToast(ridingBoat ? '⛵ Sailing Under 2027 Moon!' : 'Stepped back on Pier');
+        if (!ridingBoat) {
+          // Disembark onto nearest island (Secret Island if z > 62, else Main Pier)
+          if (boatGroup.position.z > 62) { me.position.set(0, 0.35, 81); showToast('💖 Arrived at Secret Heart Island!'); }
+          else { me.position.set(0, 0.35, 41); showToast('🌉 Back at Main Pier!'); }
+          if (walkTogether) pa.position.set(me.position.x + 1.3, 0.35, me.position.z);
+        } else {
+          showToast('⛵ Drive the Yacht with Joystick / WASD to Secret Island (South)!');
+        }
       } else if (Math.hypot(px, pz) < 5) {
+        startCakeCeremony(true);
+      } else if (Math.hypot(px, pz - 96) < 6) {
         launchMegaCrackers();
-        showToast('🎂 Happy New Year 2027 Cake & Crackers!! 🎆');
+        showToast('💎 Secret Treasure Unlocked: Infinite Love Forever! 💖');
       } else {
         launchMegaCrackers();
         showToast('🧨 Mega Firecracker Show! 🎆');
-        if (client && netConnected) {
-          client.publish(`axat-prinsu-ny2027/${roomCode}/event`, JSON.stringify({ sender: myRole, emoji: '🧨', text: 'launched Mega Firecrackers!' }));
-        }
+        if (client && netConnected) client.publish(`axat-prinsu-ny2027/${roomCode}/event`, JSON.stringify({ sender: myRole, emoji: '🧨', text: 'launched Mega Firecrackers!' }));
       }
     }
 
@@ -904,8 +838,7 @@
       const cid = `ny27_${myRole}_${Math.random().toString(16).slice(2, 8)}`;
       client = mqtt.connect('wss://broker.emqx.io:8084/mqtt', { clientId: cid, clean: true, reconnectPeriod: 3000 });
       client.on('connect', () => {
-        netConnected = true;
-        document.getElementById('netDot').classList.add('on');
+        netConnected = true; document.getElementById('netDot').classList.add('on');
         document.getElementById('netText').textContent = `Live: ${myRole}`;
         client.subscribe(`axat-prinsu-ny2027/${roomCode}/pos/+`);
         client.subscribe(`axat-prinsu-ny2027/${roomCode}/event`);
@@ -921,6 +854,7 @@
             showToast(`${d.sender} ${d.text} ${d.emoji}`);
             if (d.emoji === '🧨' || d.emoji === '🎆') launchMegaCrackers();
             if (d.emoji === '🏮') releaseSkyLantern(false);
+            if (d.emoji === '🎂') startCakeCeremony(false);
           }
         } catch (e) {}
       });
@@ -939,8 +873,7 @@
       let dx = cx - (r.left + r.width / 2), dy = cy - (r.top + r.height / 2);
       const dist = Math.hypot(dx, dy);
       if (dist > maxR) { dx = dx / dist * maxR; dy = dy / dist * maxR; }
-      joyKnob.style.transform = `translate(${dx}px, ${dy}px)`;
-      joy.dx = dx / maxR; joy.dy = dy / maxR;
+      joyKnob.style.transform = `translate(${dx}px, ${dy}px)`; joy.dx = dx / maxR; joy.dy = dy / maxR;
     }
     joyZone.addEventListener('touchstart', e => { e.stopPropagation(); const t = e.changedTouches[0]; joyTouchId = t.identifier; updateJoy(t.clientX, t.clientY); }, { passive: true });
     joyZone.addEventListener('touchmove', e => { for (const t of e.changedTouches) if (t.identifier === joyTouchId) updateJoy(t.clientX, t.clientY); }, { passive: true });
@@ -950,7 +883,7 @@
     window.addEventListener('keydown', e => keys[e.key.toLowerCase()] = true);
     window.addEventListener('keyup', e => keys[e.key.toLowerCase()] = false);
 
-    let camYaw = 0, camPitch = 0.30, dragCam = false, lastCam = { x: 0, y: 0 };
+    let camYaw = 0, camPitch = 0.28, dragCam = false, lastCam = { x: 0, y: 0 };
     canvas.addEventListener('mousedown', e => { dragCam = true; lastCam = { x: e.clientX, y: e.clientY }; });
     window.addEventListener('mousemove', e => {
       if (!dragCam) return;
@@ -969,26 +902,58 @@
     }, { passive: true });
 
     window.addEventListener('resize', () => {
-      camera.aspect = window.innerWidth / window.innerHeight;
-      camera.updateProjectionMatrix();
-      renderer.setSize(window.innerWidth, window.innerHeight);
-      if (composer) composer.setSize(window.innerWidth, window.innerHeight);
+      camera.aspect = window.innerWidth / window.innerHeight; camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight); if (composer) composer.setSize(window.innerWidth, window.innerHeight);
     });
 
     /* ======================================================================
-       8. RENDER LOOP
+       8. GTA-STYLE MINIMAP RADAR + RENDER LOOP
        ====================================================================== */
+    const mmCtx = document.getElementById('minimapCanvas').getContext('2d');
+    function drawMinimap(me, pa) {
+      mmCtx.clearRect(0, 0, 184, 184);
+      const scale = 1.25;
+      const toMM = (wx, wz) => [92 + (wx - me.position.x) * scale, 92 + (wz - me.position.z) * scale];
+
+      // Island 1 Circle
+      const [i1x, i1y] = toMM(0, 0);
+      mmCtx.fillStyle = 'rgba(45, 106, 79, 0.55)';
+      mmCtx.beginPath(); mmCtx.arc(i1x, i1y, 34 * scale, 0, Math.PI*2); mmCtx.fill();
+
+      // Secret Island 2 Circle
+      const [i2x, i2y] = toMM(0, 98);
+      mmCtx.fillStyle = 'rgba(217, 27, 107, 0.55)';
+      mmCtx.beginPath(); mmCtx.arc(i2x, i2y, 20 * scale, 0, Math.PI*2); mmCtx.fill();
+
+      // Yacht icon
+      const [bx, by] = toMM(boatGroup.position.x, boatGroup.position.z);
+      mmCtx.fillStyle = '#38bdf8'; mmCtx.fillRect(bx-4, by-4, 8, 8);
+
+      // Partner dot
+      const [px, py] = toMM(pa.position.x, pa.position.z);
+      mmCtx.fillStyle = '#ff85b3'; mmCtx.beginPath(); mmCtx.arc(px, py, 5, 0, Math.PI*2); mmCtx.fill();
+
+      // Player center arrow
+      mmCtx.fillStyle = '#ffd166'; mmCtx.beginPath(); mmCtx.arc(92, 92, 5.5, 0, Math.PI*2); mmCtx.fill();
+    }
+
     const clock = new THREE.Clock();
     let lastNetSend = 0, lastSlide = 0, slideIdx = 0;
 
     function animateAvatar(av, t, isMoving) {
       const { armL, armR, legL, legR, mode } = av.userData;
-      if (mode === 'dance') {
+      if (mode === 'feed') {
+        // Raising cake slice toward partner's mouth!
+        armR.rotation.x = -1.25 + Math.sin(t * 6) * 0.22;
+        armR.rotation.z = -0.3;
+        armL.rotation.z = -0.15;
+        legL.rotation.x = 0; legR.rotation.x = 0;
+      } else if (mode === 'dance') {
         armL.rotation.z = -1.8 + Math.sin(t * 8) * 0.5; armR.rotation.z = 1.8 - Math.sin(t * 8) * 0.5;
         legL.rotation.x = Math.sin(t * 8) * 0.35; legR.rotation.x = -Math.sin(t * 8) * 0.35;
         av.position.y = 0.35 + Math.abs(Math.sin(t * 8)) * 0.18;
       } else if (mode === 'sit') {
-        legL.rotation.x = -1.3; legR.rotation.x = -1.3; armL.rotation.z = -0.2; armR.rotation.z = 0.2;
+        legL.rotation.x = -1.3; legR.rotation.x = -1.3; armL.rotation.z = -0.2; armR.rotation.z = 0.2; armR.rotation.x = 0;
       } else if (isMoving) {
         const sp = isSprinting ? 14 : 10;
         legL.rotation.x = Math.sin(t * sp) * 0.65; legR.rotation.x = -Math.sin(t * sp) * 0.65;
@@ -1012,20 +977,20 @@
       fireLight.intensity = 2.4 + Math.sin(t * 12) * 0.6;
       discoTiles.forEach((m, i) => m.emissiveIntensity = 0.45 + 0.65 * Math.abs(Math.sin(t * 3.5 + i * 0.4)));
 
-      // Boat gentle bob & cruise
-      if (ridingBoat) {
-        const bt = t * 0.25;
-        boatGroup.position.set(Math.sin(bt) * 44, -0.3 + Math.sin(t * 2) * 0.12, Math.cos(bt) * 44);
-        boatGroup.rotation.y = bt + Math.PI / 2;
-      } else {
-        boatGroup.position.y = -0.3 + Math.sin(t * 2) * 0.08;
-      }
-
       if (t - lastSlide > 3.5) {
         slideIdx = (slideIdx + 1) % galTextures.length;
-        cinemaScreenMat.map = galTextures[slideIdx];
-        cinemaScreenMat.needsUpdate = true;
-        lastSlide = t;
+        cinemaScreenMat.map = galTextures[slideIdx]; cinemaScreenMat.needsUpdate = true; lastSlide = t;
+      }
+
+      // Cake Cutting Ceremony Timer
+      if (cakeAnimTimer > 0) {
+        cakeAnimTimer -= dt;
+        knifeMesh.position.y = 1.65 + Math.abs(Math.sin(t * 5)) * 0.55;
+        if (cakeAnimTimer <= 0) {
+          knifeMesh.visible = false; cakeSlice.visible = false;
+          avatarAxat.userData.handCake.visible = false; avatarPrinsu.userData.handCake.visible = false;
+          avatarAxat.userData.mode = 'idle'; avatarPrinsu.userData.mode = 'idle';
+        }
       }
 
       const me = getMyAvatar(), pa = getPartnerAvatar();
@@ -1035,114 +1000,116 @@
       if (keys['a'] || keys['arrowleft']) mx -= 1;
       if (keys['d'] || keys['arrowright']) mx += 1;
 
-      const moving = Math.hypot(mx, mz) > 0.12 && !ridingFerris && !ridingBoat;
-      if (started && moving) {
-        me.userData.mode = 'idle';
-        const ang = Math.atan2(mx, mz) + camYaw;
-        const speed = (isSprinting ? 12.5 : 7.8) * dt;
-        me.position.x = Math.max(-30, Math.min(30, me.position.x + Math.sin(ang) * speed));
-        me.position.z = Math.max(-32, Math.min(43, me.position.z + Math.cos(ang) * speed));
-        me.rotation.y = ang;
+      const hasInput = Math.hypot(mx, mz) > 0.12;
+      if (started && ridingBoat) {
+        // Steer Luxury Yacht freely across the Ocean!
+        if (hasInput) {
+          const ang = Math.atan2(mx, mz) + camYaw;
+          const bSpeed = 13.5 * dt;
+          boatGroup.position.x = Math.max(-55, Math.min(55, boatGroup.position.x + Math.sin(ang) * bSpeed));
+          boatGroup.position.z = Math.max(36, Math.min(82, boatGroup.position.z + Math.cos(ang) * bSpeed));
+          boatGroup.rotation.y = ang;
+          // Water wake foam particles behind boat
+          if (Math.random() > 0.4) {
+            const fm = new THREE.Mesh(new THREE.SphereGeometry(0.16, 6, 6), new THREE.MeshBasicMaterial({ color: 0xe0f2fe }));
+            fm.position.set(boatGroup.position.x - Math.sin(ang)*3, -0.45, boatGroup.position.z - Math.cos(ang)*3);
+            scene.add(fm); sparks.push({ mesh: fm, vx: (Math.random()-0.5)*1.5, vy: 0.4, vz: (Math.random()-0.5)*1.5, life: 0.65 });
+          }
+        }
+        boatGroup.position.y = -0.3 + Math.sin(t * 2.2) * 0.1;
+        me.position.set(boatGroup.position.x - 0.45, boatGroup.position.y + 0.72, boatGroup.position.z);
+        me.rotation.y = boatGroup.rotation.y; me.userData.mode = 'sit';
+        if (walkTogether) {
+          pa.position.set(boatGroup.position.x + 0.45, boatGroup.position.y + 0.72, boatGroup.position.z);
+          pa.rotation.y = boatGroup.rotation.y; pa.userData.mode = 'sit';
+        }
+      } else {
+        boatGroup.position.y = -0.3 + Math.sin(t * 2) * 0.08;
+        const moving = hasInput && !ridingFerris && cakeAnimTimer <= 0;
+        if (started && moving) {
+          me.userData.mode = 'idle';
+          const ang = Math.atan2(mx, mz) + camYaw;
+          const speed = (isSprinting ? 13.0 : 8.0) * dt;
+          me.position.x = Math.max(-32, Math.min(32, me.position.x + Math.sin(ang) * speed));
+          me.position.z = Math.max(-32, Math.min(114, me.position.z + Math.cos(ang) * speed));
+          me.rotation.y = ang;
+        }
+
+        if (ridingFerris) {
+          const wa = wheelPivot.rotation.z, wx = Math.cos(wa) * 8.5, wy = 10.5 + Math.sin(wa) * 8.5;
+          me.position.set(wx - 0.35, wy - 0.4, -28); me.userData.mode = 'sit';
+          if (walkTogether) { pa.position.set(wx + 0.35, wy - 0.4, -28); pa.userData.mode = 'sit'; }
+        } else if (walkTogether && cakeAnimTimer <= 0) {
+          const sa = me.rotation.y + Math.PI / 2;
+          pa.position.x += ((me.position.x + Math.sin(sa) * 1.15) - pa.position.x) * 0.15;
+          pa.position.z += ((me.position.z + Math.cos(sa) * 1.15) - pa.position.z) * 0.15;
+          pa.rotation.y = me.rotation.y; pa.userData.mode = me.userData.mode;
+        }
+        animateAvatar(me, t, moving);
+        animateAvatar(pa, t, walkTogether ? moving : false);
       }
 
-      if (ridingFerris) {
-        const wa = wheelPivot.rotation.z;
-        const wx = Math.cos(wa) * 8.5, wy = 10.5 + Math.sin(wa) * 8.5;
-        me.position.set(wx - 0.35, wy - 0.4, -28); me.userData.mode = 'sit';
-        if (walkTogether) { pa.position.set(wx + 0.35, wy - 0.4, -28); pa.userData.mode = 'sit'; }
-      } else if (ridingBoat) {
-        me.position.set(boatGroup.position.x - 0.4, boatGroup.position.y + 0.7, boatGroup.position.z);
-        me.userData.mode = 'sit';
-        if (walkTogether) { pa.position.set(boatGroup.position.x + 0.4, boatGroup.position.y + 0.7, boatGroup.position.z); pa.userData.mode = 'sit'; }
-      } else if (walkTogether) {
-        const sa = me.rotation.y + Math.PI / 2;
-        pa.position.x += ((me.position.x + Math.sin(sa) * 1.15) - pa.position.x) * 0.15;
-        pa.position.z += ((me.position.z + Math.cos(sa) * 1.15) - pa.position.z) * 0.15;
-        pa.rotation.y = me.rotation.y; pa.userData.mode = me.userData.mode;
-      }
+      if (cakeAnimTimer > 0) { animateAvatar(avatarAxat, t, false); animateAvatar(avatarPrinsu, t, false); }
 
-      animateAvatar(me, t, moving);
-      animateAvatar(pa, t, walkTogether ? moving : false);
-
-      // Update Context Pill
+      // Context Action Pill
       const actBtn = document.getElementById('contextActionBtn');
-      if (Math.hypot(me.position.x - 17, me.position.z + 14) < 8) actBtn.textContent = me.userData.mode === 'dance' ? '🛑 Stop Dancing' : '💃 Dance With Me!';
+      if (ridingBoat) actBtn.textContent = boatGroup.position.z > 62 ? '💖 Step Onto Secret Island!' : '🌉 Exit Boat at Pier';
+      else if (Math.hypot(me.position.x - boatGroup.position.x, me.position.z - boatGroup.position.z) < 8) actBtn.textContent = '⛵ Drive Yacht to Secret Island!';
+      else if (Math.hypot(me.position.x - 17, me.position.z + 14) < 8) actBtn.textContent = me.userData.mode === 'dance' ? '🛑 Stop Dancing' : '💃 Dance With Me!';
       else if (Math.hypot(me.position.x - 18, me.position.z - 10) < 7) actBtn.textContent = me.userData.mode === 'sit' ? '🚶 Stand Up' : '🪑 Swing Together 💕';
       else if (Math.hypot(me.position.x, me.position.z + 28) < 9) actBtn.textContent = ridingFerris ? '🚶 Exit Ferris Wheel' : '🎡 Ride Ferris Wheel!';
-      else if (Math.hypot(me.position.x - boatGroup.position.x, me.position.z - boatGroup.position.z) < 8) actBtn.textContent = ridingBoat ? '🚶 Exit Boat' : '⛵ Sail Boat Cruise!';
-      else if (Math.hypot(me.position.x, me.position.z) < 5) actBtn.textContent = '🎂 Cut 2027 Cake & Crackers!';
+      else if (Math.hypot(me.position.x, me.position.z) < 5) actBtn.textContent = '🎂 Cut & Feed 2027 Cake!';
+      else if (Math.hypot(me.position.x, me.position.z - 96) < 6) actBtn.textContent = '💎 Open Love Treasure!';
       else actBtn.textContent = '🧨 Firecracker Show!';
 
-      // Update Sky Rockets
+      // Fireworks & Sparks
       for (let i = rockets.length - 1; i >= 0; i--) {
-        const rk = rockets[i];
-        rk.mesh.position.y += rk.vy * dt;
-        // Trail spark
+        const rk = rockets[i]; rk.mesh.position.y += rk.vy * dt;
         const sp = new THREE.Mesh(new THREE.SphereGeometry(0.09, 6, 6), new THREE.MeshBasicMaterial({ color: 0xffd166 }));
-        sp.position.copy(rk.mesh.position);
-        scene.add(sp);
+        sp.position.copy(rk.mesh.position); scene.add(sp);
         sparks.push({ mesh: sp, vx: (Math.random()-0.5)*1.5, vy: -2, vz: (Math.random()-0.5)*1.5, life: 0.45 });
-        if (rk.mesh.position.y >= rk.targetY) {
-          spawnBurst(rk.mesh.position.x, rk.mesh.position.y, rk.mesh.position.z, rk.isHeart);
-          scene.remove(rk.mesh);
-          rockets.splice(i, 1);
-        }
+        if (rk.mesh.position.y >= rk.targetY) { spawnBurst(rk.mesh.position.x, rk.mesh.position.y, rk.mesh.position.z, rk.isHeart); scene.remove(rk.mesh); rockets.splice(i, 1); }
       }
-
-      // Ground Anar Fountains
       if (anarTimer > 0) {
         anarTimer -= dt;
         anarPositions.forEach(ap => {
           const sp = new THREE.Mesh(new THREE.SphereGeometry(0.08, 6, 6), new THREE.MeshBasicMaterial({ color: Math.random() > 0.4 ? 0xffd166 : 0xff4b8b }));
-          sp.position.set(ap.x, 1.1, ap.z);
-          scene.add(sp);
+          sp.position.set(ap.x, 1.1, ap.z); scene.add(sp);
           sparks.push({ mesh: sp, vx: (Math.random()-0.5)*3, vy: 5 + Math.random()*5, vz: (Math.random()-0.5)*3, life: 0.7 });
         });
       }
-
       for (let i = sparks.length - 1; i >= 0; i--) {
-        const s = sparks[i];
-        s.life -= dt;
+        const s = sparks[i]; s.life -= dt;
         if (s.life <= 0) { scene.remove(s.mesh); sparks.splice(i, 1); continue; }
         s.mesh.position.x += s.vx * dt; s.mesh.position.y += s.vy * dt; s.mesh.position.z += s.vz * dt;
-        s.vy -= 9.8 * dt;
-        s.mesh.scale.setScalar(Math.max(0.1, s.life * 1.4));
+        s.vy -= 9.8 * dt; s.mesh.scale.setScalar(Math.max(0.1, s.life * 1.4));
       }
-
       for (let i = bursts.length - 1; i >= 0; i--) {
-        const fw = bursts[i];
-        fw.life -= dt * 0.55;
+        const fw = bursts[i]; fw.life -= dt * 0.55;
         if (fw.life <= 0) { scene.remove(fw.pts); bursts.splice(i, 1); continue; }
         fw.pts.material.opacity = fw.life;
         const arr = fw.pts.geometry.attributes.position.array;
-        for (let j = 0; j < fw.vel.length; j += 3) {
-          arr[j] += fw.vel[j]; arr[j+1] += fw.vel[j+1]; arr[j+2] += fw.vel[j+2];
-          fw.vel[j+1] -= 0.0032;
-        }
+        for (let j = 0; j < fw.vel.length; j += 3) { arr[j] += fw.vel[j]; arr[j+1] += fw.vel[j+1]; arr[j+2] += fw.vel[j+2]; fw.vel[j+1] -= 0.0032; }
         fw.pts.geometry.attributes.position.needsUpdate = true;
       }
-
       for (let i = skyLanterns.length - 1; i >= 0; i--) {
-        const sl = skyLanterns[i];
-        sl.mesh.position.y += sl.vy * dt;
-        sl.mesh.position.x += Math.sin(t + sl.sway) * 0.015;
-        if (sl.mesh.position.y > 55) { scene.remove(sl.mesh); skyLanterns.splice(i, 1); }
+        const sl = skyLanterns[i]; sl.mesh.position.y += sl.vy * dt; sl.mesh.position.x += Math.sin(t + sl.sway) * 0.015;
+        if (sl.mesh.position.y > 65) { scene.remove(sl.mesh); skyLanterns.splice(i, 1); }
       }
 
-      // Broadcast MQTT
       if (started && client && netConnected && t - lastNetSend > 0.12) {
         lastNetSend = t;
         client.publish(`axat-prinsu-ny2027/${roomCode}/pos/${myRole}`, JSON.stringify({
-          role: myRole, x: me.position.x, y: me.position.y, z: me.position.z,
-          ry: me.rotation.y, mode: me.userData.mode
+          role: myRole, x: me.position.x, y: me.position.y, z: me.position.z, ry: me.rotation.y, mode: me.userData.mode
         }));
       }
 
-      // Camera
-      const camDist = 9.5;
+      drawMinimap(me, pa);
+
+      const camDist = ridingBoat ? 12.5 : 9.5;
       camera.position.lerp(new THREE.Vector3(
         me.position.x + Math.sin(camYaw) * Math.cos(camPitch) * camDist,
-        me.position.y + 2.4 + Math.sin(camPitch) * camDist,
+        me.position.y + 2.5 + Math.sin(camPitch) * camDist,
         me.position.z + Math.cos(camYaw) * Math.cos(camPitch) * camDist
       ), 0.12);
       camera.lookAt(me.position.x, me.position.y + 1.5, me.position.z);
