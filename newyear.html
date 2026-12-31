@@ -3,35 +3,44 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>🎆 New Year 2027 Open-World Island Party | Axat ♥ Prinsuji</title>
+  <title>🎆 HDR 3D New Year 2027 Island Party | Axat ♥ Prinsuji</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,800;1,600&display=swap" rel="stylesheet" />
+
+  <!-- Three.js r128 + HDR Post-Processing (UnrealBloomPass) -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
   <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
+
   <style>
     :root {
       --pink: #ff4b8b;
       --gold: #ffd166;
-      --glass: rgba(16, 8, 28, 0.78);
-      --border: rgba(255, 130, 180, 0.38);
+      --glass: rgba(14, 6, 26, 0.78);
+      --border: rgba(255, 130, 180, 0.4);
     }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-    html, body { width: 100%; height: 100%; overflow: hidden; background: #070312; color: #fff; font-family: 'Outfit', sans-serif; user-select: none; }
+    html, body { width: 100%; height: 100%; overflow: hidden; background: #05020d; color: #fff; font-family: 'Outfit', sans-serif; user-select: none; }
     #worldCanvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; touch-action: none; }
 
-    /* Lobby Overlay */
+    /* Lobby */
     .lobby-overlay {
       position: fixed; inset: 0; z-index: 50;
-      background: radial-gradient(circle at 50% 35%, rgba(45, 14, 65, 0.94) 0%, rgba(8, 3, 18, 0.98) 100%);
+      background: radial-gradient(circle at 50% 35%, rgba(48, 14, 70, 0.94) 0%, rgba(6, 2, 16, 0.99) 100%);
       display: flex; align-items: center; justify-content: center; padding: 18px;
       transition: opacity 0.5s ease, visibility 0.5s ease;
     }
     .lobby-overlay.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
     .lobby-card {
-      width: 100%; max-width: 440px; background: rgba(24, 10, 38, 0.9);
+      width: 100%; max-width: 440px; background: rgba(22, 8, 36, 0.92);
       border: 1.5px solid var(--border); border-radius: 26px; padding: 26px 20px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7), 0 0 35px rgba(255, 75, 139, 0.2);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75), 0 0 40px rgba(255, 75, 139, 0.25);
       text-align: center;
     }
     .lobby-title {
@@ -39,25 +48,25 @@
       background: linear-gradient(135deg, #fff, #ff85b3, #ffd166);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
-    .lobby-sub { font-size: 0.9rem; color: rgba(255, 230, 242, 0.78); margin-bottom: 18px; line-height: 1.45; }
+    .lobby-sub { font-size: 0.9rem; color: rgba(255, 230, 242, 0.8); margin-bottom: 18px; line-height: 1.45; }
     .role-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
     .role-btn {
       background: rgba(255, 255, 255, 0.06); border: 1.5px solid rgba(255, 255, 255, 0.16);
       border-radius: 16px; padding: 12px 8px; color: #fff; cursor: pointer; font-weight: 700; transition: all 0.2s;
     }
     .role-btn.selected {
-      background: linear-gradient(135deg, rgba(255, 75, 139, 0.35), rgba(140, 25, 90, 0.45));
-      border-color: var(--pink); box-shadow: 0 0 20px rgba(255, 75, 139, 0.35);
+      background: linear-gradient(135deg, rgba(255, 75, 139, 0.35), rgba(140, 25, 90, 0.48));
+      border-color: var(--pink); box-shadow: 0 0 22px rgba(255, 75, 139, 0.4);
     }
     .room-input {
-      width: 100%; background: rgba(10, 4, 18, 0.8); border: 1.5px solid var(--border);
+      width: 100%; background: rgba(10, 4, 18, 0.82); border: 1.5px solid var(--border);
       border-radius: 14px; padding: 11px 14px; color: #fff; font-size: 1rem; font-weight: 700;
       text-align: center; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 14px; outline: none;
     }
     .enter-btn {
       width: 100%; background: linear-gradient(135deg, #ff4b8b, #e11d48); color: #fff; border: none;
       border-radius: 9999px; padding: 14px; font-size: 1.02rem; font-weight: 800; cursor: pointer;
-      box-shadow: 0 10px 28px rgba(255, 75, 139, 0.45);
+      box-shadow: 0 10px 30px rgba(255, 75, 139, 0.48);
     }
     .wa-invite {
       display: inline-flex; align-items: center; justify-content: center; gap: 7px; width: 100%;
@@ -67,82 +76,80 @@
 
     /* In-Game HUD */
     .hud-top {
-      position: fixed; top: 12px; left: 12px; right: 12px; z-index: 20;
-      display: flex; justify-content: space-between; align-items: center; gap: 8px; pointer-events: none;
+      position: fixed; top: 10px; left: 10px; right: 10px; z-index: 20;
+      display: flex; justify-content: space-between; align-items: center; gap: 6px; pointer-events: none;
     }
     .hud-pill {
       pointer-events: auto; background: var(--glass); backdrop-filter: blur(12px);
-      border: 1px solid var(--border); border-radius: 9999px; padding: 7px 13px;
-      font-size: 0.78rem; font-weight: 700; color: #fff; display: inline-flex; align-items: center; gap: 6px;
+      border: 1px solid var(--border); border-radius: 9999px; padding: 6px 12px;
+      font-size: 0.76rem; font-weight: 700; color: #fff; display: inline-flex; align-items: center; gap: 5px;
       cursor: pointer; text-decoration: none;
     }
     .dot { width: 8px; height: 8px; border-radius: 50%; background: #f59e0b; }
     .dot.on { background: #22c55e; box-shadow: 0 0 8px #22c55e; }
 
-    /* Zone Teleport Strip */
+    /* Zone Strip */
     .zone-strip {
-      position: fixed; top: 54px; left: 50%; transform: translateX(-50%); z-index: 20;
-      display: flex; gap: 6px; overflow-x: auto; max-width: 96vw; padding: 4px;
-      scrollbar-width: none;
+      position: fixed; top: 48px; left: 50%; transform: translateX(-50%); z-index: 20;
+      display: flex; gap: 6px; overflow-x: auto; max-width: 96vw; padding: 4px; scrollbar-width: none;
     }
     .zone-strip::-webkit-scrollbar { display: none; }
     .zone-chip {
       flex-shrink: 0; background: var(--glass); backdrop-filter: blur(10px);
       border: 1px solid rgba(255, 255, 255, 0.16); color: #ffe4f0; border-radius: 9999px;
-      padding: 5px 11px; font-size: 0.74rem; font-weight: 600; cursor: pointer;
+      padding: 5px 11px; font-size: 0.73rem; font-weight: 600; cursor: pointer;
     }
     .zone-chip:hover { border-color: var(--pink); background: rgba(255, 75, 139, 0.25); }
 
-    /* Context Action Pill (Center Bottom - just like reference video!) */
+    /* Context Action Pill */
     .action-pill-wrap {
-      position: fixed; bottom: 88px; left: 50%; transform: translateX(-50%); z-index: 22;
-      display: flex; flex-direction: column; align-items: center; gap: 8px; pointer-events: none;
+      position: fixed; bottom: 86px; left: 50%; transform: translateX(-50%); z-index: 22;
+      display: flex; gap: 8px; align-items: center; pointer-events: none;
     }
     .pink-action-pill {
       pointer-events: auto; background: linear-gradient(135deg, #ff7eb3, #ff4b8b);
-      color: #fff; border: 1.5px solid rgba(255, 255, 255, 0.65); border-radius: 9999px;
-      padding: 10px 22px; font-size: 0.9rem; font-weight: 800; cursor: pointer;
-      box-shadow: 0 8px 25px rgba(255, 75, 139, 0.55); transition: transform 0.2s;
+      color: #fff; border: 1.5px solid rgba(255, 255, 255, 0.7); border-radius: 9999px;
+      padding: 10px 20px; font-size: 0.88rem; font-weight: 800; cursor: pointer;
+      box-shadow: 0 8px 25px rgba(255, 75, 139, 0.6); transition: transform 0.2s; white-space: nowrap;
     }
     .pink-action-pill:active { transform: scale(0.95); }
 
-    /* Virtual Joystick (Bottom Left) */
+    /* Virtual Joystick */
     .joystick-zone {
-      position: fixed; bottom: 22px; left: 20px; width: 106px; height: 106px; z-index: 25;
+      position: fixed; bottom: 20px; left: 16px; width: 104px; height: 104px; z-index: 25;
       border-radius: 50%; background: rgba(255, 255, 255, 0.08);
-      border: 1.5px solid rgba(255, 130, 180, 0.35); backdrop-filter: blur(6px);
+      border: 1.5px solid rgba(255, 130, 180, 0.4); backdrop-filter: blur(6px);
       touch-action: none; display: flex; align-items: center; justify-content: center;
     }
     .joystick-knob {
       width: 44px; height: 44px; border-radius: 50%;
       background: linear-gradient(135deg, #ff85b3, #ff4b8b);
-      box-shadow: 0 4px 16px rgba(255, 75, 139, 0.55);
-      pointer-events: none; transform: translate(0px, 0px);
+      box-shadow: 0 4px 16px rgba(255, 75, 139, 0.55); pointer-events: none;
     }
 
-    /* Bottom Right Emote / Together Controls */
+    /* Right Controls Dock */
     .right-dock {
-      position: fixed; bottom: 22px; right: 16px; z-index: 25;
-      display: flex; flex-direction: column; align-items: flex-end; gap: 8px;
+      position: fixed; bottom: 20px; right: 14px; z-index: 25;
+      display: flex; flex-direction: column; align-items: flex-end; gap: 7px;
     }
     .emote-row { display: flex; gap: 6px; }
     .emote-btn {
-      width: 42px; height: 42px; border-radius: 50%; background: var(--glass);
-      border: 1px solid var(--border); font-size: 1.25rem; cursor: pointer;
+      width: 40px; height: 40px; border-radius: 50%; background: var(--glass);
+      border: 1px solid var(--border); font-size: 1.2rem; cursor: pointer;
       display: flex; align-items: center; justify-content: center;
     }
+    .emote-btn:active { transform: scale(0.9); }
 
-    /* Toast */
     .toast {
-      position: fixed; top: 96px; left: 50%; transform: translateX(-50%); z-index: 40;
+      position: fixed; top: 92px; left: 50%; transform: translateX(-50%); z-index: 40;
       background: linear-gradient(135deg, #ff4b8b, #9d174d); color: #fff;
       padding: 8px 18px; border-radius: 9999px; font-weight: 700; font-size: 0.84rem;
       opacity: 0; pointer-events: none; transition: opacity 0.3s; white-space: nowrap;
-      box-shadow: 0 8px 24px rgba(255, 75, 139, 0.45);
+      box-shadow: 0 8px 24px rgba(255, 75, 139, 0.5);
     }
     .toast.show { opacity: 1; }
 
-    /* Love Letter / New Year 2027 Modal */
+    /* Modal */
     .modal-overlay {
       position: fixed; inset: 0; z-index: 60; background: rgba(6, 2, 14, 0.86);
       backdrop-filter: blur(12px); display: none; align-items: center; justify-content: center; padding: 20px;
@@ -151,7 +158,7 @@
     .modal-card {
       max-width: 460px; width: 100%; background: linear-gradient(135deg, #270c38, #140520);
       border: 2px solid var(--gold); border-radius: 26px; padding: 26px 22px; text-align: center;
-      box-shadow: 0 20px 60px rgba(255, 209, 102, 0.3);
+      box-shadow: 0 20px 60px rgba(255, 209, 102, 0.32);
     }
     .modal-card h2 { font-family: 'Playfair Display', serif; color: var(--gold); font-size: 1.65rem; margin-bottom: 12px; }
     .modal-card p { font-size: 0.98rem; line-height: 1.7; color: #ffeaf3; margin-bottom: 18px; }
@@ -164,47 +171,52 @@
   <!-- Lobby -->
   <div class="lobby-overlay" id="lobbyOverlay">
     <div class="lobby-card">
-      <h1 class="lobby-title">🎆 New Year 2027 Island</h1>
+      <h1 class="lobby-title">🎆 HDR New Year 2027 Island</h1>
       <p class="lobby-sub">
-        HDR Open-World 3D New Year Party! Dono apne-apne phone se ek saath ghumo, cinema dekho, swing karo, dance karo &amp; 2027 fireworks launch karo! 💖🥂
+        Ultra-Clear HDR Bloom Graphics, Soft Shadows, Sky Rockets, Heart Firecrackers, Boat Cruise, Sky Lanterns, Cake Cutting &amp; Live 2-Phone Multiplayer! 💖🥂
       </p>
       <div class="role-grid">
         <button class="role-btn selected" id="btnAxat" onclick="pickRole('Axat')">👑 Main Axat Hoon</button>
         <button class="role-btn" id="btnPrinsu" onclick="pickRole('Prinsuji')">👸 Main Prinsuji Hoon</button>
       </div>
       <input type="text" class="room-input" id="roomInput" value="NEWYEAR2027" maxlength="14" />
-      <button class="enter-btn" id="enterWorldBtn">Enter 3D New Year Party 🎆</button>
+      <button class="enter-btn" id="enterWorldBtn">Enter HDR 3D Party 🎆</button>
       <a class="wa-invite" id="lobbyWaInvite" target="_blank" href="#">💬 Wifiji Ko 2027 Party Invite Bhejein</a>
     </div>
   </div>
 
-  <!-- In-Game HUD -->
+  <!-- HUD -->
   <div class="hud-top">
     <div class="hud-pill">
       <span class="dot" id="netDot"></span>
       <span id="netText">Connecting...</span>
     </div>
-    <div style="display:flex; gap:6px;">
-      <button class="hud-pill" id="holdHandsBtn" onclick="toggleHoldHands()">🤝 Walk Together: ON</button>
+    <div style="display:flex; gap:5px; flex-wrap:wrap; justify-content:flex-end;">
+      <button class="hud-pill" id="holdHandsBtn" onclick="toggleHoldHands()">🤝 Together: ON</button>
+      <button class="hud-pill" id="sprintBtn" onclick="toggleSprint()">🏃 Walk</button>
       <button class="hud-pill" id="musicBtn">🔊 Music</button>
     </div>
   </div>
 
   <div class="zone-strip">
-    <button class="zone-chip" onclick="teleportTo(0, 26)">🌉 Welcome Pier</button>
-    <button class="zone-chip" onclick="teleportTo(-18, 8)">🎬 Beach Cinema</button>
+    <button class="zone-chip" onclick="teleportTo(0, 28)">🌉 Pier</button>
+    <button class="zone-chip" onclick="teleportTo(6, 40)">⛵ Boat Cruise</button>
+    <button class="zone-chip" onclick="teleportTo(-18, 8)">🎬 Cinema</button>
     <button class="zone-chip" onclick="teleportTo(18, 10)">🪑 Swing</button>
-    <button class="zone-chip" onclick="teleportTo(-18, -14)">🖼️ Our Gallery</button>
-    <button class="zone-chip" onclick="teleportTo(17, -14)">💃 Dance Floor</button>
+    <button class="zone-chip" onclick="teleportTo(-18, -14)">🖼️ Gallery</button>
+    <button class="zone-chip" onclick="teleportTo(17, -14)">💃 Disco</button>
     <button class="zone-chip" onclick="teleportTo(0, -28)">🎡 Ferris Wheel</button>
-    <button class="zone-chip" onclick="teleportTo(0, -4)">🎆 2027 Center</button>
+    <button class="zone-chip" onclick="teleportTo(0, 2)">🎂 2027 Cake &amp; Crackers</button>
   </div>
 
   <div class="toast" id="toast">🎆 Happy New Year 2027!</div>
 
   <div class="action-pill-wrap">
     <button class="pink-action-pill" id="contextActionBtn" onclick="triggerContextAction()">
-      🎆 Launch 2027 Fireworks!
+      🧨 Firecracker Show!
+    </button>
+    <button class="pink-action-pill" style="background:linear-gradient(135deg,#ffb703,#fb8500); padding:10px 15px;" onclick="releaseSkyLantern(true)" title="Release Wish Lantern">
+      🏮 Wish Lantern
     </button>
   </div>
 
@@ -216,12 +228,13 @@
     <div class="emote-row">
       <button class="emote-btn" onclick="sendEmote('💋', 'sent a New Year kiss!')" title="Kiss">💋</button>
       <button class="emote-btn" onclick="sendEmote('🫂', 'gave a tight hug!')" title="Hug">🫂</button>
-      <button class="emote-btn" onclick="sendEmote('🎆', 'celebrates 2027!')" title="Fireworks">🎆</button>
+      <button class="emote-btn" onclick="sendEmote('🧨', 'lit mega firecrackers!')" title="Crackers">🧨</button>
+      <button class="emote-btn" onclick="snapSelfie()" title="3D Selfie">📸</button>
     </div>
     <button class="hud-pill" onclick="openLetterModal()">💌 2027 Love Letter</button>
   </div>
 
-  <!-- 2027 Love Letter Modal -->
+  <!-- Letter Modal -->
   <div class="modal-overlay" id="letterModal">
     <div class="modal-card">
       <h2>🥂 Happy New Year 2027, Prinsuji! 💖</h2>
@@ -231,7 +244,7 @@
         I loveeeeee youuuuu sooooo muchhhhh meri cutest wifiji! 🫂💋🌹
       </p>
       <a class="wa-invite" target="_blank"
-         href="https://api.whatsapp.com/send?phone=919723690712&text=Happy%20New%20Year%202027%20Axat%20ji!%20%F0%9F%8E%86%F0%9F%A5%B0%F0%9F%92%96%20Hamari%203D%20New%20Year%20Island%20Party%20bhot%20amazing%20hai!%20I%20love%20you%20to%20infinity!%20%F0%9F%AB%82%F0%9F%92%8B%F0%9F%8C%B9">
+         href="https://api.whatsapp.com/send?phone=919723690712&text=Happy%20New%20Year%202027%20Axat%20ji!%20%F0%9F%8E%86%F0%9F%A5%B0%F0%9F%92%96%20HDR%203D%20New%20Year%20Island%20Party%20aur%20firecrackers%20bhot%20amazing%20hai!%20I%20love%20you%20to%20infinity!%20%F0%9F%AB%82%F0%9F%92%8B%F0%9F%8C%B9">
         💬 Reply Axat on WhatsApp
       </a>
       <button class="hud-pill" style="margin-top:12px; padding:9px 20px;" onclick="closeLetterModal()">Back to 3D Party ✨</button>
@@ -251,376 +264,340 @@
     ];
 
     /* ======================================================================
-       1. PROCEDURAL PBR TEXTURES (Sand, Wood, Grass, Water Normal, Neon)
+       1. WEB AUDIO API: FIRECRACKER BOOM & CRACKLE SYNTHESIZER
        ====================================================================== */
-    function makeCanvasTex(size, drawFn, repeatX = 1, repeatY = 1) {
+    let sfxCtx = null;
+    function playFirecrackerBoom() {
+      try {
+        if (!sfxCtx) sfxCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (sfxCtx.state === 'suspended') sfxCtx.resume();
+        const now = sfxCtx.currentTime;
+        // Deep bass thump
+        const osc = sfxCtx.createOscillator();
+        const og = sfxCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(140, now);
+        osc.frequency.exponentialRampToValueAtTime(32, now + 0.35);
+        og.gain.setValueAtTime(0.32, now);
+        og.gain.exponentialRampToValueAtTime(0.001, now + 0.4);
+        osc.connect(og); og.connect(sfxCtx.destination);
+        osc.start(now); osc.stop(now + 0.4);
+
+        // Crackle noise burst
+        const bufSize = sfxCtx.sampleRate * 0.45;
+        const buf = sfxCtx.createBuffer(1, bufSize, sfxCtx.sampleRate);
+        const data = buf.getChannelData(0);
+        for (let i = 0; i < bufSize; i++) data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufSize * 0.25));
+        const noise = sfxCtx.createBufferSource();
+        noise.buffer = buf;
+        const ng = sfxCtx.createGain();
+        ng.gain.setValueAtTime(0.18, now);
+        noise.connect(ng); ng.connect(sfxCtx.destination);
+        noise.start(now);
+      } catch (e) {}
+    }
+
+    /* ======================================================================
+       2. PROCEDURAL CRISP PBR TEXTURES (512x512)
+       ====================================================================== */
+    function makeCanvasTex(size, drawFn, rx = 1, ry = 1) {
       const c = document.createElement('canvas');
       c.width = c.height = size;
       drawFn(c.getContext('2d'), size);
       const tex = new THREE.CanvasTexture(c);
       tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
-      tex.repeat.set(repeatX, repeatY);
+      tex.repeat.set(rx, ry);
       tex.encoding = THREE.sRGBEncoding;
+      tex.anisotropy = 8;
       return tex;
     }
 
     function makeSignTexture(title, subtitle, bgCol = '#1b0726', accent = '#ffd166') {
       const c = document.createElement('canvas');
-      c.width = 512; c.height = 192;
+      c.width = 1024; c.height = 384;
       const ctx = c.getContext('2d');
-      ctx.fillStyle = bgCol;
-      ctx.fillRect(0, 0, 512, 192);
-      ctx.strokeStyle = accent;
-      ctx.lineWidth = 6;
-      ctx.strokeRect(8, 8, 496, 176);
-      ctx.fillStyle = '#fff';
-      ctx.font = 'bold 40px Outfit, sans-serif';
-      ctx.textAlign = 'center';
-      ctx.shadowColor = accent; ctx.shadowBlur = 14;
-      ctx.fillText(title, 256, 86);
-      ctx.fillStyle = accent;
-      ctx.font = 'bold 28px Outfit, sans-serif';
-      ctx.fillText(subtitle, 256, 138);
+      ctx.fillStyle = bgCol; ctx.fillRect(0, 0, 1024, 384);
+      ctx.strokeStyle = accent; ctx.lineWidth = 10; ctx.strokeRect(14, 14, 996, 356);
+      ctx.fillStyle = '#ffffff'; ctx.font = 'bold 84px Outfit, sans-serif'; ctx.textAlign = 'center';
+      ctx.shadowColor = accent; ctx.shadowBlur = 24;
+      ctx.fillText(title, 512, 175);
+      ctx.fillStyle = accent; ctx.font = 'bold 54px Outfit, sans-serif';
+      ctx.fillText(subtitle, 512, 275);
       const t = new THREE.CanvasTexture(c);
       t.encoding = THREE.sRGBEncoding;
       return t;
     }
 
     /* ======================================================================
-       2. HDR SCENE, RENDERER, SHADOWS & ENVIRONMENT
+       3. HDR RENDERER + UNREAL BLOOM POST-PROCESSING + SOFT SHADOWS
        ====================================================================== */
     const canvas = document.getElementById('worldCanvas');
-    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: true });
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.25;
+    renderer.toneMappingExposure = 1.28;
     renderer.outputEncoding = THREE.sRGBEncoding;
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x090518);
-    scene.fog = new THREE.FogExp2(0x0e0722, 0.0085);
+    scene.background = new THREE.Color(0x060312);
+    scene.fog = new THREE.FogExp2(0x0b0520, 0.0068);
 
-    const camera = new THREE.PerspectiveCamera(54, window.innerWidth / window.innerHeight, 0.2, 300);
+    const camera = new THREE.PerspectiveCamera(54, window.innerWidth / window.innerHeight, 0.2, 340);
 
-    // HDR Lighting Setup
-    const hemiLight = new THREE.HemisphereLight(0x8fa8ff, 0x3b1f2b, 0.85);
-    scene.add(hemiLight);
+    // HDR UnrealBloomPostProcessing
+    let composer = null;
+    if (typeof THREE.EffectComposer === 'function' && typeof THREE.UnrealBloomPass === 'function') {
+      composer = new THREE.EffectComposer(renderer);
+      composer.addPass(new THREE.RenderPass(scene, camera));
+      const bloomPass = new THREE.UnrealBloomPass(
+        new THREE.Vector2(window.innerWidth, window.innerHeight),
+        0.55, // strength (crisp glow without washing out text)
+        0.45, // radius
+        0.72  // threshold
+      );
+      composer.addPass(bloomPass);
+    }
 
-    const moonLight = new THREE.DirectionalLight(0xdbeafe, 1.55);
-    moonLight.position.set(28, 42, -25);
+    // Lighting
+    scene.add(new THREE.HemisphereLight(0x9bb8ff, 0x3b1f2b, 0.92));
+    const moonLight = new THREE.DirectionalLight(0xe0ecff, 1.7);
+    moonLight.position.set(32, 46, -28);
     moonLight.castShadow = true;
     moonLight.shadow.mapSize.width = 2048;
     moonLight.shadow.mapSize.height = 2048;
-    moonLight.shadow.camera.near = 5;
-    moonLight.shadow.camera.far = 140;
-    const d = 48;
+    moonLight.shadow.camera.near = 5; moonLight.shadow.camera.far = 150;
+    const d = 52;
     moonLight.shadow.camera.left = -d; moonLight.shadow.camera.right = d;
     moonLight.shadow.camera.top = d; moonLight.shadow.camera.bottom = -d;
-    moonLight.shadow.bias = -0.0005;
+    moonLight.shadow.bias = -0.0004;
     scene.add(moonLight);
 
-    // Starry Sky & Glowing Moon
+    // Sky Stars + Moon + Halo
     const starGeo = new THREE.BufferGeometry();
-    const starPos = new Float32Array(1200 * 3);
-    for (let i = 0; i < 1200 * 3; i += 3) {
-      const r = 120 + Math.random() * 60;
-      const th = Math.random() * Math.PI * 2;
-      const ph = Math.random() * Math.PI * 0.48;
+    const starPos = new Float32Array(1800 * 3);
+    for (let i = 0; i < 1800 * 3; i += 3) {
+      const r = 130 + Math.random() * 70, th = Math.random() * Math.PI * 2, ph = Math.random() * Math.PI * 0.48;
       starPos[i] = r * Math.sin(ph) * Math.cos(th);
-      starPos[i+1] = r * Math.cos(ph) + 10;
+      starPos[i+1] = r * Math.cos(ph) + 12;
       starPos[i+2] = r * Math.sin(ph) * Math.sin(th);
     }
     starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
-    scene.add(new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0xfff5e4, size: 0.7, transparent: true, opacity: 0.85 })));
+    scene.add(new THREE.Points(starGeo, new THREE.PointsMaterial({ color: 0xfff7e6, size: 0.65, transparent: true, opacity: 0.9 })));
 
-    const moonMesh = new THREE.Mesh(
-      new THREE.SphereGeometry(6.5, 32, 32),
-      new THREE.MeshBasicMaterial({ color: 0xfff3d6 })
-    );
-    moonMesh.position.set(42, 48, -85);
+    const moonMesh = new THREE.Mesh(new THREE.SphereGeometry(7, 32, 32), new THREE.MeshBasicMaterial({ color: 0xfff5dc }));
+    moonMesh.position.set(44, 50, -90);
     scene.add(moonMesh);
 
-    // Ocean Water (Animated Specular Ripples)
-    const oceanGeo = new THREE.PlaneGeometry(360, 360, 64, 64);
+    // Shimmering Ocean with wave vertices
+    const oceanGeo = new THREE.PlaneGeometry(380, 380, 72, 72);
     oceanGeo.rotateX(-Math.PI / 2);
-    const oceanMat = new THREE.MeshStandardMaterial({
-      color: 0x0b2545, metalness: 0.82, roughness: 0.18
-    });
+    const oceanMat = new THREE.MeshStandardMaterial({ color: 0x0a2548, metalness: 0.88, roughness: 0.14 });
     const ocean = new THREE.Mesh(oceanGeo, oceanMat);
-    ocean.position.y = -0.8;
-    ocean.receiveShadow = true;
+    ocean.position.y = -0.8; ocean.receiveShadow = true;
     scene.add(ocean);
 
-    // Sand Beach Island + Lush Center Lawn (with Procedural Textures)
-    const sandTex = makeCanvasTex(256, (ctx, s) => {
-      ctx.fillStyle = '#d8b894'; ctx.fillRect(0, 0, s, s);
-      for (let i = 0; i < 4000; i++) {
-        ctx.fillStyle = Math.random() > 0.5 ? 'rgba(255,245,225,0.2)' : 'rgba(140,100,65,0.18)';
+    // Island Textures
+    const sandTex = makeCanvasTex(512, (ctx, s) => {
+      ctx.fillStyle = '#dec09a'; ctx.fillRect(0, 0, s, s);
+      for (let i = 0; i < 14000; i++) {
+        ctx.fillStyle = Math.random() > 0.5 ? 'rgba(255,248,230,0.22)' : 'rgba(130,90,55,0.16)';
         ctx.fillRect(Math.random()*s, Math.random()*s, 2, 2);
       }
-    }, 10, 10);
-
-    const grassTex = makeCanvasTex(256, (ctx, s) => {
+    }, 12, 12);
+    const grassTex = makeCanvasTex(512, (ctx, s) => {
       ctx.fillStyle = '#1b4332'; ctx.fillRect(0, 0, s, s);
-      for (let i = 0; i < 4500; i++) {
-        ctx.fillStyle = Math.random() > 0.5 ? 'rgba(64,145,108,0.25)' : 'rgba(8,28,21,0.25)';
+      for (let i = 0; i < 15000; i++) {
+        ctx.fillStyle = Math.random() > 0.5 ? 'rgba(72,165,118,0.24)' : 'rgba(10,32,22,0.24)';
         ctx.fillRect(Math.random()*s, Math.random()*s, 3, 3);
       }
-    }, 8, 8);
-
-    const woodTex = makeCanvasTex(256, (ctx, s) => {
+    }, 10, 10);
+    const woodTex = makeCanvasTex(512, (ctx, s) => {
       ctx.fillStyle = '#7f4f24'; ctx.fillRect(0, 0, s, s);
       for (let y = 0; y < s; y += 32) {
         ctx.fillStyle = y % 64 === 0 ? '#6f4518' : '#8b5a2b';
         ctx.fillRect(0, y, s, 30);
-        ctx.fillStyle = '#3d220a';
-        ctx.fillRect(0, y + 30, s, 2);
+        ctx.fillStyle = '#3d220a'; ctx.fillRect(0, y + 30, s, 2);
       }
-    }, 2, 6);
+    }, 2, 8);
 
     const islandBeach = new THREE.Mesh(
-      new THREE.CylinderGeometry(33, 36, 1.4, 64),
-      new THREE.MeshStandardMaterial({ map: sandTex, roughness: 0.9, metalness: 0.05 })
+      new THREE.CylinderGeometry(35, 38, 1.4, 72),
+      new THREE.MeshStandardMaterial({ map: sandTex, roughness: 0.88, metalness: 0.04 })
     );
-    islandBeach.position.y = -0.5;
-    islandBeach.receiveShadow = true;
+    islandBeach.position.y = -0.5; islandBeach.receiveShadow = true;
     scene.add(islandBeach);
 
     const islandLawn = new THREE.Mesh(
-      new THREE.CylinderGeometry(23, 24, 0.3, 64),
-      new THREE.MeshStandardMaterial({ map: grassTex, roughness: 0.85 })
+      new THREE.CylinderGeometry(24, 25, 0.32, 72),
+      new THREE.MeshStandardMaterial({ map: grassTex, roughness: 0.82 })
     );
-    islandLawn.position.y = 0.2;
-    islandLawn.receiveShadow = true;
+    islandLawn.position.y = 0.2; islandLawn.receiveShadow = true;
     scene.add(islandLawn);
 
     /* ======================================================================
-       3. BUILD ALL 7 INTERACTIVE NEW YEAR 2027 PARTY ZONES
+       4. ALL ISLAND ZONES + NEW BOAT CRUISE + 2027 CAKE + CRACKERS
        ====================================================================== */
-    // Helper: Glowing Lantern
     function addLantern(x, z, col = 0xffb703) {
       const g = new THREE.Group();
       const box = new THREE.Mesh(
-        new THREE.BoxGeometry(0.55, 0.85, 0.55),
-        new THREE.MeshStandardMaterial({ color: col, emissive: col, emissiveIntensity: 1.4, roughness: 0.2 })
+        new THREE.BoxGeometry(0.55, 0.88, 0.55),
+        new THREE.MeshStandardMaterial({ color: col, emissive: col, emissiveIntensity: 1.6, roughness: 0.2 })
       );
-      box.position.y = 0.45;
-      box.castShadow = true;
+      box.position.y = 0.45; box.castShadow = true;
       g.add(box);
-      const pt = new THREE.PointLight(col, 0.9, 9);
-      pt.position.y = 0.8;
-      g.add(pt);
+      const pt = new THREE.PointLight(col, 0.85, 10);
+      pt.position.y = 0.9; g.add(pt);
       g.position.set(x, 0.35, z);
       scene.add(g);
     }
 
-    // Helper: Palm Tree
     function addPalmTree(x, z, scale = 1) {
       const tree = new THREE.Group();
       const trunkMat = new THREE.MeshStandardMaterial({ color: 0x6b4423, roughness: 0.9 });
-      const leafMat = new THREE.MeshStandardMaterial({ color: 0x2d6a4f, roughness: 0.7 });
+      const leafMat = new THREE.MeshStandardMaterial({ color: 0x2d6a4f, roughness: 0.65 });
       for (let i = 0; i < 6; i++) {
         const seg = new THREE.Mesh(new THREE.CylinderGeometry(0.24 - i*0.02, 0.28 - i*0.02, 1.1, 10), trunkMat);
-        seg.position.set(Math.sin(i*0.18)*0.4, 0.55 + i*1.0, 0);
-        seg.rotation.z = -i*0.06;
-        seg.castShadow = true;
+        seg.position.set(Math.sin(i*0.18)*0.4, 0.55 + i*1.0, 0); seg.rotation.z = -i*0.06; seg.castShadow = true;
         tree.add(seg);
       }
       for (let a = 0; a < 7; a++) {
         const ang = (a / 7) * Math.PI * 2;
         const leaf = new THREE.Mesh(new THREE.ConeGeometry(0.55, 3.2, 6), leafMat);
         leaf.position.set(Math.cos(ang)*1.2 + 0.8, 6.2, Math.sin(ang)*1.2);
-        leaf.rotation.z = -Math.PI * 0.36;
-        leaf.rotation.y = -ang;
-        leaf.castShadow = true;
+        leaf.rotation.z = -Math.PI * 0.36; leaf.rotation.y = -ang; leaf.castShadow = true;
         tree.add(leaf);
       }
-      tree.position.set(x, 0.3, z);
-      tree.scale.setScalar(scale);
+      tree.position.set(x, 0.3, z); tree.scale.setScalar(scale);
       scene.add(tree);
     }
+    addPalmTree(-25, 18, 1.1); addPalmTree(25, 16, 1.0);
+    addPalmTree(-27, -6, 1.2); addPalmTree(27, -8, 1.15);
+    addPalmTree(-13, 25, 0.95); addPalmTree(13, 25, 0.95);
 
-    addPalmTree(-24, 18, 1.1);
-    addPalmTree(24, 16, 1.0);
-    addPalmTree(-26, -6, 1.2);
-    addPalmTree(26, -8, 1.15);
-    addPalmTree(-12, 24, 0.95);
-    addPalmTree(12, 24, 0.95);
-
-    // ZONE 1: Welcome Wooden Pier (z = 22 .. 42)
-    const pier = new THREE.Mesh(
-      new THREE.BoxGeometry(5.6, 0.4, 22),
-      new THREE.MeshStandardMaterial({ map: woodTex, roughness: 0.75 })
-    );
-    pier.position.set(0, 0.25, 32);
-    pier.receiveShadow = true;
-    pier.castShadow = true;
+    // ZONE 1: Welcome Pier
+    const pier = new THREE.Mesh(new THREE.BoxGeometry(5.8, 0.4, 24), new THREE.MeshStandardMaterial({ map: woodTex, roughness: 0.72 }));
+    pier.position.set(0, 0.25, 33); pier.receiveShadow = true; pier.castShadow = true;
     scene.add(pier);
 
-    // Welcome Arch
-    const archGroup = new THREE.Group();
     const archPostMat = new THREE.MeshStandardMaterial({ color: 0x5c3a21, roughness: 0.7 });
-    const postL = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.18, 4.5, 12), archPostMat);
-    postL.position.set(-2.6, 2.25, 22); postL.castShadow = true;
-    const postR = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.18, 4.5, 12), archPostMat);
-    postR.position.set(2.6, 2.25, 22); postR.castShadow = true;
+    const postL = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.18, 4.6, 12), archPostMat);
+    postL.position.set(-2.7, 2.3, 22); postL.castShadow = true;
+    const postR = postL.clone(); postR.position.x = 2.7;
     const welcomeSign = new THREE.Mesh(
-      new THREE.BoxGeometry(5.6, 1.9, 0.2),
+      new THREE.BoxGeometry(5.8, 2.0, 0.22),
       new THREE.MeshStandardMaterial({ map: makeSignTexture('Welcome 2027', 'Axat ♥ Prinsuji', '#1e082e', '#ffd166'), emissive: 0x220833 })
     );
-    welcomeSign.position.set(0, 4.4, 22);
-    archGroup.add(postL, postR, welcomeSign);
-    scene.add(archGroup);
-    addLantern(-2.6, 25); addLantern(2.6, 25);
-    addLantern(-2.6, 31); addLantern(2.6, 31);
-    addLantern(-2.6, 37); addLantern(2.6, 37);
+    welcomeSign.position.set(0, 4.5, 22);
+    scene.add(postL, postR, welcomeSign);
+    addLantern(-2.7, 25); addLantern(2.7, 25);
+    addLantern(-2.7, 32); addLantern(2.7, 32);
+    addLantern(-2.7, 39); addLantern(2.7, 39);
 
-    // ZONE 2: Beach Cinema & Campfire (-18, 8)
+    // ZONE 2 (NEW): Glowing Romantic Ocean Boat (docked near pier at x=6, z=42)
+    const boatGroup = new THREE.Group();
+    const hull = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.9, 6.2), new THREE.MeshStandardMaterial({ map: woodTex, roughness: 0.5 }));
+    hull.castShadow = true;
+    const boatRim = new THREE.Mesh(new THREE.BoxGeometry(3.4, 0.2, 6.4), new THREE.MeshStandardMaterial({ color: 0xffd166, emissive: 0xffb703, emissiveIntensity: 0.8 }));
+    boatRim.position.y = 0.5;
+    const boatLight = new THREE.PointLight(0xff85b3, 1.4, 14);
+    boatLight.position.set(0, 2.2, 0);
+    boatGroup.add(hull, boatRim, boatLight);
+    boatGroup.position.set(6.5, -0.3, 42);
+    scene.add(boatGroup);
+
+    // ZONE 3: Beach Cinema (-18, 8)
     const cinemaGroup = new THREE.Group();
-    const screenFrame = new THREE.Mesh(
-      new THREE.BoxGeometry(8.6, 5.2, 0.4),
-      new THREE.MeshStandardMaterial({ color: 0x1a0b24, roughness: 0.5 })
-    );
-    screenFrame.position.set(0, 3.2, 0); screenFrame.castShadow = true;
+    const screenFrame = new THREE.Mesh(new THREE.BoxGeometry(8.8, 5.4, 0.45), new THREE.MeshStandardMaterial({ color: 0x1a0b24, roughness: 0.45 }));
+    screenFrame.position.set(0, 3.3, 0); screenFrame.castShadow = true;
     cinemaGroup.add(screenFrame);
 
-    const galTextures = GAL_SRCS.map(s => {
-      const t = new THREE.TextureLoader().load(s);
-      t.encoding = THREE.sRGBEncoding;
-      return t;
-    });
+    const galTextures = GAL_SRCS.map(s => { const t = new THREE.TextureLoader().load(s); t.encoding = THREE.sRGBEncoding; return t; });
     const cinemaScreenMat = new THREE.MeshBasicMaterial({ map: galTextures[0] });
-    const cinemaScreen = new THREE.Mesh(new THREE.PlaneGeometry(7.8, 4.4), cinemaScreenMat);
-    cinemaScreen.position.set(0, 3.2, 0.22);
+    const cinemaScreen = new THREE.Mesh(new THREE.PlaneGeometry(8.0, 4.5), cinemaScreenMat);
+    cinemaScreen.position.set(0, 3.3, 0.24);
     cinemaGroup.add(cinemaScreen);
 
-    // Campfire in front of cinema
-    const fireLight = new THREE.PointLight(0xff6b2b, 2.5, 16);
+    const fireLight = new THREE.PointLight(0xff6b2b, 2.8, 18);
     fireLight.position.set(0, 1.2, 4.5);
-    cinemaGroup.add(fireLight);
-    const flameMesh = new THREE.Mesh(
-      new THREE.ConeGeometry(0.55, 1.3, 8),
-      new THREE.MeshBasicMaterial({ color: 0xff7b00 })
-    );
-    flameMesh.position.set(0, 0.85, 4.5);
-    cinemaGroup.add(flameMesh);
-
-    cinemaGroup.position.set(-18, 0.35, 8);
-    cinemaGroup.rotation.y = Math.PI * 0.28;
+    const flameMesh = new THREE.Mesh(new THREE.ConeGeometry(0.6, 1.4, 8), new THREE.MeshBasicMaterial({ color: 0xff7b00 }));
+    flameMesh.position.set(0, 0.9, 4.5);
+    cinemaGroup.add(fireLight, flameMesh);
+    cinemaGroup.position.set(-18, 0.35, 8); cinemaGroup.rotation.y = Math.PI * 0.28;
     scene.add(cinemaGroup);
     addLantern(-15, 11); addLantern(-20, 12);
 
-    // ZONE 3: Romantic Beach Swing (18, 10)
+    // ZONE 4: Romantic Swing (18, 10)
     const swingGroup = new THREE.Group();
     const swPostL = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.16, 4.2, 12), archPostMat);
     swPostL.position.set(-2.0, 2.1, 0); swPostL.castShadow = true;
-    const swPostR = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.16, 4.2, 12), archPostMat);
-    swPostR.position.set(2.0, 2.1, 0); swPostR.castShadow = true;
+    const swPostR = swPostL.clone(); swPostR.position.x = 2.0;
     const swTop = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 4.6, 12), archPostMat);
     swTop.rotation.z = Math.PI / 2; swTop.position.set(0, 4.1, 0);
     swingGroup.add(swPostL, swPostR, swTop);
-
     const swingSeatPivot = new THREE.Group();
     swingSeatPivot.position.set(0, 4.0, 0);
-    const seatPlank = new THREE.Mesh(
-      new THREE.BoxGeometry(2.6, 0.18, 0.9),
-      new THREE.MeshStandardMaterial({ color: 0xff85b3, roughness: 0.4 })
-    );
+    const seatPlank = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.18, 0.9), new THREE.MeshStandardMaterial({ color: 0xff85b3, roughness: 0.4 }));
     seatPlank.position.set(0, -2.9, 0); seatPlank.castShadow = true;
     const ropeL = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 2.9, 8), new THREE.MeshBasicMaterial({ color: 0xffd166 }));
     ropeL.position.set(-1.1, -1.45, 0);
     const ropeR = ropeL.clone(); ropeR.position.x = 1.1;
     swingSeatPivot.add(seatPlank, ropeL, ropeR);
     swingGroup.add(swingSeatPivot);
-
-    swingGroup.position.set(18, 0.35, 10);
-    swingGroup.rotation.y = -Math.PI * 0.25;
+    swingGroup.position.set(18, 0.35, 10); swingGroup.rotation.y = -Math.PI * 0.25;
     scene.add(swingGroup);
     addLantern(16, 12, 0xff4b8b); addLantern(20, 12, 0xff4b8b);
 
-    // ZONE 4: "Our Gallery" Pavilion (-18, -14)
+    // ZONE 5: Our Gallery (-18, -14)
     const galGroup = new THREE.Group();
-    const galFloor = new THREE.Mesh(
-      new THREE.CylinderGeometry(6.5, 6.8, 0.3, 32),
-      new THREE.MeshStandardMaterial({ color: 0x3b0a2a, roughness: 0.5 })
-    );
+    const galFloor = new THREE.Mesh(new THREE.CylinderGeometry(6.6, 6.9, 0.3, 32), new THREE.MeshStandardMaterial({ color: 0x3b0a2a, roughness: 0.5 }));
     galFloor.receiveShadow = true;
-    galGroup.add(galFloor);
-
-    const galWall = new THREE.Mesh(
-      new THREE.BoxGeometry(9.6, 4.5, 0.4),
-      new THREE.MeshStandardMaterial({ color: 0x24071d, roughness: 0.6 })
-    );
+    const galWall = new THREE.Mesh(new THREE.BoxGeometry(9.8, 4.6, 0.4), new THREE.MeshStandardMaterial({ color: 0x24071d, roughness: 0.6 }));
     galWall.position.set(0, 2.3, -3.5); galWall.castShadow = true;
-    galGroup.add(galWall);
-
+    galGroup.add(galFloor, galWall);
     for (let i = 0; i < 3; i++) {
-      const pic = new THREE.Mesh(
-        new THREE.PlaneGeometry(2.4, 2.4),
-        new THREE.MeshBasicMaterial({ map: galTextures[i + 1] })
-      );
-      pic.position.set((i - 1) * 3.0, 2.4, -3.28);
+      const pic = new THREE.Mesh(new THREE.PlaneGeometry(2.5, 2.5), new THREE.MeshBasicMaterial({ map: galTextures[i + 1] }));
+      pic.position.set((i - 1) * 3.05, 2.4, -3.28);
       galGroup.add(pic);
     }
-    const galSign = new THREE.Mesh(
-      new THREE.BoxGeometry(4.2, 1.1, 0.2),
-      new THREE.MeshStandardMaterial({ map: makeSignTexture('Our Gallery', '2026 Memories 💖', '#24071d', '#ff85b3') })
-    );
-    galSign.position.set(0, 5.1, -3.4);
+    const galSign = new THREE.Mesh(new THREE.BoxGeometry(4.4, 1.2, 0.2), new THREE.MeshStandardMaterial({ map: makeSignTexture('Our Gallery', '2026 Memories 💖', '#24071d', '#ff85b3') }));
+    galSign.position.set(0, 5.2, -3.4);
     galGroup.add(galSign);
-    galGroup.position.set(-18, 0.35, -14);
-    galGroup.rotation.y = Math.PI * 0.22;
+    galGroup.position.set(-18, 0.35, -14); galGroup.rotation.y = Math.PI * 0.22;
     scene.add(galGroup);
-    addLantern(-15, -11, 0xff85b3);
 
-    // ZONE 5: Neon Disco Dance Floor (17, -14)
+    // ZONE 6: Neon Disco Dance Floor (17, -14)
     const discoGroup = new THREE.Group();
     const discoTiles = [];
     const tileCols = [0xff2e7e, 0x00f5d4, 0xffd166, 0x9b5de5, 0xf15bb5];
     for (let r = -2; r <= 2; r++) {
       for (let c = -2; c <= 2; c++) {
         const col = tileCols[Math.abs(r + c) % tileCols.length];
-        const mat = new THREE.MeshStandardMaterial({ color: col, emissive: col, emissiveIntensity: 0.7, roughness: 0.2 });
+        const mat = new THREE.MeshStandardMaterial({ color: col, emissive: col, emissiveIntensity: 0.85, roughness: 0.15 });
         const tile = new THREE.Mesh(new THREE.BoxGeometry(1.45, 0.18, 1.45), mat);
-        tile.position.set(c * 1.55, 0.1, r * 1.55);
-        tile.receiveShadow = true;
-        discoGroup.add(tile);
-        discoTiles.push(mat);
+        tile.position.set(c * 1.55, 0.1, r * 1.55); tile.receiveShadow = true;
+        discoGroup.add(tile); discoTiles.push(mat);
       }
     }
-    const discoSign = new THREE.Mesh(
-      new THREE.BoxGeometry(5.2, 1.3, 0.2),
-      new THREE.MeshStandardMaterial({ map: makeSignTexture('Dance With Me', 'New Year Party 🎶', '#150624', '#00f5d4') })
-    );
+    const discoSign = new THREE.Mesh(new THREE.BoxGeometry(5.2, 1.3, 0.2), new THREE.MeshStandardMaterial({ map: makeSignTexture('Dance With Me', 'New Year Party 🎶', '#150624', '#00f5d4') }));
     discoSign.position.set(0, 4.2, -4.2);
     discoGroup.add(discoSign);
-    discoGroup.position.set(17, 0.35, -14);
-    discoGroup.rotation.y = -Math.PI * 0.2;
+    discoGroup.position.set(17, 0.35, -14); discoGroup.rotation.y = -Math.PI * 0.2;
     scene.add(discoGroup);
 
-    // ZONE 6: Giant Glowing Ferris Wheel (0, -28)
+    // ZONE 7: Ferris Wheel (0, -28)
     const ferrisGroup = new THREE.Group();
     const wheelPivot = new THREE.Group();
     wheelPivot.position.set(0, 10.5, 0);
-    const rim = new THREE.Mesh(
-      new THREE.TorusGeometry(8.5, 0.22, 16, 64),
-      new THREE.MeshStandardMaterial({ color: 0xff85b3, emissive: 0xff2e7e, emissiveIntensity: 1.0 })
-    );
-    wheelPivot.add(rim);
+    wheelPivot.add(new THREE.Mesh(new THREE.TorusGeometry(8.5, 0.24, 16, 64), new THREE.MeshStandardMaterial({ color: 0xff85b3, emissive: 0xff2e7e, emissiveIntensity: 1.2 })));
     for (let s = 0; s < 8; s++) {
       const a = (s / 8) * Math.PI * 2;
       const spoke = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 17, 8), new THREE.MeshBasicMaterial({ color: 0xffd166 }));
-      spoke.rotation.z = a;
-      wheelPivot.add(spoke);
-      const cabin = new THREE.Mesh(
-        new THREE.BoxGeometry(1.5, 1.5, 1.5),
-        new THREE.MeshStandardMaterial({ color: 0xffd166, emissive: 0xffb703, emissiveIntensity: 0.4 })
-      );
-      cabin.position.set(Math.cos(a)*8.5, Math.sin(a)*8.5, 0);
-      wheelPivot.add(cabin);
+      spoke.rotation.z = a; wheelPivot.add(spoke);
+      const cabin = new THREE.Mesh(new THREE.BoxGeometry(1.5, 1.5, 1.5), new THREE.MeshStandardMaterial({ color: 0xffd166, emissive: 0xffb703, emissiveIntensity: 0.5 }));
+      cabin.position.set(Math.cos(a)*8.5, Math.sin(a)*8.5, 0); wheelPivot.add(cabin);
     }
     const legL = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.3, 12, 10), archPostMat);
     legL.position.set(-3, 5.2, -1.2); legL.rotation.z = -0.25;
@@ -629,150 +606,195 @@
     ferrisGroup.position.set(0, 0.35, -28);
     scene.add(ferrisGroup);
 
-    // ZONE 7: Center "2027" Monument & Glow Path (0, -4)
+    // ZONE 8 (CENTER): "2027" Monument + 2027 Celebration Cake + Ground Chakris & Anars!
     const monument = new THREE.Mesh(
-      new THREE.BoxGeometry(7.6, 2.6, 0.45),
+      new THREE.BoxGeometry(7.8, 2.7, 0.45),
       new THREE.MeshStandardMaterial({ map: makeSignTexture('2027', 'Happy New Year My Love 💖', '#140424', '#ffd166'), emissive: 0x2a0845 })
     );
-    monument.position.set(0, 2.1, -6);
-    monument.castShadow = true;
+    monument.position.set(0, 2.2, -6); monument.castShadow = true;
     scene.add(monument);
-    const centerLight = new THREE.PointLight(0xff4b8b, 1.8, 22);
-    centerLight.position.set(0, 4, -4);
-    scene.add(centerLight);
+
+    // 2027 Cake Table at (0, 0.35, 0)
+    const cakeTable = new THREE.Group();
+    const tbl = new THREE.Mesh(new THREE.CylinderGeometry(1.6, 1.5, 0.9, 24), new THREE.MeshStandardMaterial({ color: 0xfff0f5, roughness: 0.3 }));
+    tbl.position.y = 0.45; tbl.castShadow = true;
+    const cake1 = new THREE.Mesh(new THREE.CylinderGeometry(0.85, 0.85, 0.45, 24), new THREE.MeshStandardMaterial({ color: 0xff4b8b, roughness: 0.4 }));
+    cake1.position.y = 1.12;
+    const cake2 = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.55, 0.38, 24), new THREE.MeshStandardMaterial({ color: 0xffd166, roughness: 0.3 }));
+    cake2.position.y = 1.52;
+    const candle = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.3, 8), new THREE.MeshBasicMaterial({ color: 0xffffff }));
+    candle.position.y = 1.85;
+    const candleFlame = new THREE.Mesh(new THREE.SphereGeometry(0.09, 8, 8), new THREE.MeshBasicMaterial({ color: 0xffaa00 }));
+    candleFlame.position.y = 2.05;
+    cakeTable.add(tbl, cake1, cake2, candle, candleFlame);
+    cakeTable.position.set(0, 0.35, 0);
+    scene.add(cakeTable);
+
+    // Ground Anar Cones (Fountains) at (-5, -3) & (5, -3)
+    const anarPositions = [new THREE.Vector3(-5, 0.35, -3), new THREE.Vector3(5, 0.35, -3)];
+    anarPositions.forEach(p => {
+      const cone = new THREE.Mesh(new THREE.ConeGeometry(0.35, 0.8, 12), new THREE.MeshStandardMaterial({ color: 0xffd166, emissive: 0xff4b8b, emissiveIntensity: 0.5 }));
+      cone.position.copy(p).setY(0.75);
+      scene.add(cone);
+    });
 
     /* ======================================================================
-       4. ENHANCED QUALITY 3D CHARACTERS (Axat & Prinsuji)
+       5. ENHANCED HIGH-QUALITY 3D CHARACTERS
        ====================================================================== */
     function createCharacter(isPrinsu) {
       const char = new THREE.Group();
+      const skinMat = new THREE.MeshStandardMaterial({ color: 0xf4c7a1, roughness: 0.45 });
+      const outfitMat = new THREE.MeshStandardMaterial({ color: isPrinsu ? 0xd91b6b : 0xf8fafc, roughness: 0.38, metalness: 0.12 });
+      const pantsMat = new THREE.MeshStandardMaterial({ color: isPrinsu ? 0xf43f5e : 0x1e293b, roughness: 0.55 });
+      const hairMat = new THREE.MeshStandardMaterial({ color: 0x140d0b, roughness: 0.75 });
+      const trimMat = new THREE.MeshStandardMaterial({ color: 0xffd166, emissive: 0xffb703, emissiveIntensity: 0.35 });
 
-      const skinMat  = new THREE.MeshStandardMaterial({ color: 0xf4c7a1, roughness: 0.5 });
-      const outfitMat = new THREE.MeshStandardMaterial({
-        color: isPrinsu ? 0xbe185d : 0xf8fafc,
-        roughness: 0.45, metalness: 0.1
-      });
-      const pantsMat  = new THREE.MeshStandardMaterial({
-        color: isPrinsu ? 0xf43f5e : 0x1e293b,
-        roughness: 0.6
-      });
-      const hairMat   = new THREE.MeshStandardMaterial({ color: 0x140d0b, roughness: 0.8 });
-      const shoeMat   = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.5 });
-
-      // Torso
-      const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.32, isPrinsu ? 0.48 : 0.34, 0.95, 16), outfitMat);
+      const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.32, isPrinsu ? 0.52 : 0.34, 0.96, 20), outfitMat);
       torso.position.y = 1.25; torso.castShadow = true;
       char.add(torso);
 
-      // Head
-      const head = new THREE.Mesh(new THREE.SphereGeometry(0.34, 24, 24), skinMat);
-      head.position.y = 2.02; head.castShadow = true;
+      // Golden waist belt / collar trim
+      const belt = new THREE.Mesh(new THREE.TorusGeometry(isPrinsu ? 0.38 : 0.33, 0.035, 10, 24), trimMat);
+      belt.rotation.x = Math.PI / 2; belt.position.y = 1.05;
+      char.add(belt);
+
+      const head = new THREE.Mesh(new THREE.SphereGeometry(0.35, 28, 28), skinMat);
+      head.position.y = 2.04; head.castShadow = true;
       char.add(head);
 
-      // Eyes
+      // Expressive Eyes with White Specular Highlight
       const eyeMat = new THREE.MeshBasicMaterial({ color: 0x111111 });
-      const eyeL = new THREE.Mesh(new THREE.SphereGeometry(0.045, 10, 10), eyeMat);
-      eyeL.position.set(-0.11, 2.04, 0.29);
-      const eyeR = eyeL.clone(); eyeR.position.x = 0.11;
-      char.add(eyeL, eyeR);
+      const specMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+      [-0.11, 0.11].forEach(ex => {
+        const eye = new THREE.Mesh(new THREE.SphereGeometry(0.05, 12, 12), eyeMat);
+        eye.position.set(ex, 2.06, 0.30);
+        const spec = new THREE.Mesh(new THREE.SphereGeometry(0.018, 8, 8), specMat);
+        spec.position.set(ex + 0.015, 2.08, 0.34);
+        char.add(eye, spec);
+      });
 
-      // Hair
-      const hairTop = new THREE.Mesh(new THREE.SphereGeometry(0.36, 20, 20, 0, Math.PI*2, 0, Math.PI*0.58), hairMat);
-      hairTop.position.set(0, 2.05, -0.02);
+      const hairTop = new THREE.Mesh(new THREE.SphereGeometry(0.37, 24, 24, 0, Math.PI*2, 0, Math.PI*0.58), hairMat);
+      hairTop.position.set(0, 2.07, -0.02);
       char.add(hairTop);
       if (isPrinsu) {
-        const backHair = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.34, 0.75, 14), hairMat);
+        const backHair = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.36, 0.8, 16), hairMat);
         backHair.position.set(0, 1.72, -0.18);
-        char.add(backHair);
-        // Cute flower clip
-        const flower = new THREE.Mesh(new THREE.SphereGeometry(0.08, 10, 10), new THREE.MeshBasicMaterial({ color: 0xffd166 }));
-        flower.position.set(0.26, 2.22, 0.12);
-        char.add(flower);
+        const flower = new THREE.Mesh(new THREE.SphereGeometry(0.085, 12, 12), new THREE.MeshBasicMaterial({ color: 0xffd166 }));
+        flower.position.set(0.27, 2.24, 0.12);
+        char.add(backHair, flower);
       }
 
-      // Arms
-      const armL = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.08, 0.7, 10), outfitMat);
+      const armL = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.08, 0.72, 12), outfitMat);
       armL.position.set(-0.42, 1.25, 0); armL.castShadow = true;
       const armR = armL.clone(); armR.position.x = 0.42;
       char.add(armL, armR);
 
-      // Legs
-      const legL = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.09, 0.78, 10), pantsMat);
+      const legL = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.09, 0.78, 12), pantsMat);
       legL.position.set(-0.16, 0.42, 0); legL.castShadow = true;
       const legR = legL.clone(); legR.position.x = 0.16;
       char.add(legL, legR);
 
-      // Floating Name Tag
-      const tagCanvas = document.createElement('canvas');
-      tagCanvas.width = 256; tagCanvas.height = 64;
-      const tctx = tagCanvas.getContext('2d');
-      tctx.fillStyle = 'rgba(20, 6, 30, 0.78)';
-      tctx.fillRect(16, 10, 224, 44);
+      // Name tag
+      const tc = document.createElement('canvas'); tc.width = 256; tc.height = 64;
+      const tctx = tc.getContext('2d');
+      tctx.fillStyle = 'rgba(18, 5, 28, 0.82)'; tctx.fillRect(16, 10, 224, 44);
       tctx.fillStyle = isPrinsu ? '#ff85b3' : '#ffd166';
-      tctx.font = 'bold 28px Outfit, sans-serif';
-      tctx.textAlign = 'center';
+      tctx.font = 'bold 28px Outfit, sans-serif'; tctx.textAlign = 'center';
       tctx.fillText(isPrinsu ? '👸 Prinsuji' : '👑 Axat', 128, 42);
-      const tagSprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(tagCanvas), transparent: true }));
-      tagSprite.position.set(0, 2.75, 0);
-      tagSprite.scale.set(1.8, 0.45, 1);
-      char.add(tagSprite);
+      const tag = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(tc), transparent: true }));
+      tag.position.set(0, 2.78, 0); tag.scale.set(1.8, 0.45, 1);
+      char.add(tag);
 
       char.userData = { armL, armR, legL, legR, mode: 'idle' };
       return char;
     }
 
     const avatarAxat = createCharacter(false);
-    avatarAxat.position.set(-0.75, 0.35, 34);
-    avatarAxat.rotation.y = Math.PI;
+    avatarAxat.position.set(-0.75, 0.35, 34); avatarAxat.rotation.y = Math.PI;
     scene.add(avatarAxat);
 
     const avatarPrinsu = createCharacter(true);
-    avatarPrinsu.position.set(0.75, 0.35, 34);
-    avatarPrinsu.rotation.y = Math.PI;
+    avatarPrinsu.position.set(0.75, 0.35, 34); avatarPrinsu.rotation.y = Math.PI;
     scene.add(avatarPrinsu);
 
     /* ======================================================================
-       5. 3D SKY FIREWORKS SYSTEM
+       6. REALISTIC MULTI-STAGE FIRECRACKERS, ROCKETS, ANARS & SKY LANTERNS
        ====================================================================== */
-    const fireworks = [];
-    function spawnFirework(x, y, z) {
-      const cols = [0xff4b8b, 0xffd166, 0x00f5d4, 0x9b5de5, 0xffffff];
-      const col = cols[Math.floor(Math.random() * cols.length)];
-      const count = 90;
+    const rockets = [];
+    const bursts = [];
+    const sparks = [];
+    const skyLanterns = [];
+
+    function spawnBurst(x, y, z, isHeart = false) {
+      playFirecrackerBoom();
+      const cols = [0xff4b8b, 0xffd166, 0x00f5d4, 0x9b5de5, 0xffffff, 0xff85b3];
+      const col = isHeart ? 0xff2e7e : cols[Math.floor(Math.random() * cols.length)];
+      const count = isHeart ? 120 : 110;
       const geo = new THREE.BufferGeometry();
       const pos = new Float32Array(count * 3);
       const vel = [];
+
       for (let i = 0; i < count; i++) {
         pos[i*3] = x; pos[i*3+1] = y; pos[i*3+2] = z;
-        const th = Math.random() * Math.PI * 2;
-        const ph = Math.acos(2 * Math.random() - 1);
-        const sp = 0.14 + Math.random() * 0.22;
-        vel.push(sp*Math.sin(ph)*Math.cos(th), sp*Math.cos(ph), sp*Math.sin(ph)*Math.sin(th));
+        if (isHeart) {
+          const t = (i / count) * Math.PI * 2;
+          const hx = 16 * Math.pow(Math.sin(t), 3) * 0.018;
+          const hy = (13*Math.cos(t) - 5*Math.cos(2*t) - 2*Math.cos(3*t) - Math.cos(4*t)) * 0.018;
+          vel.push(hx, hy, (Math.random() - 0.5) * 0.04);
+        } else {
+          const th = Math.random() * Math.PI * 2, ph = Math.acos(2 * Math.random() - 1);
+          const sp = 0.16 + Math.random() * 0.25;
+          vel.push(sp*Math.sin(ph)*Math.cos(th), sp*Math.cos(ph), sp*Math.sin(ph)*Math.sin(th));
+        }
       }
       geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-      const mat = new THREE.PointsMaterial({ color: col, size: 0.45, transparent: true, opacity: 1 });
-      const pts = new THREE.Points(geo, mat);
+      const pts = new THREE.Points(geo, new THREE.PointsMaterial({ color: col, size: 0.55, transparent: true, opacity: 1 }));
       scene.add(pts);
-      fireworks.push({ pts, vel, life: 1.0 });
+      bursts.push({ pts, vel, life: 1.0 });
     }
 
-    function launchFireworkShow() {
+    function launchRocket(isHeart = false) {
+      const sx = (Math.random() - 0.5) * 28;
+      const sz = -8 - Math.random() * 22;
+      const mesh = new THREE.Mesh(new THREE.SphereGeometry(0.22, 8, 8), new THREE.MeshBasicMaterial({ color: 0xffd166 }));
+      mesh.position.set(sx, 0.5, sz);
+      scene.add(mesh);
+      rockets.push({ mesh, targetY: 16 + Math.random() * 11, vy: 22 + Math.random() * 8, isHeart });
+    }
+
+    function launchMegaCrackers() {
+      // Launch 6 sky rockets (2 heart-shaped!) + 2 ground Anar fountains!
       for (let i = 0; i < 6; i++) {
-        setTimeout(() => {
-          spawnFirework((Math.random()-0.5)*36, 16 + Math.random()*12, -10 - Math.random()*25);
-        }, i * 320);
+        setTimeout(() => launchRocket(i === 2 || i === 5), i * 260);
+      }
+      anarTimer = 4.5;
+    }
+    let anarTimer = 0;
+
+    function releaseSkyLantern(broadcast = false) {
+      const me = getMyAvatar();
+      const lan = new THREE.Group();
+      const body = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.42, 0.3, 0.9, 12),
+        new THREE.MeshStandardMaterial({ color: 0xff9e00, emissive: 0xff7b00, emissiveIntensity: 1.8 })
+      );
+      const pt = new THREE.PointLight(0xff9e00, 1.2, 10);
+      lan.add(body, pt);
+      lan.position.set(me.position.x + (Math.random()-0.5)*2, me.position.y + 2.2, me.position.z);
+      scene.add(lan);
+      skyLanterns.push({ mesh: lan, vy: 1.8 + Math.random()*0.6, sway: Math.random()*6 });
+      showToast('🏮 Wish Lantern Released into 2027 Sky!');
+      if (broadcast && client && netConnected) {
+        client.publish(`axat-prinsu-ny2027/${roomCode}/event`, JSON.stringify({ sender: myRole, emoji: '🏮', text: 'released a 2027 Wish Lantern!' }));
       }
     }
 
     /* ======================================================================
-       6. MULTIPLAYER SYNC (MQTT WSS), CONTROLS & CAMERA ORBIT
+       7. MULTIPLAYER & CONTROLS
        ====================================================================== */
-    let myRole = 'Axat';
-    let roomCode = 'NEWYEAR2027';
-    let walkTogether = true;
-    let client = null;
-    let netConnected = false;
-    let started = false;
+    let myRole = 'Axat', roomCode = 'NEWYEAR2027', walkTogether = true, isSprinting = false;
+    let client = null, netConnected = false, started = false;
+    let ridingFerris = false, ridingBoat = false;
 
     const urlP = new URLSearchParams(window.location.search);
     if (urlP.get('room')) document.getElementById('roomInput').value = urlP.get('room').toUpperCase();
@@ -789,7 +811,7 @@
       const code = (document.getElementById('roomInput').value || 'NEWYEAR2027').trim().toUpperCase();
       const pr = myRole === 'Axat' ? 'prinsu' : 'axat';
       const link = `${window.location.origin}/newyear?room=${encodeURIComponent(code)}&role=${pr}`;
-      const msg = encodeURIComponent(`Happy New Year 2027 Meri Pyari Prinsuji! 🎆💖\nHamare liye ek 3D Open-World New Year Party Island banayi hai! Aap apne phone se aur main apne phone se ek saath ghumenge, dance karenge aur 2027 fireworks chalayenge! 🥂✨\n\nAbhi join kijiye:\n👉 ${link}`);
+      const msg = encodeURIComponent(`Happy New Year 2027 Meri Pyari Prinsuji! 🎆💖\nHamari HDR 3D New Year Island Party ready hai — firecrackers, wish lanterns, boat cruise, dance floor & 2027 cake!\n\nAbhi join kijiye:\n👉 ${link}`);
       document.getElementById('lobbyWaInvite').href = `https://api.whatsapp.com/send?phone=919723690712&text=${msg}`;
     }
     document.getElementById('roomInput').addEventListener('input', updateWaInvite);
@@ -800,7 +822,11 @@
 
     function toggleHoldHands() {
       walkTogether = !walkTogether;
-      document.getElementById('holdHandsBtn').textContent = `🤝 Walk Together: ${walkTogether ? 'ON' : 'OFF'}`;
+      document.getElementById('holdHandsBtn').textContent = `🤝 Together: ${walkTogether ? 'ON' : 'OFF'}`;
+    }
+    function toggleSprint() {
+      isSprinting = !isSprinting;
+      document.getElementById('sprintBtn').textContent = isSprinting ? '⚡ Run' : '🏃 Walk';
     }
 
     function showToast(msg) {
@@ -811,47 +837,56 @@
 
     function sendEmote(emoji, text) {
       showToast(`${myRole} ${text} ${emoji}`);
-      if (emoji === '🎆') launchFireworkShow();
+      if (emoji === '🧨' || emoji === '🎆') launchMegaCrackers();
       if (client && netConnected) {
         client.publish(`axat-prinsu-ny2027/${roomCode}/event`, JSON.stringify({ sender: myRole, emoji, text }));
       }
     }
 
+    function snapSelfie() {
+      try {
+        const link = document.createElement('a');
+        link.download = 'Axat_Prinsuji_2027_Party.png';
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+        showToast('📸 3D Party Snapshot Saved!');
+      } catch (e) { showToast('📸 Say Cheese!'); }
+    }
+
     function teleportTo(x, z) {
-      const me = getMyAvatar();
-      me.position.set(x, 0.35, z);
-      me.userData.mode = 'idle';
+      ridingFerris = false; ridingBoat = false;
+      const me = getMyAvatar(); me.position.set(x, 0.35, z); me.userData.mode = 'idle';
       if (walkTogether) {
-        const pa = getPartnerAvatar();
-        pa.position.set(x + 1.4, 0.35, z);
-        pa.userData.mode = 'idle';
+        const pa = getPartnerAvatar(); pa.position.set(x + 1.4, 0.35, z); pa.userData.mode = 'idle';
       }
     }
 
-    let ridingFerris = false;
     function triggerContextAction() {
-      const me = getMyAvatar();
-      const pa = getPartnerAvatar();
+      const me = getMyAvatar(), pa = getPartnerAvatar();
       const px = me.position.x, pz = me.position.z;
 
       if (Math.hypot(px - 17, pz + 14) < 8) {
-        const nextMode = me.userData.mode === 'dance' ? 'idle' : 'dance';
-        me.userData.mode = nextMode;
-        if (walkTogether) pa.userData.mode = nextMode;
-        showToast(nextMode === 'dance' ? '💃 Dancing Together!' : 'Stopped dancing');
+        const nm = me.userData.mode === 'dance' ? 'idle' : 'dance';
+        me.userData.mode = nm; if (walkTogether) pa.userData.mode = nm;
+        showToast(nm === 'dance' ? '💃 Dancing Together!' : 'Stopped dancing');
       } else if (Math.hypot(px - 18, pz - 10) < 7) {
-        const nextMode = me.userData.mode === 'sit' ? 'idle' : 'sit';
-        me.userData.mode = nextMode;
-        if (walkTogether) pa.userData.mode = nextMode;
-        showToast(nextMode === 'sit' ? '🪑 Swinging Together 💕' : 'Stood up');
-      } else if (Math.hypot(px - 0, pz + 28) < 9) {
-        ridingFerris = !ridingFerris;
-        showToast(ridingFerris ? '🎡 Riding Ferris Wheel Together!' : 'Stepped off Ferris Wheel');
+        const nm = me.userData.mode === 'sit' ? 'idle' : 'sit';
+        me.userData.mode = nm; if (walkTogether) pa.userData.mode = nm;
+        showToast(nm === 'sit' ? '🪑 Swinging Together 💕' : 'Stood up');
+      } else if (Math.hypot(px, pz + 28) < 9) {
+        ridingFerris = !ridingFerris; ridingBoat = false;
+        showToast(ridingFerris ? '🎡 Riding Ferris Wheel!' : 'Exited Ferris Wheel');
+      } else if (Math.hypot(px - boatGroup.position.x, pz - boatGroup.position.z) < 8) {
+        ridingBoat = !ridingBoat; ridingFerris = false;
+        showToast(ridingBoat ? '⛵ Sailing Under 2027 Moon!' : 'Stepped back on Pier');
+      } else if (Math.hypot(px, pz) < 5) {
+        launchMegaCrackers();
+        showToast('🎂 Happy New Year 2027 Cake & Crackers!! 🎆');
       } else {
-        launchFireworkShow();
-        showToast('🎆 Happy New Year 2027!! 💖');
+        launchMegaCrackers();
+        showToast('🧨 Mega Firecracker Show! 🎆');
         if (client && netConnected) {
-          client.publish(`axat-prinsu-ny2027/${roomCode}/event`, JSON.stringify({ sender: myRole, emoji: '🎆', text: 'launched 2027 Fireworks!' }));
+          client.publish(`axat-prinsu-ny2027/${roomCode}/event`, JSON.stringify({ sender: myRole, emoji: '🧨', text: 'launched Mega Firecrackers!' }));
         }
       }
     }
@@ -863,9 +898,8 @@
       roomCode = (document.getElementById('roomInput').value || 'NEWYEAR2027').trim().toUpperCase();
       document.getElementById('lobbyOverlay').classList.add('hidden');
       started = true;
-
-      const bgMusic = document.getElementById('bgMusic');
-      bgMusic.play().catch(() => {});
+      document.getElementById('bgMusic').play().catch(() => {});
+      setTimeout(launchMegaCrackers, 900);
 
       const cid = `ny27_${myRole}_${Math.random().toString(16).slice(2, 8)}`;
       client = mqtt.connect('wss://broker.emqx.io:8084/mqtt', { clientId: cid, clean: true, reconnectPeriod: 3000 });
@@ -882,74 +916,54 @@
           if (topic.includes('/pos/') && d.role !== myRole && !walkTogether) {
             const pa = getPartnerAvatar();
             pa.position.lerp(new THREE.Vector3(d.x, d.y, d.z), 0.5);
-            pa.rotation.y = d.ry;
-            pa.userData.mode = d.mode || 'idle';
+            pa.rotation.y = d.ry; pa.userData.mode = d.mode || 'idle';
           } else if (topic.endsWith('/event') && d.sender !== myRole) {
             showToast(`${d.sender} ${d.text} ${d.emoji}`);
-            if (d.emoji === '🎆') launchFireworkShow();
+            if (d.emoji === '🧨' || d.emoji === '🎆') launchMegaCrackers();
+            if (d.emoji === '🏮') releaseSkyLantern(false);
           }
         } catch (e) {}
       });
     });
 
     document.getElementById('musicBtn').addEventListener('click', () => {
-      const m = document.getElementById('bgMusic');
-      m.muted = !m.muted;
+      const m = document.getElementById('bgMusic'); m.muted = !m.muted;
       document.getElementById('musicBtn').textContent = m.muted ? '🔇 Muted' : '🔊 Music';
     });
 
-    // Joystick + Keyboard + Camera Orbit
-    const joy = { dx: 0, dy: 0 };
-    const joyZone = document.getElementById('joystickZone');
-    const joyKnob = document.getElementById('joystickKnob');
+    // Joystick + Keyboard + Camera
+    const joy = { dx: 0, dy: 0 }, joyZone = document.getElementById('joystickZone'), joyKnob = document.getElementById('joystickKnob');
     let joyTouchId = null;
-
     function updateJoy(cx, cy) {
-      const r = joyZone.getBoundingClientRect();
-      const maxR = r.width / 2 - 18;
-      let dx = cx - (r.left + r.width / 2);
-      let dy = cy - (r.top + r.height / 2);
+      const r = joyZone.getBoundingClientRect(), maxR = r.width / 2 - 18;
+      let dx = cx - (r.left + r.width / 2), dy = cy - (r.top + r.height / 2);
       const dist = Math.hypot(dx, dy);
       if (dist > maxR) { dx = dx / dist * maxR; dy = dy / dist * maxR; }
       joyKnob.style.transform = `translate(${dx}px, ${dy}px)`;
       joy.dx = dx / maxR; joy.dy = dy / maxR;
     }
-
-    joyZone.addEventListener('touchstart', e => {
-      e.stopPropagation();
-      const t = e.changedTouches[0];
-      joyTouchId = t.identifier;
-      updateJoy(t.clientX, t.clientY);
-    }, { passive: true });
-    joyZone.addEventListener('touchmove', e => {
-      for (const t of e.changedTouches) if (t.identifier === joyTouchId) updateJoy(t.clientX, t.clientY);
-    }, { passive: true });
-    joyZone.addEventListener('touchend', () => {
-      joyTouchId = null; joy.dx = 0; joy.dy = 0; joyKnob.style.transform = 'translate(0,0)';
-    });
+    joyZone.addEventListener('touchstart', e => { e.stopPropagation(); const t = e.changedTouches[0]; joyTouchId = t.identifier; updateJoy(t.clientX, t.clientY); }, { passive: true });
+    joyZone.addEventListener('touchmove', e => { for (const t of e.changedTouches) if (t.identifier === joyTouchId) updateJoy(t.clientX, t.clientY); }, { passive: true });
+    joyZone.addEventListener('touchend', () => { joyTouchId = null; joy.dx = 0; joy.dy = 0; joyKnob.style.transform = 'translate(0,0)'; });
 
     const keys = {};
     window.addEventListener('keydown', e => keys[e.key.toLowerCase()] = true);
     window.addEventListener('keyup', e => keys[e.key.toLowerCase()] = false);
 
-    let camYaw = 0, camPitch = 0.32;
-    let dragCam = false, lastCam = { x: 0, y: 0 };
+    let camYaw = 0, camPitch = 0.30, dragCam = false, lastCam = { x: 0, y: 0 };
     canvas.addEventListener('mousedown', e => { dragCam = true; lastCam = { x: e.clientX, y: e.clientY }; });
     window.addEventListener('mousemove', e => {
       if (!dragCam) return;
       camYaw -= (e.clientX - lastCam.x) * 0.006;
-      camPitch = Math.max(0.12, Math.min(0.75, camPitch + (e.clientY - lastCam.y) * 0.004));
+      camPitch = Math.max(0.1, Math.min(0.75, camPitch + (e.clientY - lastCam.y) * 0.004));
       lastCam = { x: e.clientX, y: e.clientY };
     });
     window.addEventListener('mouseup', () => dragCam = false);
-
-    canvas.addEventListener('touchstart', e => {
-      if (e.touches[0]) lastCam = { x: e.touches[0].clientX, y: e.touches[0].clientY };
-    }, { passive: true });
+    canvas.addEventListener('touchstart', e => { if (e.touches[0]) lastCam = { x: e.touches[0].clientX, y: e.touches[0].clientY }; }, { passive: true });
     canvas.addEventListener('touchmove', e => {
       if (e.touches.length === 1 && e.touches[0].target === canvas) {
         camYaw -= (e.touches[0].clientX - lastCam.x) * 0.007;
-        camPitch = Math.max(0.12, Math.min(0.75, camPitch + (e.touches[0].clientY - lastCam.y) * 0.005));
+        camPitch = Math.max(0.1, Math.min(0.75, camPitch + (e.touches[0].clientY - lastCam.y) * 0.005));
         lastCam = { x: e.touches[0].clientX, y: e.touches[0].clientY };
       }
     }, { passive: true });
@@ -958,10 +972,11 @@
       camera.aspect = window.innerWidth / window.innerHeight;
       camera.updateProjectionMatrix();
       renderer.setSize(window.innerWidth, window.innerHeight);
+      if (composer) composer.setSize(window.innerWidth, window.innerHeight);
     });
 
     /* ======================================================================
-       7. MAIN RENDER & ANIMATION LOOP
+       8. RENDER LOOP
        ====================================================================== */
     const clock = new THREE.Clock();
     let lastNetSend = 0, lastSlide = 0, slideIdx = 0;
@@ -969,26 +984,20 @@
     function animateAvatar(av, t, isMoving) {
       const { armL, armR, legL, legR, mode } = av.userData;
       if (mode === 'dance') {
-        armL.rotation.z = -1.8 + Math.sin(t * 8) * 0.5;
-        armR.rotation.z = 1.8 - Math.sin(t * 8) * 0.5;
-        legL.rotation.x = Math.sin(t * 8) * 0.35;
-        legR.rotation.x = -Math.sin(t * 8) * 0.35;
+        armL.rotation.z = -1.8 + Math.sin(t * 8) * 0.5; armR.rotation.z = 1.8 - Math.sin(t * 8) * 0.5;
+        legL.rotation.x = Math.sin(t * 8) * 0.35; legR.rotation.x = -Math.sin(t * 8) * 0.35;
         av.position.y = 0.35 + Math.abs(Math.sin(t * 8)) * 0.18;
       } else if (mode === 'sit') {
-        legL.rotation.x = -1.3; legR.rotation.x = -1.3;
-        armL.rotation.z = -0.2; armR.rotation.z = 0.2;
+        legL.rotation.x = -1.3; legR.rotation.x = -1.3; armL.rotation.z = -0.2; armR.rotation.z = 0.2;
       } else if (isMoving) {
-        legL.rotation.x = Math.sin(t * 10) * 0.65;
-        legR.rotation.x = -Math.sin(t * 10) * 0.65;
-        armL.rotation.x = -Math.sin(t * 10) * 0.5;
-        armR.rotation.x = Math.sin(t * 10) * 0.5;
-        armL.rotation.z = 0; armR.rotation.z = 0;
-        av.position.y = 0.35;
+        const sp = isSprinting ? 14 : 10;
+        legL.rotation.x = Math.sin(t * sp) * 0.65; legR.rotation.x = -Math.sin(t * sp) * 0.65;
+        armL.rotation.x = -Math.sin(t * sp) * 0.5; armR.rotation.x = Math.sin(t * sp) * 0.5;
+        armL.rotation.z = 0; armR.rotation.z = 0; av.position.y = 0.35;
       } else {
         legL.rotation.x *= 0.85; legR.rotation.x *= 0.85;
         armL.rotation.x *= 0.85; armR.rotation.x *= 0.85;
-        armL.rotation.z = -0.1; armR.rotation.z = 0.1;
-        av.position.y = 0.35;
+        armL.rotation.z = -0.1; armR.rotation.z = 0.1; av.position.y = 0.35;
       }
     }
 
@@ -997,18 +1006,21 @@
       const dt = Math.min(0.05, clock.getDelta());
       const t = clock.getElapsedTime();
 
-      // Rotate Ferris Wheel & Swing
       wheelPivot.rotation.z = t * 0.22;
       swingSeatPivot.rotation.x = Math.sin(t * 1.6) * 0.22;
-
-      // Flicker Campfire & Disco Tiles
       flameMesh.scale.y = 0.9 + Math.sin(t * 14) * 0.2;
-      fireLight.intensity = 2.2 + Math.sin(t * 12) * 0.5;
-      discoTiles.forEach((m, i) => {
-        m.emissiveIntensity = 0.4 + 0.6 * Math.abs(Math.sin(t * 3 + i * 0.4));
-      });
+      fireLight.intensity = 2.4 + Math.sin(t * 12) * 0.6;
+      discoTiles.forEach((m, i) => m.emissiveIntensity = 0.45 + 0.65 * Math.abs(Math.sin(t * 3.5 + i * 0.4)));
 
-      // Cycle Cinema Photos every 3.5s
+      // Boat gentle bob & cruise
+      if (ridingBoat) {
+        const bt = t * 0.25;
+        boatGroup.position.set(Math.sin(bt) * 44, -0.3 + Math.sin(t * 2) * 0.12, Math.cos(bt) * 44);
+        boatGroup.rotation.y = bt + Math.PI / 2;
+      } else {
+        boatGroup.position.y = -0.3 + Math.sin(t * 2) * 0.08;
+      }
+
       if (t - lastSlide > 3.5) {
         slideIdx = (slideIdx + 1) % galTextures.length;
         cinemaScreenMat.map = galTextures[slideIdx];
@@ -1016,59 +1028,108 @@
         lastSlide = t;
       }
 
-      // Movement
-      const me = getMyAvatar();
-      const pa = getPartnerAvatar();
+      const me = getMyAvatar(), pa = getPartnerAvatar();
       let mx = joy.dx, mz = joy.dy;
       if (keys['w'] || keys['arrowup']) mz -= 1;
       if (keys['s'] || keys['arrowdown']) mz += 1;
       if (keys['a'] || keys['arrowleft']) mx -= 1;
       if (keys['d'] || keys['arrowright']) mx += 1;
 
-      const moving = Math.hypot(mx, mz) > 0.12 && !ridingFerris;
+      const moving = Math.hypot(mx, mz) > 0.12 && !ridingFerris && !ridingBoat;
       if (started && moving) {
         me.userData.mode = 'idle';
         const ang = Math.atan2(mx, mz) + camYaw;
-        const speed = 7.5 * dt;
-        me.position.x = Math.max(-29, Math.min(29, me.position.x + Math.sin(ang) * speed));
-        me.position.z = Math.max(-31, Math.min(41, me.position.z + Math.cos(ang) * speed));
+        const speed = (isSprinting ? 12.5 : 7.8) * dt;
+        me.position.x = Math.max(-30, Math.min(30, me.position.x + Math.sin(ang) * speed));
+        me.position.z = Math.max(-32, Math.min(43, me.position.z + Math.cos(ang) * speed));
         me.rotation.y = ang;
       }
 
       if (ridingFerris) {
         const wa = wheelPivot.rotation.z;
         const wx = Math.cos(wa) * 8.5, wy = 10.5 + Math.sin(wa) * 8.5;
-        me.position.set(wx - 0.35, wy - 0.4, -28);
+        me.position.set(wx - 0.35, wy - 0.4, -28); me.userData.mode = 'sit';
+        if (walkTogether) { pa.position.set(wx + 0.35, wy - 0.4, -28); pa.userData.mode = 'sit'; }
+      } else if (ridingBoat) {
+        me.position.set(boatGroup.position.x - 0.4, boatGroup.position.y + 0.7, boatGroup.position.z);
         me.userData.mode = 'sit';
-        if (walkTogether) {
-          pa.position.set(wx + 0.35, wy - 0.4, -28);
-          pa.userData.mode = 'sit';
-        }
+        if (walkTogether) { pa.position.set(boatGroup.position.x + 0.4, boatGroup.position.y + 0.7, boatGroup.position.z); pa.userData.mode = 'sit'; }
       } else if (walkTogether) {
-        // Partner walks right beside you!
-        const sideAng = me.rotation.y + Math.PI / 2;
-        const tx = me.position.x + Math.sin(sideAng) * 1.15;
-        const tz = me.position.z + Math.cos(sideAng) * 1.15;
-        pa.position.x += (tx - pa.position.x) * 0.14;
-        pa.position.z += (tz - pa.position.z) * 0.14;
-        pa.rotation.y = me.rotation.y;
-        pa.userData.mode = me.userData.mode;
+        const sa = me.rotation.y + Math.PI / 2;
+        pa.position.x += ((me.position.x + Math.sin(sa) * 1.15) - pa.position.x) * 0.15;
+        pa.position.z += ((me.position.z + Math.cos(sa) * 1.15) - pa.position.z) * 0.15;
+        pa.rotation.y = me.rotation.y; pa.userData.mode = me.userData.mode;
       }
 
       animateAvatar(me, t, moving);
       animateAvatar(pa, t, walkTogether ? moving : false);
 
-      // Update Context Action Pill Label
-      const distDisco = Math.hypot(me.position.x - 17, me.position.z + 14);
-      const distSwing = Math.hypot(me.position.x - 18, me.position.z - 10);
-      const distFerris = Math.hypot(me.position.x, me.position.z + 28);
+      // Update Context Pill
       const actBtn = document.getElementById('contextActionBtn');
-      if (distDisco < 8) actBtn.textContent = me.userData.mode === 'dance' ? '🛑 Stop Dancing' : '💃 Dance With Me!';
-      else if (distSwing < 7) actBtn.textContent = me.userData.mode === 'sit' ? '🚶 Stand Up' : '🪑 Swing Together 💕';
-      else if (distFerris < 9) actBtn.textContent = ridingFerris ? '🚶 Exit Ferris Wheel' : '🎡 Ride Ferris Wheel!';
-      else actBtn.textContent = '🎆 Launch 2027 Fireworks!';
+      if (Math.hypot(me.position.x - 17, me.position.z + 14) < 8) actBtn.textContent = me.userData.mode === 'dance' ? '🛑 Stop Dancing' : '💃 Dance With Me!';
+      else if (Math.hypot(me.position.x - 18, me.position.z - 10) < 7) actBtn.textContent = me.userData.mode === 'sit' ? '🚶 Stand Up' : '🪑 Swing Together 💕';
+      else if (Math.hypot(me.position.x, me.position.z + 28) < 9) actBtn.textContent = ridingFerris ? '🚶 Exit Ferris Wheel' : '🎡 Ride Ferris Wheel!';
+      else if (Math.hypot(me.position.x - boatGroup.position.x, me.position.z - boatGroup.position.z) < 8) actBtn.textContent = ridingBoat ? '🚶 Exit Boat' : '⛵ Sail Boat Cruise!';
+      else if (Math.hypot(me.position.x, me.position.z) < 5) actBtn.textContent = '🎂 Cut 2027 Cake & Crackers!';
+      else actBtn.textContent = '🧨 Firecracker Show!';
 
-      // Broadcast position over MQTT every 120ms
+      // Update Sky Rockets
+      for (let i = rockets.length - 1; i >= 0; i--) {
+        const rk = rockets[i];
+        rk.mesh.position.y += rk.vy * dt;
+        // Trail spark
+        const sp = new THREE.Mesh(new THREE.SphereGeometry(0.09, 6, 6), new THREE.MeshBasicMaterial({ color: 0xffd166 }));
+        sp.position.copy(rk.mesh.position);
+        scene.add(sp);
+        sparks.push({ mesh: sp, vx: (Math.random()-0.5)*1.5, vy: -2, vz: (Math.random()-0.5)*1.5, life: 0.45 });
+        if (rk.mesh.position.y >= rk.targetY) {
+          spawnBurst(rk.mesh.position.x, rk.mesh.position.y, rk.mesh.position.z, rk.isHeart);
+          scene.remove(rk.mesh);
+          rockets.splice(i, 1);
+        }
+      }
+
+      // Ground Anar Fountains
+      if (anarTimer > 0) {
+        anarTimer -= dt;
+        anarPositions.forEach(ap => {
+          const sp = new THREE.Mesh(new THREE.SphereGeometry(0.08, 6, 6), new THREE.MeshBasicMaterial({ color: Math.random() > 0.4 ? 0xffd166 : 0xff4b8b }));
+          sp.position.set(ap.x, 1.1, ap.z);
+          scene.add(sp);
+          sparks.push({ mesh: sp, vx: (Math.random()-0.5)*3, vy: 5 + Math.random()*5, vz: (Math.random()-0.5)*3, life: 0.7 });
+        });
+      }
+
+      for (let i = sparks.length - 1; i >= 0; i--) {
+        const s = sparks[i];
+        s.life -= dt;
+        if (s.life <= 0) { scene.remove(s.mesh); sparks.splice(i, 1); continue; }
+        s.mesh.position.x += s.vx * dt; s.mesh.position.y += s.vy * dt; s.mesh.position.z += s.vz * dt;
+        s.vy -= 9.8 * dt;
+        s.mesh.scale.setScalar(Math.max(0.1, s.life * 1.4));
+      }
+
+      for (let i = bursts.length - 1; i >= 0; i--) {
+        const fw = bursts[i];
+        fw.life -= dt * 0.55;
+        if (fw.life <= 0) { scene.remove(fw.pts); bursts.splice(i, 1); continue; }
+        fw.pts.material.opacity = fw.life;
+        const arr = fw.pts.geometry.attributes.position.array;
+        for (let j = 0; j < fw.vel.length; j += 3) {
+          arr[j] += fw.vel[j]; arr[j+1] += fw.vel[j+1]; arr[j+2] += fw.vel[j+2];
+          fw.vel[j+1] -= 0.0032;
+        }
+        fw.pts.geometry.attributes.position.needsUpdate = true;
+      }
+
+      for (let i = skyLanterns.length - 1; i >= 0; i--) {
+        const sl = skyLanterns[i];
+        sl.mesh.position.y += sl.vy * dt;
+        sl.mesh.position.x += Math.sin(t + sl.sway) * 0.015;
+        if (sl.mesh.position.y > 55) { scene.remove(sl.mesh); skyLanterns.splice(i, 1); }
+      }
+
+      // Broadcast MQTT
       if (started && client && netConnected && t - lastNetSend > 0.12) {
         lastNetSend = t;
         client.publish(`axat-prinsu-ny2027/${roomCode}/pos/${myRole}`, JSON.stringify({
@@ -1077,35 +1138,17 @@
         }));
       }
 
-      // Update Fireworks
-      for (let i = fireworks.length - 1; i >= 0; i--) {
-        const fw = fireworks[i];
-        fw.life -= dt * 0.65;
-        if (fw.life <= 0) {
-          scene.remove(fw.pts);
-          fireworks.splice(i, 1);
-          continue;
-        }
-        fw.pts.material.opacity = fw.life;
-        const posArr = fw.pts.geometry.attributes.position.array;
-        for (let j = 0; j < fw.vel.length; j += 3) {
-          posArr[j] += fw.vel[j];
-          posArr[j+1] += fw.vel[j+1];
-          posArr[j+2] += fw.vel[j+2];
-          fw.vel[j+1] -= 0.004;
-        }
-        fw.pts.geometry.attributes.position.needsUpdate = true;
-      }
-
-      // Smooth 3rd-Person Orbit Camera
+      // Camera
       const camDist = 9.5;
-      const targetCamX = me.position.x + Math.sin(camYaw) * Math.cos(camPitch) * camDist;
-      const targetCamY = me.position.y + 2.4 + Math.sin(camPitch) * camDist;
-      const targetCamZ = me.position.z + Math.cos(camYaw) * Math.cos(camPitch) * camDist;
-      camera.position.lerp(new THREE.Vector3(targetCamX, targetCamY, targetCamZ), 0.12);
+      camera.position.lerp(new THREE.Vector3(
+        me.position.x + Math.sin(camYaw) * Math.cos(camPitch) * camDist,
+        me.position.y + 2.4 + Math.sin(camPitch) * camDist,
+        me.position.z + Math.cos(camYaw) * Math.cos(camPitch) * camDist
+      ), 0.12);
       camera.lookAt(me.position.x, me.position.y + 1.5, me.position.z);
 
-      renderer.render(scene, camera);
+      if (composer) composer.render();
+      else renderer.render(scene, camera);
     }
     animate();
   </script>
