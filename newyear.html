@@ -73,14 +73,14 @@
     /* Top Bar */
     .top-bar { position:fixed; top:12px; left:12px; right:12px; z-index:25; display:flex; justify-content:space-between; align-items:center; gap:8px; pointer-events:none; }
     .explore-btn {
-      pointer-events:auto; background:var(--glass); backdrop-filter:blur(12px);
+      pointer-events:auto; background:rgba(8,10,22,0.88);
       border:1px solid rgba(255,255,255,0.22); color:#fff; border-radius:9999px;
       padding:8px 14px; font-size:0.8rem; font-weight:600; cursor:pointer; display:inline-flex; align-items:center; gap:6px;
     }
     .explore-menu {
-      position:fixed; top:54px; left:12px; z-index:35; background:rgba(8,12,26,0.94); backdrop-filter:blur(16px);
+      position:fixed; top:54px; left:12px; z-index:35; background:rgba(8,12,26,0.96);
       border:1px solid var(--border); border-radius:18px; padding:8px; display:none; flex-direction:column; gap:3px; min-width:235px;
-      box-shadow:0 16px 40px rgba(0,0,0,0.75); max-height:72vh; overflow-y:auto;
+      box-shadow:0 16px 40px rgba(0,0,0,0.75); max-height:70vh; overflow-y:auto;
     }
     .explore-menu.open { display:flex; }
     .exp-item { background:transparent; border:none; color:#fff; text-align:left; padding:9px 12px; border-radius:12px; font-size:0.82rem; font-weight:600; cursor:pointer; }
@@ -88,16 +88,16 @@
 
     .top-right-pills { display:flex; gap:5px; pointer-events:auto; }
     .mini-pill {
-      background:var(--glass); backdrop-filter:blur(12px); border:1px solid rgba(255,255,255,0.2);
-      color:#fff; border-radius:9999px; padding:7px 10px; font-size:0.72rem; font-weight:700; cursor:pointer;
-      display:inline-flex; align-items:center; gap:5px;
+      background:rgba(8,10,22,0.88); border:1px solid rgba(255,255,255,0.2);
+      color:#fff; border-radius:9999px; padding:7px 9px; font-size:0.72rem; font-weight:700; cursor:pointer;
+      display:inline-flex; align-items:center; gap:4px;
     }
     .dot { width:7px; height:7px; border-radius:50%; background:#f59e0b; }
     .dot.on { background:#22c55e; box-shadow:0 0 8px #22c55e; }
 
     /* Center Action Box */
-    .center-action-box { position:fixed; bottom:108px; left:50%; transform:translateX(-50%); z-index:22; display:flex; flex-direction:column; align-items:center; gap:6px; pointer-events:none; }
-    .zone-sub-label { font-size:0.66rem; font-weight:700; letter-spacing:0.16em; text-transform:uppercase; color:rgba(255,236,210,0.92); text-shadow:0 2px 10px rgba(0,0,0,0.95); text-align:center; }
+    .center-action-box { position:fixed; bottom:calc(112px + env(safe-area-inset-bottom, 0px)); left:50%; transform:translateX(-50%); z-index:22; display:flex; flex-direction:column; align-items:center; gap:6px; pointer-events:none; max-width:92vw; }
+    .zone-sub-label { font-size:0.65rem; font-weight:700; letter-spacing:0.15em; text-transform:uppercase; color:rgba(255,236,210,0.92); text-shadow:0 2px 10px rgba(0,0,0,0.95); text-align:center; }
     .pink-pill {
       pointer-events:auto; background:linear-gradient(135deg,#ff80ac,#ff4785); color:#fff; border:1px solid rgba(255,255,255,0.45);
       border-radius:9999px; padding:11px 22px; font-size:0.86rem; font-weight:700; cursor:pointer;
@@ -107,19 +107,30 @@
 
     /* Joystick */
     .joystick-zone {
-      position:fixed; bottom:18px; left:16px; width:96px; height:96px; z-index:25; border-radius:50%;
-      background:rgba(255,255,255,0.06); border:1.5px solid rgba(255,255,255,0.22); backdrop-filter:blur(6px);
+      position:fixed; bottom:calc(18px + env(safe-area-inset-bottom, 0px)); left:16px; width:92px; height:92px; z-index:25; border-radius:50%;
+      background:rgba(255,255,255,0.08); border:1.5px solid rgba(255,255,255,0.25);
       touch-action:none; display:flex; align-items:center; justify-content:center;
     }
-    .joystick-knob { width:40px; height:40px; border-radius:50%; background:rgba(255,255,255,0.32); border:1px solid rgba(255,255,255,0.6); pointer-events:none; }
+    .joystick-knob { width:38px; height:38px; border-radius:50%; background:rgba(255,255,255,0.36); border:1px solid rgba(255,255,255,0.65); pointer-events:none; }
 
     /* 2x2 Action Grid */
-    .action-grid-2x2 { position:fixed; bottom:18px; right:14px; z-index:25; display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+    .action-grid-2x2 { position:fixed; bottom:calc(18px + env(safe-area-inset-bottom, 0px)); right:14px; z-index:25; display:grid; grid-template-columns:1fr 1fr; gap:6px; }
     .grid-btn {
-      background:var(--glass); backdrop-filter:blur(10px); border:1px solid rgba(255,255,255,0.18);
-      color:#fff; border-radius:12px; padding:9px 14px; font-size:0.78rem; font-weight:600; cursor:pointer; min-width:66px; text-align:center;
+      background:rgba(8,10,22,0.88); border:1px solid rgba(255,255,255,0.2);
+      color:#fff; border-radius:12px; padding:9px 14px; font-size:0.78rem; font-weight:600; cursor:pointer; min-width:64px; text-align:center;
     }
     .grid-btn.active { background:linear-gradient(135deg,#ff80ac,#ff4785); border-color:#fff; }
+
+    @media (max-width: 440px) {
+      .explore-btn { padding:7px 11px; font-size:0.74rem; }
+      .mini-pill { padding:6px 8px; font-size:0.68rem; }
+      .joystick-zone { width:84px; height:84px; left:12px; bottom:calc(14px + env(safe-area-inset-bottom, 0px)); }
+      .joystick-knob { width:34px; height:34px; }
+      .action-grid-2x2 { right:10px; gap:5px; bottom:calc(14px + env(safe-area-inset-bottom, 0px)); }
+      .grid-btn { padding:8px 11px; font-size:0.74rem; min-width:56px; }
+      .center-action-box { bottom:calc(106px + env(safe-area-inset-bottom, 0px)); }
+      .pink-pill { padding:9px 18px; font-size:0.8rem; }
+    }
 
     .sail-banner {
       position:fixed; top:60px; left:50%; transform:translateX(-50%); z-index:30;
@@ -477,10 +488,11 @@
     /* ======================================================================
        3. RENDERER, HDRI SKY, LIGHTING, SOFT SHADOWS & PLANAR REFLECTION
        ====================================================================== */
+    const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || window.innerWidth <= 820;
     const canvas = document.getElementById('worldCanvas');
-    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: !isMobile, powerPreference: 'high-performance' });
     renderer.setSize(window.innerWidth, window.innerHeight);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, isMobile ? 1.1 : 1.5));
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -508,7 +520,8 @@
     const moonLight = new THREE.DirectionalLight(0xd2e4ff, 1.55);
     moonLight.position.set(36, 52, -48);
     moonLight.castShadow = true;
-    moonLight.shadow.mapSize.set(2048, 2048);
+    const shadowSize = isMobile ? 1024 : 2048;
+    moonLight.shadow.mapSize.set(shadowSize, shadowSize);
     moonLight.shadow.camera.near = 5; moonLight.shadow.camera.far = 175;
     const shD = 50;
     moonLight.shadow.camera.left = -shD; moonLight.shadow.camera.right = shD;
@@ -549,7 +562,8 @@
 
     // REAL PLANAR REFLECTION WATER SHADER (Mirror RenderTarget + Fresnel + Wave Ripples + Shore Foam!)
     const WATER_Y = -0.6;
-    const reflectionRT = new THREE.WebGLRenderTarget(512, 512, {
+    const reflRes = isMobile ? 256 : 512;
+    const reflectionRT = new THREE.WebGLRenderTarget(reflRes, reflRes, {
       minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, format: THREE.RGBFormat
     });
     const mirrorCamera = new THREE.PerspectiveCamera();
@@ -628,7 +642,8 @@
           gl_FragColor = vec4(col, 1.0);
         }`
     });
-    const waterMesh = new THREE.Mesh(new THREE.PlaneGeometry(420, 420, 64, 64).rotateX(-Math.PI / 2), waterMat);
+    const waterSegs = isMobile ? 24 : 56;
+    const waterMesh = new THREE.Mesh(new THREE.PlaneGeometry(420, 420, waterSegs, waterSegs).rotateX(-Math.PI / 2), waterMat);
     waterMesh.position.y = WATER_Y;
     scene.add(waterMesh);
 
@@ -738,9 +753,8 @@
       const post = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.08, 0.4, 8), darkWoodMat); post.position.y = 0.2;
       const frame = new THREE.Mesh(new THREE.BoxGeometry(0.54, 0.72, 0.54), new THREE.MeshStandardMaterial({ color: 0x1a0e14, roughness: 0.6 })); frame.position.y = 0.68; frame.castShadow = true;
       const glow = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.54, 0.4), new THREE.MeshBasicMaterial({ color: col })); glow.position.y = 0.68;
-      const halo = makeGlowSprite(col, 4.4, 0.72); halo.position.y = 0.76;
-      const pt = new THREE.PointLight(col, 0.78, 10); pt.position.y = 0.95;
-      g.add(post, frame, glow, halo, pt); g.position.set(x, yBase, z); scene.add(g);
+      const halo = makeGlowSprite(col, 4.4, 0.78); halo.position.y = 0.76;
+      g.add(post, frame, glow, halo); g.position.set(x, yBase, z); scene.add(g);
       addContactAO(scene, x, yBase + 0.02, z, 1.4, 1.4, 0.65);
     }
 
@@ -1263,8 +1277,11 @@
     const clock = new THREE.Clock(); let lastNet = 0, lastSlide = 0, sIdx = 0;
     const mirrorBiasMat = new THREE.Matrix4().set(0.5,0,0,0.5, 0,0.5,0,0.5, 0,0,0.5,0.5, 0,0,0,1);
 
+    let frameCount = 0;
     function renderPlanarReflection() {
-      // Mirror camera across water plane y = WATER_Y
+      // Update reflection every 2nd frame on mobile (still looks completely smooth, 2x faster!)
+      if (isMobile && (frameCount++ % 2 === 1)) return;
+
       mirrorCamera.fov = camera.fov;
       mirrorCamera.aspect = camera.aspect;
       mirrorCamera.near = camera.near;
@@ -1283,6 +1300,8 @@
       reflTexMatrix.multiply(mirrorCamera.projectionMatrix);
       reflTexMatrix.multiply(mirrorCamera.matrixWorldInverse);
 
+      const prevShadowAuto = renderer.shadowMap.autoUpdate;
+      renderer.shadowMap.autoUpdate = false; // Never re-render shadow map twice per frame!
       waterMesh.visible = false;
       renderer.clippingPlanes = [waterClipPlane];
       renderer.setRenderTarget(reflectionRT);
@@ -1290,6 +1309,7 @@
       renderer.setRenderTarget(null);
       renderer.clippingPlanes = [];
       waterMesh.visible = true;
+      renderer.shadowMap.autoUpdate = prevShadowAuto;
     }
 
     function animChar(av, t, moving, isPrinsu) {
